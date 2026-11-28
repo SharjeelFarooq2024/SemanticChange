@@ -1,0 +1,67 @@
+Command: reproduce; config: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\config.json; data: data\raw\dev\SV
+Validated XLM-R feature cache: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\features.npz
+Fold 1/5 fitted and scored on held-out rows
+Fold 2/5 fitted and scored on held-out rows
+Fold 3/5 fitted and scored on held-out rows
+Fold 4/5 fitted and scored on held-out rows
+Fold 5/5 fitted and scored on held-out rows
+Official grouped development CV F1: 0.7632764947919356 (76.3276%)
+Reference prediction check: exact_match
+Fitting full-data checkpoint; this step does not measure test F1.
+Full-data checkpoint: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\model.joblib (4.4s)
+Verified 1983 checkpoint predictions; official F1 0.7632764947919356
+Command: reproduce; config: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\config.json; data: data\raw\dev\SV
+XLM-R targets: 2/1983 (0.3s)
+XLM-R targets: 66/1983 (4.9s)
+XLM-R targets: 130/1983 (7.8s)
+XLM-R targets: 194/1983 (10.8s)
+XLM-R targets: 258/1983 (14.0s)
+XLM-R targets: 322/1983 (17.1s)
+XLM-R targets: 386/1983 (20.4s)
+XLM-R targets: 450/1983 (25.5s)
+XLM-R targets: 514/1983 (31.2s)
+XLM-R targets: 578/1983 (36.4s)
+XLM-R targets: 642/1983 (40.0s)
+XLM-R targets: 706/1983 (43.5s)
+XLM-R targets: 770/1983 (47.4s)
+XLM-R targets: 834/1983 (51.5s)
+XLM-R targets: 898/1983 (55.5s)
+XLM-R targets: 962/1983 (59.7s)
+XLM-R targets: 1026/1983 (64.3s)
+XLM-R targets: 1090/1983 (69.1s)
+XLM-R targets: 1154/1983 (73.7s)
+XLM-R targets: 1218/1983 (78.3s)
+XLM-R targets: 1282/1983 (82.6s)
+XLM-R targets: 1346/1983 (87.4s)
+XLM-R targets: 1410/1983 (92.4s)
+XLM-R targets: 1474/1983 (97.5s)
+XLM-R targets: 1538/1983 (102.5s)
+XLM-R targets: 1602/1983 (107.7s)
+XLM-R targets: 1666/1983 (113.0s)
+XLM-R targets: 1730/1983 (118.6s)
+XLM-R targets: 1794/1983 (124.7s)
+XLM-R targets: 1858/1983 (131.3s)
+XLM-R targets: 1922/1983 (138.5s)
+XLM-R targets: 1983/1983 (146.6s)
+Fold 1/5 fitted and scored on held-out rows
+Fold 2/5 fitted and scored on held-out rows
+Fold 3/5 fitted and scored on held-out rows
+Fold 4/5 fitted and scored on held-out rows
+Fold 5/5 fitted and scored on held-out rows
+Official grouped development CV F1: 0.7632764947919356 (76.3276%)
+Reference prediction check: exact_match
+Fitting full-data checkpoint; this step does not measure test F1.
+Full-data checkpoint: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\model.joblib (1.1s)
+Verified 1983 checkpoint predictions; official F1 0.7632764947919356
+Command: reproduce; config: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\config.json; data: data\raw\dev\SV
+Validated XLM-R feature cache: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\features.npz
+Fold 1/5 fitted and scored on held-out rows
+Fold 2/5 fitted and scored on held-out rows
+Fold 3/5 fitted and scored on held-out rows
+Fold 4/5 fitted and scored on held-out rows
+Fold 5/5 fitted and scored on held-out rows
+Official grouped development CV F1: 0.7632764947919356 (76.3276%)
+Reference prediction check: exact_match
+Fitting full-data checkpoint; this step does not measure test F1.
+Full-data checkpoint: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\model.joblib (1.0s)
+Verified 1983 checkpoint predictions; official F1 0.7632764947919356

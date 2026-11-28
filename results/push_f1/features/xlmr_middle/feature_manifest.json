@@ -1,0 +1,37 @@
+{
+  "identity": {
+    "version": 1,
+    "model": {
+      "model_name": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "query_prefix": "",
+      "passage_prefix": ""
+    },
+    "model_weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+    "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+    "source_features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+    "radius": 160,
+    "max_length": 512,
+    "layer_groups": {
+      "last4": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "middle": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "documents_encoder": "Original frozen XLM-R full sentences",
+    "target_view": "xlmr_middle"
+  },
+  "features_sha256": "74788955936c5c133c77fef195b0586f4ee6a9425150d471a32bcec0183438d9",
+  "rows": 1983,
+  "target_dimension": 768,
+  "labels_read": false,
+  "elapsed_seconds": 265.7692503000144
+}

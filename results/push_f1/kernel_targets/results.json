@@ -1,0 +1,788 @@
+{
+  "protocol": {
+    "specs": [
+      {
+        "name": "xlmr_last4_center_rbf_c1.0",
+        "view": "xlmr_last4",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_last4_center_rbf_c10.0",
+        "view": "xlmr_last4",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_last4_center_rbf_c100.0",
+        "view": "xlmr_last4",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 100.0
+      },
+      {
+        "name": "xlmr_last4_whiten_rbf_c0.1",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_last4_whiten_rbf_c1.0",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_last4_whiten_rbf_c10.0",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_last4_whiten_poly_c0.1",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_last4_whiten_poly_c1.0",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_last4_whiten_poly_c10.0",
+        "view": "xlmr_last4",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_middle_center_rbf_c1.0",
+        "view": "xlmr_middle",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_middle_center_rbf_c10.0",
+        "view": "xlmr_middle",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_middle_center_rbf_c100.0",
+        "view": "xlmr_middle",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 100.0
+      },
+      {
+        "name": "xlmr_middle_whiten_rbf_c0.1",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_middle_whiten_rbf_c1.0",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_middle_whiten_rbf_c10.0",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_middle_whiten_poly_c0.1",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_middle_whiten_poly_c1.0",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_middle_whiten_poly_c10.0",
+        "view": "xlmr_middle",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_concat_center_rbf_c1.0",
+        "view": "xlmr_concat",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_concat_center_rbf_c10.0",
+        "view": "xlmr_concat",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_concat_center_rbf_c100.0",
+        "view": "xlmr_concat",
+        "scaling": "center",
+        "kernel": "rbf",
+        "C": 100.0
+      },
+      {
+        "name": "xlmr_concat_whiten_rbf_c0.1",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_concat_whiten_rbf_c1.0",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_concat_whiten_rbf_c10.0",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "rbf",
+        "C": 10.0
+      },
+      {
+        "name": "xlmr_concat_whiten_poly_c0.1",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 0.1
+      },
+      {
+        "name": "xlmr_concat_whiten_poly_c1.0",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 1.0
+      },
+      {
+        "name": "xlmr_concat_whiten_poly_c10.0",
+        "view": "xlmr_concat",
+        "scaling": "whiten",
+        "kernel": "poly",
+        "C": 10.0
+      }
+    ],
+    "encoder_views": {
+      "xlmr_last4": {
+        "identity": {
+          "version": 1,
+          "model": {
+            "model_name": "FacebookAI/xlm-roberta-base",
+            "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+            "query_prefix": "",
+            "passage_prefix": ""
+          },
+          "model_weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+          "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+          "source_features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+          "radius": 160,
+          "max_length": 512,
+          "layer_groups": {
+            "last4": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "middle": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "documents_encoder": "Original frozen XLM-R full sentences",
+          "target_view": "xlmr_last4"
+        },
+        "features_sha256": "33673db516ef5a9c81b88f9a58988a9e37592fef6a4ce52fdafc291242f4999b",
+        "rows": 1983,
+        "target_dimension": 768,
+        "labels_read": false,
+        "elapsed_seconds": 265.3225793999154
+      },
+      "xlmr_middle": {
+        "identity": {
+          "version": 1,
+          "model": {
+            "model_name": "FacebookAI/xlm-roberta-base",
+            "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+            "query_prefix": "",
+            "passage_prefix": ""
+          },
+          "model_weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+          "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+          "source_features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+          "radius": 160,
+          "max_length": 512,
+          "layer_groups": {
+            "last4": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "middle": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "documents_encoder": "Original frozen XLM-R full sentences",
+          "target_view": "xlmr_middle"
+        },
+        "features_sha256": "74788955936c5c133c77fef195b0586f4ee6a9425150d471a32bcec0183438d9",
+        "rows": 1983,
+        "target_dimension": 768,
+        "labels_read": false,
+        "elapsed_seconds": 265.7692503000144
+      },
+      "xlmr_concat": {
+        "identity": {
+          "version": 1,
+          "model": {
+            "model_name": "FacebookAI/xlm-roberta-base",
+            "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+            "query_prefix": "",
+            "passage_prefix": ""
+          },
+          "model_weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+          "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+          "source_features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+          "radius": 160,
+          "max_length": 512,
+          "layer_groups": {
+            "last4": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "middle": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "documents_encoder": "Original frozen XLM-R full sentences",
+          "target_view": "xlmr_concat"
+        },
+        "features_sha256": "60f529d19629860a33700c3735b7b3beac91afc9179f5fd17861aa57810d77b0",
+        "rows": 1983,
+        "target_dimension": 1536,
+        "labels_read": false,
+        "elapsed_seconds": 266.4511845000088
+      }
+    },
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "seed": 42,
+    "threshold_shrinkages": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "sources": {
+      "scripts\\evaluate_kernel_targets.py": "4fd4f8a71d31f3449dad1d515338781ca0f31630eceed84bfae91947ab1ecbd1",
+      "scripts\\push_f1.py": "0e9495e535b26a619ba519c9d06eed0b33c61cdcf02ff79395b1ac5c7595d1f1"
+    },
+    "selection": "All settings and thresholds train-only; original grouped splits unchanged",
+    "metric": "Official equal-word macro-F1",
+    "target": 0.8,
+    "limitations": "Repeated development model search. Highest fixed candidate is exploratory; no final hidden-test score.",
+    "original_cache_signature": "0d63a00b4692",
+    "archive_note": "Only XLM-R fixed-component evidence is retained. Current reproduction is in Assignment_3/best_xlmr."
+  },
+  "summary": [
+    {
+      "system": "fixed_xlmr_last4_center_rbf_c1.0",
+      "official_f1": 0.7308865620248716,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.736514199678106,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6261110086667896,
+        "fröken": 0.6278870829769033,
+        "förort": 0.8266358463726885,
+        "herre": 0.6399491094147582,
+        "kvinna": 0.8132001068325714,
+        "motiv": 0.9187226515222047,
+        "skär": 0.6326836581709145,
+        "suga": 0.8175388967468176
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_center_rbf_c10.0",
+      "official_f1": 0.707251512395095,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7731539424280351,
+        "exportera": 0.4844290657439446,
+        "fru": 0.6041279669762641,
+        "fröken": 0.6598542740358984,
+        "förort": 0.8062447107033095,
+        "herre": 0.5885132679025808,
+        "kvinna": 0.8375766110319887,
+        "motiv": 0.9031004883824183,
+        "skär": 0.6081959020489756,
+        "suga": 0.8073188946975355
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_center_rbf_c100.0",
+      "official_f1": 0.707251512395095,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7731539424280351,
+        "exportera": 0.4844290657439446,
+        "fru": 0.6041279669762641,
+        "fröken": 0.6598542740358984,
+        "förort": 0.8062447107033095,
+        "herre": 0.5885132679025808,
+        "kvinna": 0.8375766110319887,
+        "motiv": 0.9031004883824183,
+        "skär": 0.6081959020489756,
+        "suga": 0.8073188946975355
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_rbf_c0.1",
+      "official_f1": 0.633500450414075,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6134126333059885,
+        "exportera": 0.6345972458026787,
+        "fru": 0.5107142857142857,
+        "fröken": 0.5147796988287786,
+        "förort": 0.7462606837606838,
+        "herre": 0.5461626575028637,
+        "kvinna": 0.7357295448094534,
+        "motiv": 0.8976793248945147,
+        "skär": 0.6081959020489756,
+        "suga": 0.5274725274725275
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_rbf_c1.0",
+      "official_f1": 0.7381062000682684,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7196784696784697,
+        "exportera": 0.5861111111111111,
+        "fru": 0.6593138383605802,
+        "fröken": 0.7494800831866901,
+        "förort": 0.8064516129032258,
+        "herre": 0.6499466837278738,
+        "kvinna": 0.8329154922997867,
+        "motiv": 0.9113138882415159,
+        "skär": 0.6201996476805638,
+        "suga": 0.8456511734928671
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_rbf_c10.0",
+      "official_f1": 0.7057419965336634,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7451406120760959,
+        "exportera": 0.4844290657439446,
+        "fru": 0.6432291666666666,
+        "fröken": 0.6286585365853659,
+        "förort": 0.79288227695871,
+        "herre": 0.5964828897338403,
+        "kvinna": 0.8276401401401401,
+        "motiv": 0.9149620105201637,
+        "skär": 0.6072859744990893,
+        "suga": 0.8167092924126172
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_poly_c0.1",
+      "official_f1": 0.7261266764115449,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6555151515151515,
+        "exportera": 0.6526806526806527,
+        "fru": 0.5636085960510526,
+        "fröken": 0.697391304347826,
+        "förort": 0.8199919996444287,
+        "herre": 0.6398181818181818,
+        "kvinna": 0.8343599005850661,
+        "motiv": 0.929559631319244,
+        "skär": 0.6171875,
+        "suga": 0.8511538461538461
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_poly_c1.0",
+      "official_f1": 0.7504071497753235,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7252631578947368,
+        "exportera": 0.6526806526806527,
+        "fru": 0.6762340384981895,
+        "fröken": 0.8051511758118701,
+        "förort": 0.8065893023876217,
+        "herre": 0.5885132679025808,
+        "kvinna": 0.8547634049015331,
+        "motiv": 0.9187226515222047,
+        "skär": 0.625,
+        "suga": 0.8511538461538461
+      }
+    },
+    {
+      "system": "fixed_xlmr_last4_whiten_poly_c10.0",
+      "official_f1": 0.7428850844940016,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7388242999836254,
+        "exportera": 0.6526806526806527,
+        "fru": 0.6713150397360924,
+        "fröken": 0.8051511758118701,
+        "förort": 0.8065893023876217,
+        "herre": 0.5627953471464922,
+        "kvinna": 0.8274367126268722,
+        "motiv": 0.887904468412943,
+        "skär": 0.625,
+        "suga": 0.8511538461538461
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_center_rbf_c1.0",
+      "official_f1": 0.7105730146119632,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6574312714776632,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6096866096866097,
+        "fröken": 0.6042809364548495,
+        "förort": 0.84,
+        "herre": 0.5847303125972698,
+        "kvinna": 0.819013938007073,
+        "motiv": 0.8956733400003773,
+        "skär": 0.6508774244623301,
+        "suga": 0.7744132535664979
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_center_rbf_c10.0",
+      "official_f1": 0.6971176500690446,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7009335649153279,
+        "exportera": 0.6696230598669624,
+        "fru": 0.5913792274017415,
+        "fröken": 0.6168168168168168,
+        "förort": 0.8064516129032258,
+        "herre": 0.5157794676806083,
+        "kvinna": 0.7928571428571429,
+        "motiv": 0.8927594701010533,
+        "skär": 0.6326530612244898,
+        "suga": 0.7519230769230769
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_center_rbf_c100.0",
+      "official_f1": 0.6971176500690446,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7009335649153279,
+        "exportera": 0.6696230598669624,
+        "fru": 0.5913792274017415,
+        "fröken": 0.6168168168168168,
+        "förort": 0.8064516129032258,
+        "herre": 0.5157794676806083,
+        "kvinna": 0.7928571428571429,
+        "motiv": 0.8927594701010533,
+        "skär": 0.6326530612244898,
+        "suga": 0.7519230769230769
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_rbf_c0.1",
+      "official_f1": 0.5988048293616783,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.458955223880597,
+        "exportera": 0.7043650793650793,
+        "fru": 0.535100742311771,
+        "fröken": 0.5077160493827161,
+        "förort": 0.7309899569583931,
+        "herre": 0.5381262266294804,
+        "kvinna": 0.6913378090715572,
+        "motiv": 0.8862117121310865,
+        "skär": 0.517757809157039,
+        "suga": 0.41748768472906406
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_rbf_c1.0",
+      "official_f1": 0.7033559708232919,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6877563576702215,
+        "exportera": 0.5990003844675125,
+        "fru": 0.5965702407760263,
+        "fröken": 0.6168168168168168,
+        "förort": 0.8199279711884754,
+        "herre": 0.5695817490494297,
+        "kvinna": 0.8185685685685686,
+        "motiv": 0.8996497086955733,
+        "skär": 0.6241494494618335,
+        "suga": 0.8015384615384615
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_rbf_c10.0",
+      "official_f1": 0.716962910875812,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7491859991859993,
+        "exportera": 0.5990003844675125,
+        "fru": 0.6134982638888888,
+        "fröken": 0.7216989514839168,
+        "förort": 0.8196071444479087,
+        "herre": 0.5370774263904035,
+        "kvinna": 0.8058207072673196,
+        "motiv": 0.8923338759804647,
+        "skär": 0.6421906693711967,
+        "suga": 0.7892156862745098
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_poly_c0.1",
+      "official_f1": 0.713648842074699,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6521693783896538,
+        "exportera": 0.6840989399293287,
+        "fru": 0.5663413347401741,
+        "fröken": 0.6802507836990596,
+        "förort": 0.7998576765700054,
+        "herre": 0.6190889241168905,
+        "kvinna": 0.8260842118553122,
+        "motiv": 0.9078856717251652,
+        "skär": 0.6287878787878788,
+        "suga": 0.771923620933522
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_poly_c1.0",
+      "official_f1": 0.7410737407916007,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6762888738902445,
+        "exportera": 0.6380566801619434,
+        "fru": 0.6698795180722892,
+        "fröken": 0.7719528178243775,
+        "förort": 0.8398861412560042,
+        "herre": 0.5740802675585285,
+        "kvinna": 0.7931034482758621,
+        "motiv": 0.9090708574579542,
+        "skär": 0.7120726495726495,
+        "suga": 0.8263461538461538
+      }
+    },
+    {
+      "system": "fixed_xlmr_middle_whiten_poly_c10.0",
+      "official_f1": 0.7453974564734763,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.718948085284719,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6918875502008032,
+        "fröken": 0.8242424242424242,
+        "förort": 0.8266358463726885,
+        "herre": 0.5398373983739837,
+        "kvinna": 0.781880341880342,
+        "motiv": 0.8909131803868646,
+        "skär": 0.6951994590939825,
+        "suga": 0.8148072190319935
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_center_rbf_c1.0",
+      "official_f1": 0.7100249722105575,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6606634106634106,
+        "exportera": 0.6696230598669624,
+        "fru": 0.622096399535424,
+        "fröken": 0.5471471471471472,
+        "förort": 0.8399715504978662,
+        "herre": 0.6096152863638686,
+        "kvinna": 0.8260842118553122,
+        "motiv": 0.8909131803868646,
+        "skär": 0.6597222222222222,
+        "suga": 0.7744132535664979
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_center_rbf_c10.0",
+      "official_f1": 0.695425312679703,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7622825109736104,
+        "exportera": 0.5861111111111111,
+        "fru": 0.6224409448818897,
+        "fröken": 0.5605051664753158,
+        "förort": 0.8199279711884754,
+        "herre": 0.5486443381180224,
+        "kvinna": 0.8503537245110279,
+        "motiv": 0.9066550936845481,
+        "skär": 0.5704109589041095,
+        "suga": 0.7269213069489185
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_center_rbf_c100.0",
+      "official_f1": 0.695425312679703,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7622825109736104,
+        "exportera": 0.5861111111111111,
+        "fru": 0.6224409448818897,
+        "fröken": 0.5605051664753158,
+        "förort": 0.8199279711884754,
+        "herre": 0.5486443381180224,
+        "kvinna": 0.8503537245110279,
+        "motiv": 0.9066550936845481,
+        "skär": 0.5704109589041095,
+        "suga": 0.7269213069489185
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_rbf_c0.1",
+      "official_f1": 0.6151308400456582,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.5573870573870574,
+        "exportera": 0.5723657236572366,
+        "fru": 0.5100561753303268,
+        "fröken": 0.5077160493827161,
+        "förort": 0.7598292118840064,
+        "herre": 0.5500794912559619,
+        "kvinna": 0.7234743411927878,
+        "motiv": 0.87976389572061,
+        "skär": 0.6055871212121212,
+        "suga": 0.4850493334337576
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_rbf_c1.0",
+      "official_f1": 0.7181408800343825,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7070707070707071,
+        "exportera": 0.5990003844675125,
+        "fru": 0.568503937007874,
+        "fröken": 0.7070707070707071,
+        "förort": 0.7996794871794872,
+        "herre": 0.597742474916388,
+        "kvinna": 0.8509313014029996,
+        "motiv": 0.9207760858122946,
+        "skär": 0.6179975498385121,
+        "suga": 0.812636165577342
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_rbf_c10.0",
+      "official_f1": 0.7299573743990665,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7704407333639753,
+        "exportera": 0.5990003844675125,
+        "fru": 0.5685562015503876,
+        "fröken": 0.7835436289319353,
+        "förort": 0.7788104919790875,
+        "herre": 0.6016634676903391,
+        "kvinna": 0.838139534883721,
+        "motiv": 0.9138671007843717,
+        "skär": 0.5999010268464678,
+        "suga": 0.8456511734928671
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_poly_c0.1",
+      "official_f1": 0.7237011616540118,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.688265586720664,
+        "exportera": 0.6380566801619434,
+        "fru": 0.5590896741969864,
+        "fröken": 0.667462971810798,
+        "förort": 0.806658073692164,
+        "herre": 0.6226666666666667,
+        "kvinna": 0.838139534883721,
+        "motiv": 0.9197684036393714,
+        "skär": 0.6374269005847952,
+        "suga": 0.8594771241830066
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_poly_c1.0",
+      "official_f1": 0.7632764947919356,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7225765306122449,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6803333333333333,
+        "fröken": 0.8408536585365853,
+        "förort": 0.8266358463726885,
+        "herre": 0.5847303125972698,
+        "kvinna": 0.8360231990823761,
+        "motiv": 0.9197684036393714,
+        "skär": 0.6726462946925647,
+        "suga": 0.8795743091859597
+      }
+    },
+    {
+      "system": "fixed_xlmr_concat_whiten_poly_c10.0",
+      "official_f1": 0.747013644355365,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.71,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6600496277915633,
+        "fröken": 0.8242424242424242,
+        "förort": 0.8333259255966932,
+        "herre": 0.542680608365019,
+        "kvinna": 0.809759297572791,
+        "motiv": 0.8749413970932958,
+        "skär": 0.6840747904577691,
+        "suga": 0.861439312567132
+      }
+    }
+  ],
+  "elapsed_seconds": 87.51582250010688
+}

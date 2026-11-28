@@ -1,0 +1,176 @@
+{
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "outer_seed": 42,
+  "inner_seed": "42 + outer_fold * 10",
+  "grouping": "near_dup_groups(Jaccard >= 0.80)",
+  "headline_metric": "official equal-word macro-F1",
+  "components": {
+    "docs_base": [
+      "docs",
+      0.1,
+      false
+    ],
+    "docs_weighted": [
+      "docs",
+      0.1,
+      true
+    ],
+    "legacy_both_base": [
+      "legacy_both",
+      0.1,
+      false
+    ],
+    "fixed_both_base": [
+      "fixed_both",
+      0.1,
+      false
+    ],
+    "window_mean_base": [
+      "window_mean",
+      0.1,
+      false
+    ],
+    "target_base": [
+      "target",
+      0.1,
+      false
+    ],
+    "legacy_ensemble_dense": [
+      "legacy_both",
+      0.05,
+      true
+    ],
+    "fixed_ensemble_dense": [
+      "fixed_both",
+      0.05,
+      true
+    ],
+    "target_ensemble_dense": [
+      "target",
+      0.05,
+      true
+    ],
+    "docs_target_dense": [
+      "docs_target",
+      0.05,
+      true
+    ],
+    "lemma_svm": [
+      "svm",
+      null,
+      true
+    ]
+  },
+  "ablations": {
+    "baseline_docs": [
+      "docs_base",
+      1.0,
+      0.5,
+      null
+    ],
+    "minority_weighting_only": [
+      "docs_weighted",
+      1.0,
+      0.5,
+      "baseline_docs"
+    ],
+    "threshold_selection_only": [
+      "docs_base",
+      1.0,
+      "select",
+      "baseline_docs"
+    ],
+    "legacy_context_control": [
+      "legacy_both_base",
+      1.0,
+      0.5,
+      "baseline_docs"
+    ],
+    "context_offsets_only": [
+      "fixed_both_base",
+      1.0,
+      0.5,
+      "legacy_context_control"
+    ],
+    "window_mean_control": [
+      "window_mean_base",
+      1.0,
+      0.5,
+      "baseline_docs"
+    ],
+    "target_token_pooling_only": [
+      "target_base",
+      1.0,
+      0.5,
+      "window_mean_control"
+    ],
+    "original_ensemble": [
+      "legacy_ensemble_dense",
+      0.8,
+      0.5,
+      "baseline_docs"
+    ],
+    "offset_ensemble": [
+      "fixed_ensemble_dense",
+      0.8,
+      0.5,
+      "original_ensemble"
+    ],
+    "combined_inner_selected": [
+      null,
+      null,
+      null,
+      "baseline_docs"
+    ]
+  },
+  "combined_components": [
+    "docs_base",
+    "docs_weighted",
+    "fixed_both_base",
+    "fixed_ensemble_dense",
+    "target_base",
+    "target_ensemble_dense",
+    "docs_target_dense"
+  ],
+  "combined_dense_weights": [
+    1.0,
+    0.8
+  ],
+  "shrinkage_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "feature_signatures": {
+    "docs": "d00b62dd856735186a49d74e143867fc98f2fe4818bf156c4a3b58447979816b",
+    "legacy_both": "63195a342c10559e4b77ec5b14c1b82ac82fe721390616289e747c3d90d415f5",
+    "fixed_both": "d28588c55c411ae390ef5b21ae325c7ec9d65653a282252abce044700b39509a",
+    "window_mean": "ab1e75e793b9a03ac9d8f3034a95d6b929da00f137671f6b77c06352b5e1ff7d",
+    "target": "51102c3d842d74c9c8d22a96aa4929e7fe4bb916eb6d9b6d9eac6d240e6347db",
+    "docs_target": "801e73a052868f42a4f09485be61018e638157ed308f5d7c2898814ced7d51ef"
+  },
+  "code_signature": "02d947795c754b143fb86f510bb7efcf780d67b721182bebd6a5a80d5bf65e69",
+  "source_sha256": {
+    "scripts/stage3_definition_matching.py": "e43a5bc82a1620703b507caf890ab894c1099a2820b791e70fbe4aae5535fbf2",
+    "eval_harness.py": "35d5bdbdbb80feb62eb31ac866851f83253706818b22c3884b68cf3a40c8e95e",
+    "scripts/evaluate_separate_fixes.py": "59d23ee8c01016685c71fb068c769764e19767cbfe1618e526365fd061d0d320",
+    "scripts/prepare_fix_features.py": "62bbe0e80c99a82cf2a94068ccedc5e23c2b067a373f1d59a9dac5b1dc6c8dc5",
+    "src/eda/embedding_analysis.py": "da1c41b2cf13f2de23dabd2fd30b70c00358c83fd5600d718b7446bb87a50a19"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "torch": "2.13.0",
+    "transformers": "5.14.1"
+  },
+  "rows": 1983,
+  "near_duplicate_groups": 1972,
+  "data_signature": "a04540ba4bd3da33e0126d4f4e7ae8948b4c90a24da72a706e2fc399bf80b4ce",
+  "original_only": false,
+  "limitations": "Reused development data; outer splits were inspected previously. No hidden-test or untouched-holdout claim."
+}

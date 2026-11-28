@@ -1,0 +1,9 @@
+{
+  "pairs_at_jaccard_0_80": 14,
+  "pairs_not_in_same_existing_group": 0,
+  "cross_outer_fold_pairs": 0,
+  "cross_outer_fold_exact_pairs": 0,
+  "affected_rows": [],
+  "cross_outer_fold_examples": [],
+  "omitted_group_examples": []
+}

@@ -1,0 +1,20 @@
+{
+  "system": "fixed_xlmr_concat_whiten_poly_c1.0",
+  "official_f1": 0.7632764947919356,
+  "target_reached": false,
+  "per_word": {
+    "dumpa": 0.7225765306122449,
+    "exportera": 0.6696230598669624,
+    "fru": 0.6803333333333333,
+    "fröken": 0.8408536585365853,
+    "förort": 0.8266358463726885,
+    "herre": 0.5847303125972698,
+    "kvinna": 0.8360231990823761,
+    "motiv": 0.9197684036393714,
+    "skär": 0.6726462946925647,
+    "suga": 0.8795743091859597
+  },
+  "scope": "Grouped development CV, fixed XLM-R-only candidate selected during development search",
+  "input_fingerprint": "3744b61cef87c4c653863177b1b43ae386482573e106273e048a211e617ffad8",
+  "label_fingerprint": "1462311695662e77a1511f167cf93f80c7528765e1fa054ef27615b4a193ad78"
+}

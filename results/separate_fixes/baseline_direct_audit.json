@@ -1,0 +1,9 @@
+{
+  "direct_original_function_official_f1": 0.680828635100571,
+  "new_runner_baseline_official_f1": 0.680828635100571,
+  "difference_between_current_paths": 0.0,
+  "historical_report_official_f1": 0.687341393284888,
+  "difference_vs_historical_report": -0.006512758184316958,
+  "historical_score_reproduced": false,
+  "note": "Current original feature-store/model/CV path; no historical artifacts overwritten. Historical result has no saved row-level dense predictions to compare."
+}

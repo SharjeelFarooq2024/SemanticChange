@@ -1,0 +1,15 @@
+{
+  "replayed_prediction_rows": 1983,
+  "group_leakage": false,
+  "official_f1": 0.7632764947919356,
+  "vendored_official_f1": 0.7632764947919355,
+  "reference_check": {
+    "status": "exact_match",
+    "prediction_disagreements": 0,
+    "outer_folds_match": true,
+    "expected_official_f1": 0.7632764947919356,
+    "actual_official_f1": 0.7632764947919356,
+    "difference": 0.0
+  },
+  "checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e"
+}

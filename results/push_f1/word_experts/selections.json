@@ -1,0 +1,1212 @@
+[
+  {
+    "system": "best_global_candidate",
+    "fold": 0,
+    "component": "local_rbf_target_docs_c100.0",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.475,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.5777265971254659,
+        "exportera": 0.5212132072984441,
+        "fru": 0.602616468611205,
+        "fröken": 0.475,
+        "förort": 0.5163493092670888,
+        "herre": 0.5309513446217696,
+        "kvinna": 0.5114674619774636,
+        "motiv": 0.4553316296037726,
+        "skär": 0.5232802839474681,
+        "suga": 0.49434852239968696
+      }
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "dumpa",
+    "component": "local_linear_dense_lexical",
+    "shrinkage": 0.0,
+    "threshold": 0.4828907401431302
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "dumpa",
+    "component": "local_linear_dense_lexical",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.5,
+      "per_word": {
+        "dumpa": 0.4828907401431302
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "exportera",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.4332900562523981
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "exportera",
+    "component": "local_lr_target_c0.01",
+    "weight": 0.25,
+    "calibration": {
+      "global_threshold": 0.7875,
+      "per_word": {
+        "exportera": 0.7875
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "fru",
+    "component": "reference_docs_base",
+    "shrinkage": 0.0,
+    "threshold": 0.7308897244936977
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "fru",
+    "component": "reference_docs_base",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.7374999999999999,
+      "per_word": {
+        "fru": 0.7308897244936977
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "fröken",
+    "component": "local_rbf_target_docs_c100.0",
+    "shrinkage": 0.0,
+    "threshold": 0.475
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "fröken",
+    "component": "local_linear_dense_lexical",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.325,
+      "per_word": {
+        "fröken": 0.325
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "förort",
+    "component": "local_lr_target_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.728297975763742
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "förort",
+    "component": "local_rbf_target_docs_c100.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5,
+      "per_word": {
+        "förort": 0.5080097149382077
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "herre",
+    "component": "local_rbf_docs_c10",
+    "shrinkage": 0.0,
+    "threshold": 0.5813877500252316
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "herre",
+    "component": "local_rbf_docs_c10",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.6,
+      "per_word": {
+        "herre": 0.5813877500252316
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "kvinna",
+    "component": "local_rbf_target_docs_c100.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5114674619774636
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "kvinna",
+    "component": "local_rbf_target_docs_c100.0",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.5125,
+      "per_word": {
+        "kvinna": 0.5114674619774636
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "motiv",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.20372779206343836
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "motiv",
+    "component": "local_rbf_target_docs_c10.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.4125,
+      "per_word": {
+        "motiv": 0.41282668255398625
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "skär",
+    "component": "global_lr_meta_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.5194425909558077
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "skär",
+    "component": "global_lr_meta_c0.1",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.625,
+      "per_word": {
+        "skär": 0.6244762354978457
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 0,
+    "word": "suga",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.48511426820114806
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 0,
+    "word": "suga",
+    "component": "local_lr_target_c0.1",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.325,
+      "per_word": {
+        "suga": 0.325
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "best_global_candidate",
+    "fold": 1,
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.45,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.4413532878347377,
+        "exportera": 0.735123261441579,
+        "fru": 0.44689493973220124,
+        "fröken": 0.4615508453638731,
+        "förort": 0.4610170310226288,
+        "herre": 0.6539136409567254,
+        "kvinna": 0.6421015466728532,
+        "motiv": 0.361641135448578,
+        "skär": 0.3481461382996725,
+        "suga": 0.45
+      }
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "dumpa",
+    "component": "local_lexical_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.4842706393289503
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "dumpa",
+    "component": "global_lr_meta_c0.1",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.475,
+      "per_word": {
+        "dumpa": 0.4736088098536424
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "exportera",
+    "component": "local_rbf_target_docs_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.2989276181272096
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "exportera",
+    "component": "local_rbf_target_docs_c1.0",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.3,
+      "per_word": {
+        "exportera": 0.2989276181272096
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "fru",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.48663096321110766
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "fru",
+    "component": "local_linear_dense_lexical",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5875,
+      "per_word": {
+        "fru": 0.5781005117448492
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "fröken",
+    "component": "reference_docs_base",
+    "shrinkage": 0.0,
+    "threshold": 0.5810675026898746
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "fröken",
+    "component": "reference_lemma_svm",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.3375,
+      "per_word": {
+        "fröken": 0.33470467710261476
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "förort",
+    "component": "local_rbf_target_docs_c100.0",
+    "shrinkage": 0.0,
+    "threshold": 0.4943881924425305
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "förort",
+    "component": "reference_target_ensemble_dense",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.5875,
+      "per_word": {
+        "förort": 0.5875
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "herre",
+    "component": "local_rbf_target_meta_c100.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5902636184223307
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "herre",
+    "component": "local_rbf_docs_c10",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.6,
+      "per_word": {
+        "herre": 0.5486477933136849
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "kvinna",
+    "component": "reference_target_ensemble_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.5827748377113862
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "kvinna",
+    "component": "local_rbf_target_c100.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.45,
+      "per_word": {
+        "kvinna": 0.47134682735250977
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "motiv",
+    "component": "local_rbf_target_c10.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5130143460989522
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "motiv",
+    "component": "local_rbf_target_c10.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.45,
+      "per_word": {
+        "motiv": 0.45
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "skär",
+    "component": "local_rbf_target_docs_c100.0",
+    "shrinkage": 0.0,
+    "threshold": 0.6383940812406771
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "skär",
+    "component": "global_lr_meta_c0.1",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.5249999999999999,
+      "per_word": {
+        "skär": 0.5249999999999999
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 1,
+    "word": "suga",
+    "component": "local_lr_target_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.42845411502275765
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 1,
+    "word": "suga",
+    "component": "local_rbf_target_docs_c100.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.3875,
+      "per_word": {
+        "suga": 0.41744460263689015
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "best_global_candidate",
+    "fold": 2,
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.3651072321265353,
+        "exportera": 0.42377145928693566,
+        "fru": 0.5658788164969628,
+        "fröken": 0.617493899322309,
+        "förort": 0.47017516246744856,
+        "herre": 0.492661558656599,
+        "kvinna": 0.5594863586921331,
+        "motiv": 0.44589239055245655,
+        "skär": 0.39117564966318485,
+        "suga": 0.4260905598710843
+      }
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "dumpa",
+    "component": "local_lexical_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.47194090363695534
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "dumpa",
+    "component": "local_rbf_target_meta_c100.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "dumpa": 0.5660440484432775
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "exportera",
+    "component": "local_lr_target_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "exportera",
+    "component": "local_lr_target_c1.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.625,
+      "per_word": {
+        "exportera": 0.625
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "fru",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.49606665263845195
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "fru",
+    "component": "reference_target_base",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.475,
+      "per_word": {
+        "fru": 0.47432413614721286
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "fröken",
+    "component": "local_rbf_target_meta_c10.0",
+    "shrinkage": 0.0,
+    "threshold": 0.7110292743451339
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "fröken",
+    "component": "reference_lemma_svm",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.475,
+      "per_word": {
+        "fröken": 0.475
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "förort",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.47017516246744856
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "förort",
+    "component": "local_lr_target_c0.1",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "per_word": {
+        "förort": 0.4810434989932044
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "herre",
+    "component": "reference_docs_base",
+    "shrinkage": 0.0,
+    "threshold": 0.3199025450538412
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "herre",
+    "component": "reference_docs_base",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.3,
+      "per_word": {
+        "herre": 0.3
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "kvinna",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.5594863586921331
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "kvinna",
+    "component": "local_lr_target_c0.01",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.5125,
+      "per_word": {
+        "kvinna": 0.5594863586921331
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "motiv",
+    "component": "local_rbf_target_docs_c10.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5105547855085617
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "motiv",
+    "component": "local_rbf_target_c10.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "per_word": {
+        "motiv": 0.44370175835946823
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "skär",
+    "component": "local_rbf_target_meta_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5737673397078792
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "skär",
+    "component": "local_rbf_target_meta_c1.0",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "skär": 0.5737673397078792
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 2,
+    "word": "suga",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.4260905598710843
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 2,
+    "word": "suga",
+    "component": "local_lr_target_c0.01",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.4125,
+      "per_word": {
+        "suga": 0.4125
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "best_global_candidate",
+    "fold": 3,
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.5625,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.5473140561540908,
+        "exportera": 0.612285494106828,
+        "fru": 0.4291500240288424,
+        "fröken": 0.47531634193772615,
+        "förort": 0.6140665882115577,
+        "herre": 0.5347651700230813,
+        "kvinna": 0.649837678643169,
+        "motiv": 0.5055548339508937,
+        "skär": 0.5724336555491363,
+        "suga": 0.49813416204135386
+      }
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "dumpa",
+    "component": "local_lexical_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.44710698519183223
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "dumpa",
+    "component": "local_lexical_c1.0",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.45,
+      "per_word": {
+        "dumpa": 0.44710698519183223
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "exportera",
+    "component": "local_rbf_target_docs_c10.0",
+    "shrinkage": 0.0,
+    "threshold": 0.3962420260918898
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "exportera",
+    "component": "local_rbf_target_docs_c10.0",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.39999999999999997,
+      "per_word": {
+        "exportera": 0.3962420260918898
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "fru",
+    "component": "local_rbf_target_docs_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.31103742305778936
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "fru",
+    "component": "local_rbf_target_meta_c1.0",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.3125,
+      "per_word": {
+        "fru": 0.30968434144443296
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "fröken",
+    "component": "local_lr_target_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.36977724466647766
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "fröken",
+    "component": "local_lr_target_c0.1",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.3,
+      "per_word": {
+        "fröken": 0.3
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "förort",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.7618204982927221
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "förort",
+    "component": "local_rbf_target_c1.0",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "förort": 0.5625
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "herre",
+    "component": "local_rbf_target_docs_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.6515539505512575
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "herre",
+    "component": "local_rbf_target_docs_c1.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5375,
+      "per_word": {
+        "herre": 0.5428006694820948
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "kvinna",
+    "component": "reference_docs_target_dense",
+    "shrinkage": 0.0,
+    "threshold": 0.3162690073756791
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "kvinna",
+    "component": "local_lr_target_c0.1",
+    "weight": 0.25,
+    "calibration": {
+      "global_threshold": 0.3125,
+      "per_word": {
+        "kvinna": 0.322328513412911
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "motiv",
+    "component": "global_lr_meta_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.698455771163917
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "motiv",
+    "component": "global_lr_meta_c0.01",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.46249999999999997,
+      "per_word": {
+        "motiv": 0.46249999999999997
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "skär",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.5724336555491363
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "skär",
+    "component": "local_lr_target_c0.01",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.575,
+      "per_word": {
+        "skär": 0.5724336555491363
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 3,
+    "word": "suga",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.49813416204135386
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 3,
+    "word": "suga",
+    "component": "local_lr_target_c0.01",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "per_word": {
+        "suga": 0.43689826406697885
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "best_global_candidate",
+    "fold": 4,
+    "component": "local_lr_target_c1.0",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.325,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.47317062057317216,
+        "exportera": 0.6297554222947488,
+        "fru": 0.7546485355628285,
+        "fröken": 0.13100923402525264,
+        "förort": 0.7867541288324361,
+        "herre": 0.5126075069645363,
+        "kvinna": 0.5880181974122167,
+        "motiv": 0.38747969265692755,
+        "skär": 0.25700610758307385,
+        "suga": 0.217342285931349
+      }
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "dumpa",
+    "component": "local_lr_target_c0.1",
+    "shrinkage": 0.0,
+    "threshold": 0.5268779961689376
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "dumpa",
+    "component": "reference_target_ensemble_dense",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5375,
+      "per_word": {
+        "dumpa": 0.5427975742067659
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "exportera",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.4329885704115194
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "exportera",
+    "component": "local_lr_target_c0.01",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "per_word": {
+        "exportera": 0.4329885704115194
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "fru",
+    "component": "reference_target_base",
+    "shrinkage": 0.0,
+    "threshold": 0.6783772445316272
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "fru",
+    "component": "reference_target_base",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.6749999999999999,
+      "per_word": {
+        "fru": 0.6749999999999999
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "fröken",
+    "component": "local_rbf_target_meta_c10.0",
+    "shrinkage": 0.0,
+    "threshold": 0.7228668407796464
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "fröken",
+    "component": "reference_lemma_svm",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.3,
+      "per_word": {
+        "fröken": 0.3
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "förort",
+    "component": "reference_target_base",
+    "shrinkage": 0.0,
+    "threshold": 0.695590886846029
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "förort",
+    "component": "local_rbf_target_meta_c100.0",
+    "weight": 0.5,
+    "calibration": {
+      "global_threshold": 0.425,
+      "per_word": {
+        "förort": 0.425
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "herre",
+    "component": "local_lr_target_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.5126075069645363
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "herre",
+    "component": "local_lr_target_c1.0",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.425,
+      "per_word": {
+        "herre": 0.425
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "kvinna",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.5604677513887367
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "kvinna",
+    "component": "local_lr_target_c0.01",
+    "weight": 1.0,
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "kvinna": 0.5604677513887367
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "motiv",
+    "component": "local_lr_target_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.45847161826577604
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "motiv",
+    "component": "local_lr_target_c0.01",
+    "weight": 0.25,
+    "calibration": {
+      "global_threshold": 0.3375,
+      "per_word": {
+        "motiv": 0.3341102507753769
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "skär",
+    "component": "global_lr_meta_c0.01",
+    "shrinkage": 0.0,
+    "threshold": 0.5893531858559091
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "skär",
+    "component": "global_lr_meta_c0.01",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.5375,
+      "per_word": {
+        "skär": 0.5355607917303794
+      },
+      "shrinkage": 0.0
+    }
+  },
+  {
+    "system": "per_word_selected",
+    "fold": 4,
+    "word": "suga",
+    "component": "local_lr_target_c1.0",
+    "shrinkage": 0.0,
+    "threshold": 0.217342285931349
+  },
+  {
+    "system": "word_expert_blend",
+    "fold": 4,
+    "word": "suga",
+    "component": "local_lr_target_c0.1",
+    "weight": 0.75,
+    "calibration": {
+      "global_threshold": 0.3625,
+      "per_word": {
+        "suga": 0.3625
+      },
+      "shrinkage": 0.0
+    }
+  }
+]

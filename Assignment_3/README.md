@@ -1,4 +1,21 @@
-# Assignment 3: selected model and results
+# Assignment 3: main XLM-R-only model
+
+The main model is **XLM-R target-layer features + per-word polynomial SVM**, with recorded official grouped development CV F1 **0.7632764947919356 (76.3276%)**. The encoder is exclusively `FacebookAI/xlm-roberta-base`.
+
+**Start here: [best_xlmr/README.md](best_xlmr/README.md)** for the exact configuration, pinned installation instructions, a one-command reproduction, full-data training, checkpoint verification and prediction on new inputs. The implementation and reference predictions are in [best_xlmr/](best_xlmr/).
+
+[Ablation coverage and results](best_xlmr/ABLATIONS.md) maps the four original retrieval requirements to existing evidence and reports ten new matched controls for the final XLM-R classifier over three seeds. The full model's three-seed mean is **74.6037% (SD 1.4943 percentage points)**; 76.3276% is the reference-seed CV result.
+
+```powershell
+python -B Assignment_3/best_xlmr/run.py reproduce --data-dir data/raw/dev/SV --allow-download
+python -B Assignment_3/scripts/infer.py --input my_usages.jsonl --output my_predictions.jsonl
+```
+
+The inference default now points to `best_xlmr/artifacts/model.joblib`. The reported 76.3276% is held-out development CV, not a final hidden-test result. The original required comparison systems remain as historical experiment evidence below.
+
+The current archive is [xlmr_final_package.zip](xlmr_final_package.zip), containing the main XLM-R model, trained checkpoints, reference data, reproduction instructions, ablations and retained historical comparisons. Extract it into an empty directory and run commands from the extracted root containing `Assignment_3` and `data`. Pretrained encoder weights are downloaded at the pinned revision using `--allow-download`. [PACKAGE_MANIFEST.json](PACKAGE_MANIFEST.json) lists every bundled source/artifact hash; [final_package.json](final_package.json) records the archive hash. Rebuild with `python -B Assignment_3/scripts/package_xlmr.py`.
+
+## Historical comparison package
 
 The selected model is `advanced_hybrid`: official F1 **0.666339 ? 0.021437** over five grouped development splits, pooled macro F1 **0.828844**, accuracy **0.844255**. The official 0.8 target remains unmet; these reused development splits do not establish hidden-test performance.
 
@@ -6,9 +23,9 @@ The selected model is `advanced_hybrid`: official F1 **0.666339 ? 0.021437** ove
 - [results/](results/): seed statistics, paired tests, per-word metrics, quantified errors, representative examples, figure and JSON findings.
 - [runs/advanced_hybrid/](runs/advanced_hybrid/): five fitted model checkpoints, predictions, official JSONL, frozen selections, grouped splits, hardware and measured resource logs.
 - [runs/completed/](runs/completed/): retained baseline and ablation evidence, frozen representations and comparison analyses.
-- [final_package.zip](final_package.zip): one package with code, configurations, permitted local data, actual fitted models and reproducibility artifacts.
+- The current XLM-R archive above also retains this historical comparison evidence.
 - [RUNNING.md](RUNNING.md): execution, inference and verification commands.
 
-Inference and the default demo use the selected model. Discarded intermediate and neural pilot result artifacts, duplicate archives and superseded result tables have been removed. Baselines and ablations are retained for assignment comparisons. Training-only candidate search traces remain part of the selected system's reproducibility evidence. Historical reports and retired source remain locally outside the final package.
+The historical hybrid remains available through an explicit checkpoint path. Current inference and demo defaults use the XLM-R-only model above. Baselines and original retrieval ablations are retained for assignment comparisons; the older ZIP has been superseded by the current archive.
 
 The official scorer is unmodified and pinned in `vendor/official/`. Official F1 and secondary metrics remain separate. No paper, detailed report or slides are produced.

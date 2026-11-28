@@ -1,0 +1,134 @@
+{
+  "scope": "outer_training_only",
+  "training_rows": 1588,
+  "trained_words": [
+    "dumpa",
+    "exportera",
+    "fru",
+    "fröken",
+    "förort",
+    "herre",
+    "kvinna",
+    "motiv",
+    "skär",
+    "suga"
+  ],
+  "input_fingerprint": "96a0fe86b9bb0236f17db6c96f071a88ad3d0486073c20109593cb0d140bdcbd",
+  "environment": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "logical_cpus": 8,
+    "device": "cpu",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.13.0",
+      "transformers": "5.14.1",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "1.24.0",
+      "safetensors": "0.8.0",
+      "joblib": "1.3.2",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "source_sha256": {
+    "ablations.py": "a16143f80bc0c6d0778b007eea6aabc244238f0f694bf035ab2a7c8aa7f2e19b",
+    "features.py": "56c998724ad329bba61ffdd56d29325ca79daa72a6d0f23af9d42a30fd89d802",
+    "pipeline.py": "73be08a3e3257f649d826512f20fff4330ec3edc2af0214d83fc70f2c404c77b",
+    "run.py": "0ddd8a89fe2745511e0be5c6f4cae92023c2e71c4f771272e98ab2f94ce73452",
+    "__init__.py": "25d0ae6448bcd2e1b80f9f49a5c490b0e52c1c4572b21062f46047f876a6bafa"
+  },
+  "checkpoint_sha256": "0d03d44f23c4f2f70e8993096e98847d04306d113ecb6412c95be84e8f12dd7d",
+  "bytes": 5716633,
+  "calibration": {
+    "global_threshold": 0.4875,
+    "per_word": {
+      "dumpa": 0.44896781880858877,
+      "exportera": 0.5289689525988345,
+      "fru": 0.527050470814816,
+      "fröken": 0.40044700407055833,
+      "förort": 0.4828944077323978,
+      "herre": 0.43929068362246504,
+      "kvinna": 0.4863583090990822,
+      "motiv": 0.49666929691644823,
+      "skär": 0.44176276500346673,
+      "suga": 0.4585836144591928
+    },
+    "shrinkage": 0.5
+  },
+  "config": {
+    "schema_version": 1,
+    "model_name": "xlmr_target_layers_word_poly_svm",
+    "encoder": {
+      "name": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "files_sha256": {
+        "config.json": "d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579",
+        "model.safetensors": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+        "tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      }
+    },
+    "features": {
+      "radius_characters": 160,
+      "max_length": 512,
+      "upper_layers": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "middle_layers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "concatenation_order": [
+        "upper",
+        "middle"
+      ],
+      "dimension": 1536,
+      "normalization": "l2_after_concatenation",
+      "batch_size": 2,
+      "torch_threads": 2,
+      "device": "cpu"
+    },
+    "classifier": {
+      "per_word": true,
+      "standard_scaler": true,
+      "C": 1.0,
+      "kernel": "poly",
+      "degree": 2,
+      "coef0": 1.0,
+      "gamma": "scale",
+      "class_weight": "balanced",
+      "cache_size_mb": 32,
+      "random_state": 42
+    },
+    "evaluation": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "outer_seed": 42,
+      "inner_seed_base": 42,
+      "inner_seed_fold_multiplier": 10,
+      "near_duplicate_jaccard": 0.8,
+      "threshold_shrinkage": 0.5,
+      "global_threshold_start": 0.025,
+      "global_threshold_end": 0.975,
+      "global_threshold_points": 77,
+      "numerical_threads": 2
+    },
+    "reference": {
+      "official_f1": 0.7632764947919356,
+      "rows": 1983,
+      "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+      "labels_sha256": "234395809f4c46e3defccb1f7467e5aadc58d76c1e57cdbce90becb6abc60f81",
+      "evaluation_scope": "Grouped development cross-validation; not a final hidden-test score"
+    }
+  }
+}

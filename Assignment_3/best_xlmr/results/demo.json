@@ -1,0 +1,26 @@
+{
+  "system": "xlmr_target_layers_word_poly_svm",
+  "mode": "fitted_checkpoint_inference",
+  "predictions": [
+    {
+      "word": "kvinna",
+      "sentence_id": "137d9286_62_69",
+      "prediction": 0
+    },
+    {
+      "word": "kvinna",
+      "sentence_id": "b382a5e9_92_98",
+      "prediction": 0
+    },
+    {
+      "word": "kvinna",
+      "sentence_id": "28ffffe7_42_50",
+      "prediction": 0
+    },
+    {
+      "word": "kvinna",
+      "sentence_id": "3754909a_117_124",
+      "prediction": 0
+    }
+  ]
+}

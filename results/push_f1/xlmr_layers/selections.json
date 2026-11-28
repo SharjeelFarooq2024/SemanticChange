@@ -1,0 +1,472 @@
+[
+  {
+    "fold": 0,
+    "policy": "nested_selected",
+    "component": "xlmr_last4_scaled_c0.003",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.5499999999999999,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.5401311912884242,
+        "exportera": 0.5499999999999999,
+        "fru": 0.25613662821437705,
+        "fröken": 0.5232427598532623,
+        "förort": 0.5035253402368185,
+        "herre": 0.55589926023472,
+        "kvinna": 0.5176460797679343,
+        "motiv": 0.5026455473181813,
+        "skär": 0.5499999999999999,
+        "suga": 0.4980115298444936
+      }
+    }
+  },
+  {
+    "fold": 0,
+    "policy": "regularized_selected",
+    "component": "xlmr_concat_scaled_c0.003",
+    "shrinkage": 0.5,
+    "calibration": {
+      "global_threshold": 0.5375,
+      "shrinkage": 0.5,
+      "per_word": {
+        "dumpa": 0.542216469751319,
+        "exportera": 0.5047153043875843,
+        "fru": 0.5104087442149406,
+        "fröken": 0.5420757546578889,
+        "förort": 0.4425079288881217,
+        "herre": 0.44439632816547564,
+        "kvinna": 0.5591358208791621,
+        "motiv": 0.5878556562784849,
+        "skär": 0.5308845701090308,
+        "suga": 0.4935346297027696
+      }
+    }
+  },
+  {
+    "fold": 0,
+    "policy": "layer_average",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.4875,
+      "per_word": {
+        "dumpa": 0.5210210001473278,
+        "exportera": 0.4875,
+        "fru": 0.5124084460779733,
+        "fröken": 0.4713397572923048,
+        "förort": 0.5362186450706887,
+        "herre": 0.38614274443643126,
+        "kvinna": 0.5260019801571137,
+        "motiv": 0.5456646023747369,
+        "skär": 0.5028874131320118,
+        "suga": 0.4553816953783646
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 0,
+    "policy": "layer_baseline_blend",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "dumpa": 0.5820825835391398,
+        "exportera": 0.5625,
+        "fru": 0.4678873594231008,
+        "fröken": 0.5615882811442112,
+        "förort": 0.5689881776929301,
+        "herre": 0.517401968675682,
+        "kvinna": 0.5167258688819087,
+        "motiv": 0.5373602683037276,
+        "skär": 0.5699296299505403,
+        "suga": 0.49310488592301926
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 1,
+    "policy": "nested_selected",
+    "component": "xlmr_concat_scaled_c0.1",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.35,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.47571421715293083,
+        "exportera": 0.8572300245664373,
+        "fru": 0.5773883139630236,
+        "fröken": 0.042318747045077945,
+        "förort": 0.6086229353747155,
+        "herre": 0.3001904796244057,
+        "kvinna": 0.39088359996209965,
+        "motiv": 0.22402066039191715,
+        "skär": 0.349425512754512,
+        "suga": 0.22470953288417297
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "policy": "regularized_selected",
+    "component": "xlmr_last4_scaled_c0.003",
+    "shrinkage": 0.5,
+    "calibration": {
+      "global_threshold": 0.5375,
+      "shrinkage": 0.5,
+      "per_word": {
+        "dumpa": 0.4718563806299229,
+        "exportera": 0.5830451763904625,
+        "fru": 0.4979242838246943,
+        "fröken": 0.4405235166627455,
+        "förort": 0.5384925045334137,
+        "herre": 0.5748118347329589,
+        "kvinna": 0.5375,
+        "motiv": 0.4717084785380957,
+        "skär": 0.5556308049094512,
+        "suga": 0.48217689113252027
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "policy": "layer_average",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.5125,
+      "per_word": {
+        "dumpa": 0.5611696006801522,
+        "exportera": 0.5890800436001373,
+        "fru": 0.4758024171040878,
+        "fröken": 0.371848140290483,
+        "förort": 0.5550991969423725,
+        "herre": 0.5066376913713249,
+        "kvinna": 0.5002426094973967,
+        "motiv": 0.4310460880376154,
+        "skär": 0.48437227626017537,
+        "suga": 0.519199724636371
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 1,
+    "policy": "layer_baseline_blend",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "dumpa": 0.5070665784627938,
+        "exportera": 0.6415851940433175,
+        "fru": 0.555766861940103,
+        "fröken": 0.4348166268088237,
+        "förort": 0.514606842024009,
+        "herre": 0.5611363385395761,
+        "kvinna": 0.5105263489589521,
+        "motiv": 0.45650798886406196,
+        "skär": 0.5450638707798707,
+        "suga": 0.5131358115723218
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 2,
+    "policy": "nested_selected",
+    "component": "xlmr_last4_scaled_c0.01",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.425,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.5701436590298625,
+        "exportera": 0.425,
+        "fru": 0.6246917915535666,
+        "fröken": 0.425,
+        "förort": 0.5232557455707434,
+        "herre": 0.5442180569959993,
+        "kvinna": 0.43452369772267535,
+        "motiv": 0.34353580333854317,
+        "skär": 0.40024579300117225,
+        "suga": 0.40539862835590806
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "policy": "regularized_selected",
+    "component": "xlmr_last4_scaled_c0.01",
+    "shrinkage": 0.5,
+    "calibration": {
+      "global_threshold": 0.425,
+      "shrinkage": 0.5,
+      "per_word": {
+        "dumpa": 0.4975718295149313,
+        "exportera": 0.425,
+        "fru": 0.5248458957767833,
+        "fröken": 0.425,
+        "förort": 0.4741278727853717,
+        "herre": 0.4846090284979997,
+        "kvinna": 0.42976184886133767,
+        "motiv": 0.3842679016692716,
+        "skär": 0.41262289650058614,
+        "suga": 0.415199314177954
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "policy": "layer_average",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.5125,
+      "per_word": {
+        "dumpa": 0.4347829970766486,
+        "exportera": 0.4832762218566129,
+        "fru": 0.43027356166856834,
+        "fröken": 0.3480999846593141,
+        "förort": 0.5125,
+        "herre": 0.49384423816092327,
+        "kvinna": 0.5174791205618477,
+        "motiv": 0.5200169556429994,
+        "skär": 0.3821577626748059,
+        "suga": 0.5030823900025821
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 2,
+    "policy": "layer_baseline_blend",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.46249999999999997,
+      "per_word": {
+        "dumpa": 0.4080522933736441,
+        "exportera": 0.4570462285180255,
+        "fru": 0.5178316400786341,
+        "fröken": 0.4050144549564338,
+        "förort": 0.5086982817800489,
+        "herre": 0.5087056196996433,
+        "kvinna": 0.5071643334132796,
+        "motiv": 0.48661197649144194,
+        "skär": 0.44028030915316696,
+        "suga": 0.46249999999999997
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 3,
+    "policy": "nested_selected",
+    "component": "xlmr_concat_scaled_c0.001",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.5125,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.4432715352359854,
+        "exportera": 0.4863156173315749,
+        "fru": 0.333861863421508,
+        "fröken": 0.5125,
+        "förort": 0.45384171402629325,
+        "herre": 0.6354845796814799,
+        "kvinna": 0.5865050339509487,
+        "motiv": 0.5993272152139213,
+        "skär": 0.5548446957181867,
+        "suga": 0.49264783468130935
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "policy": "regularized_selected",
+    "component": "xlmr_concat_scaled_c0.01",
+    "shrinkage": 0.5,
+    "calibration": {
+      "global_threshold": 0.4125,
+      "shrinkage": 0.5,
+      "per_word": {
+        "dumpa": 0.4084994669288333,
+        "exportera": 0.5147159286665732,
+        "fru": 0.3685561665975946,
+        "fröken": 0.4125,
+        "förort": 0.4045949731730594,
+        "herre": 0.45172306050737254,
+        "kvinna": 0.47286546089997566,
+        "motiv": 0.46754202387633775,
+        "skär": 0.4125,
+        "suga": 0.39608652486002294
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "policy": "layer_average",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.425,
+      "per_word": {
+        "dumpa": 0.5027294914478573,
+        "exportera": 0.47639794865195617,
+        "fru": 0.37886464777537604,
+        "fröken": 0.4382679723788957,
+        "förort": 0.41745399362994584,
+        "herre": 0.4746440085242236,
+        "kvinna": 0.4786930477810619,
+        "motiv": 0.48185983256874687,
+        "skär": 0.44480605126998884,
+        "suga": 0.4166310577609609
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 3,
+    "policy": "layer_baseline_blend",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.45,
+      "per_word": {
+        "dumpa": 0.552884467737398,
+        "exportera": 0.5037216953494924,
+        "fru": 0.44011799793572426,
+        "fröken": 0.45,
+        "förort": 0.40384233193896957,
+        "herre": 0.4876492735469954,
+        "kvinna": 0.509444870862928,
+        "motiv": 0.45,
+        "skär": 0.4591867970443597,
+        "suga": 0.45898453125041194
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 4,
+    "policy": "nested_selected",
+    "component": "xlmr_concat_scaled_c0.03",
+    "shrinkage": 0.0,
+    "calibration": {
+      "global_threshold": 0.425,
+      "shrinkage": 0.0,
+      "per_word": {
+        "dumpa": 0.6378740676380266,
+        "exportera": 0.7610218747826684,
+        "fru": 0.6233366608363777,
+        "fröken": 0.3019956382548749,
+        "förort": 0.7141026123146257,
+        "herre": 0.43768535637966066,
+        "kvinna": 0.3776755823218939,
+        "motiv": 0.21573778218365897,
+        "skär": 0.20858304678151557,
+        "suga": 0.375598102795103
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "policy": "regularized_selected",
+    "component": "xlmr_middle_scaled_c0.01",
+    "shrinkage": 0.5,
+    "calibration": {
+      "global_threshold": 0.4375,
+      "shrinkage": 0.5,
+      "per_word": {
+        "dumpa": 0.49846701899587137,
+        "exportera": 0.4461077345309826,
+        "fru": 0.43673222650886123,
+        "fröken": 0.5058000055725083,
+        "förort": 0.46202575808184854,
+        "herre": 0.3888208270200034,
+        "kvinna": 0.44545461445121803,
+        "motiv": 0.36806493696958514,
+        "skär": 0.4247718483145367,
+        "suga": 0.42848344625854545
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "policy": "layer_average",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.39999999999999997,
+      "per_word": {
+        "dumpa": 0.5272454613027423,
+        "exportera": 0.527756788322998,
+        "fru": 0.4728425277855205,
+        "fröken": 0.39822131779622605,
+        "förort": 0.48509163566134406,
+        "herre": 0.41799806133371975,
+        "kvinna": 0.4887626616820594,
+        "motiv": 0.38885446171950444,
+        "skär": 0.34634731979159306,
+        "suga": 0.4199337151733099
+      },
+      "shrinkage": 0.5
+    }
+  },
+  {
+    "fold": 4,
+    "policy": "layer_baseline_blend",
+    "components": [
+      "xlmr_last4_scaled_c0.01",
+      "xlmr_middle_scaled_c0.01",
+      "xlmr_concat_scaled_c0.01"
+    ],
+    "calibration": {
+      "global_threshold": 0.5625,
+      "per_word": {
+        "dumpa": 0.5597127811957563,
+        "exportera": 0.5563875864624056,
+        "fru": 0.5580637730121367,
+        "fröken": 0.4713637729477992,
+        "förort": 0.5477167472914659,
+        "herre": 0.5433981055810904,
+        "kvinna": 0.5286945107957041,
+        "motiv": 0.5337807030787874,
+        "skär": 0.5161701451984294,
+        "suga": 0.4965434927365829
+      },
+      "shrinkage": 0.5
+    }
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "all_prediction_files_match_vendored_official_scorer": true,
+  "original_gold_labels_match": true,
+  "rows_per_system": 1983,
+  "systems_checked": 10,
+  "near_duplicate_groups": 1972,
+  "groups_crossing_outer_folds": 0,
+  "source_files_match_run_hashes": {
+    "scripts/stage3_definition_matching.py": true,
+    "eval_harness.py": true,
+    "scripts/evaluate_separate_fixes.py": true,
+    "scripts/prepare_fix_features.py": true,
+    "src/eda/embedding_analysis.py": true
+  },
+  "baseline_direct_audit": {
+    "direct_original_function_official_f1": 0.680828635100571,
+    "new_runner_baseline_official_f1": 0.680828635100571,
+    "difference_between_current_paths": 0.0,
+    "historical_report_official_f1": 0.687341393284888,
+    "difference_vs_historical_report": -0.006512758184316958,
+    "historical_score_reproduced": false,
+    "note": "Current original feature-store/model/CV path; no historical artifacts overwritten. Historical result has no saved row-level dense predictions to compare."
+  },
+  "tests": "python -B -m pytest tests -q: 28 passed, 1 warning",
+  "systems": [
+    {
+      "system": "baseline_docs",
+      "rows": 1983,
+      "vendored_official_f1": 0.680828635100571,
+      "predictions_sha256": "19b05763cbb8157102576efbd42559bc5a1f0f5c477da2a96c8d6925793229dd"
+    },
+    {
+      "system": "minority_weighting_only",
+      "rows": 1983,
+      "vendored_official_f1": 0.6848016143347744,
+      "predictions_sha256": "0e67ece72da2e0ce0fb31ad8db31c7dc0e99deb952c1474ff03cc448acec4e6a"
+    },
+    {
+      "system": "threshold_selection_only",
+      "rows": 1983,
+      "vendored_official_f1": 0.6845479909063643,
+      "predictions_sha256": "0d518daf37d79d752a99a3fd976e6466796aa7b707415be1fef07b679a5b3a87"
+    },
+    {
+      "system": "legacy_context_control",
+      "rows": 1983,
+      "vendored_official_f1": 0.6873299826882702,
+      "predictions_sha256": "404a06464bf86add0d833bdcdb14ab3ab43a06252bcff61def0efe4c9864369e"
+    },
+    {
+      "system": "context_offsets_only",
+      "rows": 1983,
+      "vendored_official_f1": 0.6956831934039549,
+      "predictions_sha256": "10a6c0175ab8bd7c156861d696a6c6ab8b7870089b4718d1891bd9417851b06c"
+    },
+    {
+      "system": "window_mean_control",
+      "rows": 1983,
+      "vendored_official_f1": 0.6598562306928517,
+      "predictions_sha256": "46045b81eb112f437178b6238bb0b44d922466fa6f9839f0a16b08b027147811"
+    },
+    {
+      "system": "target_token_pooling_only",
+      "rows": 1983,
+      "vendored_official_f1": 0.722788460974649,
+      "predictions_sha256": "dea1489ab40294a757622c09dbeb459d5f0daf2532be91ba461cb57cf97c8834"
+    },
+    {
+      "system": "original_ensemble",
+      "rows": 1983,
+      "vendored_official_f1": 0.6884671968409009,
+      "predictions_sha256": "b01389e06e1fccda2871c15b98d87bbaca0e944d667d3228513485da59b29b63"
+    },
+    {
+      "system": "offset_ensemble",
+      "rows": 1983,
+      "vendored_official_f1": 0.7018373724490383,
+      "predictions_sha256": "1b0bec027401db85aacf08488fe14610c3b8bd17b8adbdc9fa24e2134f7b9577"
+    },
+    {
+      "system": "combined_inner_selected",
+      "rows": 1983,
+      "vendored_official_f1": 0.7251681288332146,
+      "predictions_sha256": "35080f5fb8786f1902b541aae9784082401bd9a70bb41a11a5a51547d534784d"
+    }
+  ]
+}

@@ -4,11 +4,13 @@ Separates training/calibration source (--train_dir) from target prediction input
 so unlabeled unseen JSONL inputs are supported natively.
 
 Modes:
-- 'auto'        : Uses 'dense_xlmr' (0.6873 Nested CV) if cached XLM-R features or local weights cover
-                  the inputs; cleanly falls back to calibrated 'baseline_svm' (0.6268 Nested CV) otherwise.
-- 'dense_xlmr'  : Official adopted Dense XLM-R Definition Interaction Head (Docs, C=0.1).
+- 'auto'        : Uses 'dense_xlmr' if cached XLM-R features or local weights cover
+                  the inputs; falls back to calibrated 'baseline_svm' otherwise.
+- 'dense_xlmr'  : Dense XLM-R Definition Interaction Head (Docs, C=0.1).
 - 'baseline_svm': Word/Char TF-IDF Linear SVM with inner-OOF calibrated thresholds.
-- 'ensemble_xlmr_svm': Exploratory Dual-Context Dense XLM-R + Lemma-Balanced SVM (0.7006 Nested CV, 0.7168 LOPO).
+- 'ensemble_xlmr_svm': Dual-Context Dense XLM-R + Lemma-Balanced SVM.
+  Use --dense_cache to select the separately generated corrected-window cache.
+  Current ablation scores and reproduction commands are in README.md.
 """
 import argparse
 import json
@@ -67,14 +69,14 @@ def load_custom_data(data_dir: Path, require_labels: bool = False) -> pd.DataFra
     return data
 
 
-def _build_model_factory(model_type: str, train_df: pd.DataFrame, target_df: pd.DataFrame):
+def _build_model_factory(model_type: str, train_df: pd.DataFrame, target_df: pd.DataFrame, dense_cache: Path | None = None):
     """Resolve model architecture and cleanly handle fallback if dense artifacts are unavailable."""
     if model_type == "baseline_svm":
         return "baseline_svm", lambda s: BaselineSVMWrapper(seed=s)
 
     mode = "both" if model_type == "ensemble_xlmr_svm" else "docs"
     try:
-        store = DenseFeatureStore(encoder="xlmr", mode=mode)
+        store = DenseFeatureStore(encoder="xlmr", mode=mode, cache_path=dense_cache)
         # Preflight check on target rows if not all cached (verify weights exist locally)
         if not store.has_all_cached(target_df) or not store.has_all_cached(train_df):
             # Trigger resolution check without mutating if weights absent
@@ -137,6 +139,7 @@ def run_prediction(
     train_dir: Path | None = None,
     model_type: str = "auto",
     shrinkage: float = 0.5,
+    dense_cache: Path | None = None,
 ):
     train_source = Path(train_dir) if train_dir is not None else ROOT / "data/raw/dev/SV"
     data_dir = Path(data_dir)
@@ -148,7 +151,7 @@ def run_prediction(
     print(f"Loading training/calibration data from {train_source}...")
     train_df = load_custom_data(data_dir=train_source, require_labels=True)
 
-    resolved_name, model_factory = _build_model_factory(model_type, train_df, target_df)
+    resolved_name, model_factory = _build_model_factory(model_type, train_df, target_df, dense_cache=dense_cache)
     print(f"Fitting and calibrating system: {resolved_name} (shrinkage={shrinkage})...")
     model, calibration = train_and_calibrate(train_df, model_factory, shrinkage=shrinkage)
 
@@ -207,13 +210,19 @@ def main():
         help="Model architecture (default: auto -> dense_xlmr with baseline_svm fallback)",
     )
     parser.add_argument(
+        "--dense_cache",
+        type=Path,
+        default=None,
+        help="Optional corrected XLM-R representation cache; original benchmark cache is preserved",
+    )
+    parser.add_argument(
         "--shrinkage",
         type=float,
         default=0.5,
         help="Calibration shrinkage toward global threshold (default 0.5)",
     )
     args = parser.parse_args()
-    run_prediction(args.data_dir, args.output_path, args.train_dir, args.model, args.shrinkage)
+    run_prediction(args.data_dir, args.output_path, args.train_dir, args.model, args.shrinkage, args.dense_cache)
 
 
 if __name__ == "__main__":

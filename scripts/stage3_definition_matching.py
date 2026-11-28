@@ -52,6 +52,7 @@ class DenseFeatureStore:
         shuffle_definitions: bool = False,
         seed: int = 42,
         root: Path = ROOT,
+        cache_path: Path | None = None,
     ):
         self.encoder = encoder
         self.mode = mode
@@ -60,7 +61,7 @@ class DenseFeatureStore:
         self.root = Path(root)
 
         artifact_name = "xlmr_base.npz" if encoder == "xlmr" else "e5_small.npz"
-        cache_path = self.root / "Assignment_3/runs/completed/artifacts" / artifact_name
+        cache_path = Path(cache_path) if cache_path is not None else self.root / "Assignment_3/runs/completed/artifacts" / artifact_name
         if not cache_path.exists():
             raise FileNotFoundError(
                 f"Missing dense representation cache: {cache_path}. "
@@ -112,7 +113,7 @@ class DenseFeatureStore:
                 return False
         return True
 
-    def _encode_unseen(self, missing_rows: list[tuple[int, str, str]]) -> None:
+    def _encode_unseen(self, missing_rows: list[tuple[int, str, str]], source_rows: pd.DataFrame | None = None) -> None:
         """Encode unseen sentences locally when model weights are cached on disk."""
         if self.encoder != "xlmr":
             raise FileNotFoundError(
@@ -140,7 +141,8 @@ class DenseFeatureStore:
 
         ctx_vecs = None
         if self.mode in ("ctx", "both"):
-            ctx_texts = [build_usage_context({"word": w, "text": t}) for _, w, t in missing_rows]
+            ctx_texts = [build_usage_context(source_rows.iloc[i] if source_rows is not None else {"word": w, "text": t})
+                         for i, w, t in missing_rows]
             ctx_vecs = encode_texts(tokenizer, model, ctx_texts, torch.device("cpu"), batch_size=4, max_length=max_len)
             ctx_vecs = ctx_vecs / np.clip(np.linalg.norm(ctx_vecs, axis=1, keepdims=True), 1e-12, None)
 
@@ -182,7 +184,7 @@ class DenseFeatureStore:
                     missing.append((i, w, txt))
 
         if missing:
-            self._encode_unseen(missing)
+            self._encode_unseen(missing, source_rows=df)
             for i, w, txt in missing:
                 key = hashlib.sha256(f"{w}\t{txt}".encode("utf-8")).hexdigest()
                 d_v, c_v = self._live_cache[key]

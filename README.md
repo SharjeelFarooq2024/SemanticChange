@@ -2,13 +2,54 @@
 
 Swedish usage classification and semantic change experiments for SemEval-2027 Task 3.
 
+**Current main model: XLM-R only, official development CV F1 76.3276%.** Complete source, pinned environment, exact reproduction, training and inference instructions: [Assignment_3/best_xlmr/README.md](Assignment_3/best_xlmr/README.md). Assignment 3's default inference uses this model. Earlier results below are historical experiments.
+
+## Separate-fix evaluation — 28 November 2026
+
+The best observed **official F1 is 0.725168 (72.52%)**, using inner-selected target-token/sentence features, minority weighting, an SVM blend and per-word thresholds. The matched document-only baseline is **0.680829 (68.08%)**, a gain of **4.43 percentage points**. The paired 10-word bootstrap interval for this gain is **[+1.22, +7.30] percentage points**; this remains a development-data comparison, with no hidden-test or new LOPO/LOLO result.
+
+Each comparison uses the same five outer folds and three inner folds, grouping near-duplicate contexts. Thresholds and combined-model choices use outer-training inner OOF predictions only. The table uses a separate matched control where needed to isolate the changed feature.
+
+| Change | Matched control F1 | Result F1 | Change (percentage points) |
+| :--- | ---: | ---: | ---: |
+| Minority weighting only | 68.08% | 68.48% | +0.40 |
+| Training-selected threshold shrinkage only | 68.08% | 68.45% | +0.37 |
+| Annotated offsets instead of lemma search, sentence + window model | 68.73% | 69.57% | +0.84 |
+| Target-token pooling instead of mean pooling of the same offset window | 65.99% | 72.28% | +6.29 |
+| Offset correction in the existing ensemble | 68.85% | 70.18% | +1.34 |
+| Combined, selected inside training folds | 68.08% | **72.52%** | **+4.43** |
+
+The offset correction changes 701 of 1,983 windows. Unchanged re-encoded windows agree with the original features (maximum absolute difference `3.82e-6`). Target-token pooling gives the largest isolated gain. Weighting, shrinkage selection and window corrections individually have paired bootstrap intervals that include zero. The combined model still loses F1 on `herre` and `skär` relative to the matched baseline.
+
+The historical **68.73% document-only** and **70.06% ensemble** figures below were not reproduced by this run. A separate run through the original feature-store/model/CV function confirms the new **68.08% document-only baseline exactly**. Historical result files and representation caches are preserved. See [baseline audit](results/separate_fixes/baseline_direct_audit.json), [all results](results/separate_fixes/summary_all.csv), [protocol](results/separate_fixes/protocol_all.json), and [per-word predictions/diagnostics](results/separate_fixes/).
+
+```powershell
+python -B scripts/prepare_fix_features.py --batch-size 2
+python -B scripts/evaluate_separate_fixes.py --threads 2
+python -B -m pytest tests -q
+```
+
+The experiment uses the existing pinned XLM-R weights locally and writes separate feature caches, predictions and fold selections under `results/separate_fixes/`. `predict.py --model auto` still uses the document-only model; the 72.52% result is the combined CV experiment. The corrected-window ensemble can be used explicitly with `--model ensemble_xlmr_svm --dense_cache results/separate_fixes/features/offset_features.npz`.
+
+The follow-up [comparison/leakage audit](results/separate_fixes/audit/audit.json) checks all 55 component caches, all 15 inner folds, and exhaustive full-text and offset-window pairs at Jaccard >= 0.80. It finds no cross-fold pairs at that threshold or shared sentence-ID prefixes. These checks do not establish independence of articles/sources or absence of pretrained-corpus contamination.
+
+The controls answer different questions: target pooling gains **6.29 points against window mean pooling**, and **4.20 points against the normal full-sentence baseline**. The combined model adds just **0.24 points over target pooling alone**, with an unadjusted paired-word 95% interval **[-1.61, +2.04] points**. Its superiority over that stronger control is not established. All bootstrap intervals above condition on the same OOF predictions across ten words; they do not measure retraining or development-selection uncertainty. As a conservative sensitivity check, exact two-sided word sign-flip tests followed by Holm correction over the six original comparisons give adjusted p-values **0.1055** for pooling versus window mean and **0.1660** for combined versus the sentence baseline. None of the six comparisons passes 0.05 under that test family. The numerical gains are promising development evidence, rather than confirmed improvement on untouched data.
+
+The audit also replays all 50 selected outer-test prediction sets from the saved component probabilities and recorded thresholds. Separate [inference probes](results/separate_fixes/audit/inference_probes.json) reproduce a live-cache issue: an existing `(word, sentence_id)` can select an old cached embedding even when the input text changes. `predict.py` additionally determines its "held-out" score label from different directory paths without verifying data disjointness. These issues are outside the saved CV runner, which uses checked, immutable raw-row-aligned arrays. They remain open inference issues; the audit does not modify the historical training/evaluation code or its recorded source hashes.
+
+```powershell
+python -B scripts/audit_fix_comparisons.py
+```
+
+## Historical experiments
+
 > **SemEval-2027 Task 3** — Swedish development set  
 > Phases complete: **EDA** ✅ | **Baseline A (Classical ML)** ✅ | **Baseline B (Frozen XLM-R)** ✅ | **Assignment 2 (Core Retrieval & Evaluation)** ✅ | **Assignment 3 Part 1 (Experiments & Statistics)** ✅ | **Subtask 2 SOTA Audit & Calibration** ✅  
 > Methodological fixes applied: **Dynamic k-selection (Subtask 1)** ✅ | **Morphological ablation masking (Subtask 2)** ✅ | **Leak-free near-duplicate grouping** ✅ | **Train-only threshold calibration** ✅
 
 ---
 
-## 🌟 Subtask 2 SOTA: Dense Definition Interaction Head (Nested CV F1: 0.6873 | 5×5 Strict CV: 0.6809)
+## Historical Subtask 2 audit: Dense Definition Interaction Head
 
 Following a rigorous audit of SemEval-2027 Task 3, Subtask 2 (across all **10 historical periods**, `1880-1883` to `2022-2023`), we eliminated near-duplicate data leakage, enforced strict 3-fold inner out-of-fold threshold calibration, and added temporal/lemma generalization tracking via **Dense Definition Interaction Modeling (XLM-R)**:
 

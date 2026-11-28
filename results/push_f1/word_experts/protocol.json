@@ -1,0 +1,154 @@
+{
+  "stage": "word_experts",
+  "specs": [
+    {
+      "name": "local_lr_target_c0.01",
+      "kind": "lr",
+      "view": "target",
+      "C": 0.01,
+      "local": true
+    },
+    {
+      "name": "local_lr_target_c0.1",
+      "kind": "lr",
+      "view": "target",
+      "C": 0.1,
+      "local": true
+    },
+    {
+      "name": "local_lr_target_c1.0",
+      "kind": "lr",
+      "view": "target",
+      "C": 1.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_c1.0",
+      "kind": "rbf",
+      "view": "target",
+      "C": 1.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_c10.0",
+      "kind": "rbf",
+      "view": "target",
+      "C": 10.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_c100.0",
+      "kind": "rbf",
+      "view": "target",
+      "C": 100.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_docs_c1.0",
+      "kind": "rbf",
+      "view": "target_docs",
+      "C": 1.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_docs_c10.0",
+      "kind": "rbf",
+      "view": "target_docs",
+      "C": 10.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_docs_c100.0",
+      "kind": "rbf",
+      "view": "target_docs",
+      "C": 100.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_meta_c1.0",
+      "kind": "rbf",
+      "view": "target_meta",
+      "C": 1.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_meta_c10.0",
+      "kind": "rbf",
+      "view": "target_meta",
+      "C": 10.0,
+      "local": true
+    },
+    {
+      "name": "local_rbf_target_meta_c100.0",
+      "kind": "rbf",
+      "view": "target_meta",
+      "C": 100.0,
+      "local": true
+    },
+    {
+      "name": "local_lexical_c0.1",
+      "kind": "linear",
+      "view": "lexical",
+      "C": 0.1,
+      "local": true
+    },
+    {
+      "name": "local_lexical_c1.0",
+      "kind": "linear",
+      "view": "lexical",
+      "C": 1.0,
+      "local": true
+    },
+    {
+      "name": "global_lr_meta_c0.01",
+      "kind": "lr",
+      "view": "target_meta",
+      "C": 0.01,
+      "local": false
+    },
+    {
+      "name": "global_lr_meta_c0.1",
+      "kind": "lr",
+      "view": "target_meta",
+      "C": 0.1,
+      "local": false
+    },
+    {
+      "name": "local_rbf_docs_c10",
+      "kind": "rbf",
+      "view": "docs",
+      "C": 10.0,
+      "local": true
+    },
+    {
+      "name": "local_linear_dense_lexical",
+      "kind": "linear",
+      "view": "dense_lexical",
+      "C": 0.1,
+      "local": true
+    }
+  ],
+  "shrinkages": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "blends": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "outer_seed": 42,
+  "script_sha256": "0e9495e535b26a619ba519c9d06eed0b33c61cdcf02ff79395b1ac5c7595d1f1",
+  "features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+  "data_sha256": "a04540ba4bd3da33e0126d4f4e7ae8948b4c90a24da72a706e2fc399bf80b4ce",
+  "metric": "official equal-word macro-F1",
+  "target": 0.8,
+  "limitations": "Repeatedly inspected development data. No final untouched test set. No test-label fitting or threshold selection."
+}

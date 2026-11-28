@@ -51,19 +51,40 @@ def load_model(model_name: str, cache_dir: str | Path, device: torch.device) -> 
     return tokenizer, model, device
 
 
+def usage_span(row: pd.Series) -> Tuple[int, int] | None:
+    """Prefer the annotated occurrence, including inflected target forms.
+
+    Offsets are half-open character positions. Old inputs without valid offsets
+    retain the lemma-search fallback.
+    """
+    text = str(row.get("text", "") or "")
+    try:
+        start, end = row.get("start"), row.get("end")
+        if isinstance(start, (bool, np.bool_)) or isinstance(end, (bool, np.bool_)):
+            raise ValueError("Boolean offsets")
+        left, right = int(start), int(end)
+        if float(start) == left and float(end) == right and 0 <= left < right <= len(text):
+            if text[left:right].strip():
+                return left, right
+    except (TypeError, ValueError, OverflowError):
+        pass
+    word = str(row.get("word", "") or "")
+    if word:
+        position = text.lower().find(word.lower())
+        if position >= 0:
+            return position, position + len(word)
+    return None
+
+
 def build_usage_context(row: pd.Series) -> str:
     text = str(row.get("text", "") or "")
-    word = str(row.get("word", "") or "")
     if not text:
         return ""
-    if word:
-        lower_text = text.lower()
-        lower_word = word.lower()
-        idx = lower_text.find(lower_word)
-        if idx >= 0:
-            left = max(0, idx - 80)
-            right = min(len(text), idx + len(word) + 80)
-            return text[left:right]
+    span = usage_span(row)
+    if span is not None:
+        left = max(0, span[0] - 80)
+        right = min(len(text), span[1] + 80)
+        return text[left:right]
     return text
 
 
@@ -97,11 +118,15 @@ def ensure_embedding_cache(
     model: AutoModel | None = None,
 ) -> pd.DataFrame:
     cache_path = get_embedding_cache_path(config["paths"]["embedding_cache_dir"])
+    texts = [build_usage_context(row) for _, row in usage_df.iterrows()]
     if cache_path.exists():
         with cache_path.open("rb") as handle:
             cached = pickle.load(handle)
-        if isinstance(cached, pd.DataFrame):
-            return cached
+        if isinstance(cached, pd.DataFrame) and {"word", "sentence_id", "context_used"}.issubset(cached.columns):
+            if (cached["word"].astype(str).tolist() == usage_df["word"].astype(str).tolist()
+                    and cached["sentence_id"].astype(str).tolist() == usage_df["sentence_id"].astype(str).tolist()
+                    and cached["context_used"].tolist() == texts):
+                return cached
 
     set_seed(config.get("model", {}).get("seed", SEED))
     if tokenizer is None or model is None:
@@ -112,7 +137,6 @@ def ensure_embedding_cache(
     else:
         device = next(model.parameters()).device
 
-    texts = [build_usage_context(row) for _, row in usage_df.iterrows()]
     embeddings = encode_texts(tokenizer, model, texts, device, batch_size=config.get("model", {}).get("batch_size", 32))
 
     emb_df = usage_df[["word", "sentence_id", "period_label", "year", "text"]].copy()

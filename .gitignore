@@ -28,3 +28,7 @@ Assignment_3/model_cache/
 *.pth
 *.ckpt
 
+# Downloaded public encoders and their transfer/cache files for F1 experiments.
+/results/push_f1/models/
+/Assignment_3/best_xlmr/model_cache/
+

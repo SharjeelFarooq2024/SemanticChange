@@ -1,0 +1,95 @@
+{
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "outer_seed": 42,
+  "inner_seed": "42 + outer_fold * 10",
+  "grouping": "near_dup_groups(Jaccard >= 0.80)",
+  "headline_metric": "official equal-word macro-F1",
+  "components": {
+    "docs_base": [
+      "docs",
+      0.1,
+      false
+    ],
+    "docs_weighted": [
+      "docs",
+      0.1,
+      true
+    ],
+    "legacy_both_base": [
+      "legacy_both",
+      0.1,
+      false
+    ],
+    "legacy_ensemble_dense": [
+      "legacy_both",
+      0.05,
+      true
+    ],
+    "lemma_svm": [
+      "svm",
+      null,
+      true
+    ]
+  },
+  "ablations": {
+    "baseline_docs": [
+      "docs_base",
+      1.0,
+      0.5,
+      null
+    ],
+    "minority_weighting_only": [
+      "docs_weighted",
+      1.0,
+      0.5,
+      "baseline_docs"
+    ],
+    "threshold_selection_only": [
+      "docs_base",
+      1.0,
+      "select",
+      "baseline_docs"
+    ],
+    "legacy_context_control": [
+      "legacy_both_base",
+      1.0,
+      0.5,
+      "baseline_docs"
+    ],
+    "original_ensemble": [
+      "legacy_ensemble_dense",
+      0.8,
+      0.5,
+      "baseline_docs"
+    ]
+  },
+  "combined_components": [
+    "docs_base",
+    "docs_weighted",
+    "fixed_both_base",
+    "fixed_ensemble_dense",
+    "target_base",
+    "target_ensemble_dense",
+    "docs_target_dense"
+  ],
+  "combined_dense_weights": [
+    1.0,
+    0.8
+  ],
+  "shrinkage_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "feature_signatures": {
+    "docs": "d00b62dd856735186a49d74e143867fc98f2fe4818bf156c4a3b58447979816b",
+    "legacy_both": "63195a342c10559e4b77ec5b14c1b82ac82fe721390616289e747c3d90d415f5"
+  },
+  "code_signature": "2b8767bd9493361ab5c865297ce61eb81e8e4d09099d77c5e44da5e2a3fe62b1",
+  "data_signature": "a04540ba4bd3da33e0126d4f4e7ae8948b4c90a24da72a706e2fc399bf80b4ce",
+  "original_only": true,
+  "limitations": "Reused development data; outer splits were inspected previously. No hidden-test or untouched-holdout claim."
+}

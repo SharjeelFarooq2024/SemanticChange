@@ -1,0 +1,105 @@
+{
+  "hypotheses": {
+    "full": "Reference: fixed main XLM-R target-layer polynomial word classifiers.",
+    "upper_only": "Removing middle-layer features loses complementary lexical information.",
+    "middle_only": "Removing upper-layer features loses contextual information.",
+    "context_pooling": "Target-subword pooling separates senses better than whole-window mean pooling.",
+    "linear_kernel": "Polynomial feature interactions improve word-specific separation.",
+    "no_class_balance": "Within-word class balancing improves the official minority-sensitive F1.",
+    "no_scaling": "Within-word standardization improves polynomial kernel geometry.",
+    "shared_classifier": "Separate word classifiers help beyond word-specific scaling and class weighting.",
+    "fixed_threshold": "Train-only OOF threshold calibration improves over a fixed score cutoff of 0.5.",
+    "global_threshold": "Word-specific cutoffs improve over a global training-only cutoff.",
+    "local_threshold": "Shrinking local cutoffs toward a global cutoff improves stability."
+  },
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "reference_seed": 42,
+  "config": {
+    "schema_version": 1,
+    "model_name": "xlmr_target_layers_word_poly_svm",
+    "encoder": {
+      "name": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "files_sha256": {
+        "config.json": "d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579",
+        "model.safetensors": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+        "tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      }
+    },
+    "features": {
+      "radius_characters": 160,
+      "max_length": 512,
+      "upper_layers": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "middle_layers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "concatenation_order": [
+        "upper",
+        "middle"
+      ],
+      "dimension": 1536,
+      "normalization": "l2_after_concatenation",
+      "batch_size": 2,
+      "torch_threads": 2,
+      "device": "cpu"
+    },
+    "classifier": {
+      "per_word": true,
+      "standard_scaler": true,
+      "C": 1.0,
+      "kernel": "poly",
+      "degree": 2,
+      "coef0": 1.0,
+      "gamma": "scale",
+      "class_weight": "balanced",
+      "cache_size_mb": 32,
+      "random_state": 42
+    },
+    "evaluation": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "outer_seed": 42,
+      "inner_seed_base": 42,
+      "inner_seed_fold_multiplier": 10,
+      "near_duplicate_jaccard": 0.8,
+      "threshold_shrinkage": 0.5,
+      "global_threshold_start": 0.025,
+      "global_threshold_end": 0.975,
+      "global_threshold_points": 77,
+      "numerical_threads": 2
+    },
+    "reference": {
+      "official_f1": 0.7632764947919356,
+      "rows": 1983,
+      "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+      "labels_sha256": "234395809f4c46e3defccb1f7467e5aadc58d76c1e57cdbce90becb6abc60f81",
+      "evaluation_scope": "Grouped development cross-validation; not a final hidden-test score"
+    }
+  },
+  "feature_sha256": "36094c5beda7149ccd6de450c118a0a1a8c43b2b19aa1ca04247020d8b59084f",
+  "sources": {
+    "ablations.py": "a16143f80bc0c6d0778b007eea6aabc244238f0f694bf035ab2a7c8aa7f2e19b",
+    "features.py": "56c998724ad329bba61ffdd56d29325ca79daa72a6d0f23af9d42a30fd89d802",
+    "pipeline.py": "73be08a3e3257f649d826512f20fff4330ec3edc2af0214d83fc70f2c404c77b",
+    "run.py": "0ddd8a89fe2745511e0be5c6f4cae92023c2e71c4f771272e98ab2f94ce73452",
+    "__init__.py": "25d0ae6448bcd2e1b80f9f49a5c490b0e52c1c4572b21062f46047f876a6bafa"
+  },
+  "selection": "Fixed component removals, not a new search or replacement of the main model.",
+  "shared_head_control": "Keeps per-word scaling and within-word class-balanced sample weights; only the SVM is shared. Automatic gamma uses the shared training feature matrix.",
+  "checkpoints": "Primary seed 42 ablation classifiers saved when --save-checkpoints is used. Other seeds retain predictions/calibrations.",
+  "limits": "Three overlapping development split seeds measure sensitivity, not independent unseen-data replications."
+}

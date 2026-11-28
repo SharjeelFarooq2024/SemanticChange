@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "version": 1,
+    "source_sha256": "2bd3c8db05fbec045c96c441ee9f7b5007bfbecece58fb4a5cbbedb36f835425",
+    "usages_sha256": "f52a69d8ca8b76e24d9ec0ad4605dade4abfabd8ce436709014d0d02e38c4e84",
+    "radius": 80,
+    "pooling": "last_layer_target_subwords",
+    "max_length": 512
+  },
+  "features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+  "rows": 1983,
+  "changed_contexts": 701,
+  "missing_lemma_substrings": 456,
+  "unchanged_context_min_cosine": 0.9999999403953552,
+  "model_path": "C:\\Users\\Sharj\\.cache\\huggingface\\hub\\models--FacebookAI--xlm-roberta-base\\snapshots\\e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "elapsed_seconds": 444.03152979991864,
+  "device": "cpu",
+  "torch_threads": 2
+}

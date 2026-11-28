@@ -1,0 +1,601 @@
+{
+  "protocol": {
+    "stage": "word_experts",
+    "specs": [
+      {
+        "name": "local_lr_target_c0.01",
+        "kind": "lr",
+        "view": "target",
+        "C": 0.01,
+        "local": true
+      },
+      {
+        "name": "local_lr_target_c0.1",
+        "kind": "lr",
+        "view": "target",
+        "C": 0.1,
+        "local": true
+      },
+      {
+        "name": "local_lr_target_c1.0",
+        "kind": "lr",
+        "view": "target",
+        "C": 1.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_c1.0",
+        "kind": "rbf",
+        "view": "target",
+        "C": 1.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_c10.0",
+        "kind": "rbf",
+        "view": "target",
+        "C": 10.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_c100.0",
+        "kind": "rbf",
+        "view": "target",
+        "C": 100.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_docs_c1.0",
+        "kind": "rbf",
+        "view": "target_docs",
+        "C": 1.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_docs_c10.0",
+        "kind": "rbf",
+        "view": "target_docs",
+        "C": 10.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_docs_c100.0",
+        "kind": "rbf",
+        "view": "target_docs",
+        "C": 100.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_meta_c1.0",
+        "kind": "rbf",
+        "view": "target_meta",
+        "C": 1.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_meta_c10.0",
+        "kind": "rbf",
+        "view": "target_meta",
+        "C": 10.0,
+        "local": true
+      },
+      {
+        "name": "local_rbf_target_meta_c100.0",
+        "kind": "rbf",
+        "view": "target_meta",
+        "C": 100.0,
+        "local": true
+      },
+      {
+        "name": "local_lexical_c0.1",
+        "kind": "linear",
+        "view": "lexical",
+        "C": 0.1,
+        "local": true
+      },
+      {
+        "name": "local_lexical_c1.0",
+        "kind": "linear",
+        "view": "lexical",
+        "C": 1.0,
+        "local": true
+      },
+      {
+        "name": "global_lr_meta_c0.01",
+        "kind": "lr",
+        "view": "target_meta",
+        "C": 0.01,
+        "local": false
+      },
+      {
+        "name": "global_lr_meta_c0.1",
+        "kind": "lr",
+        "view": "target_meta",
+        "C": 0.1,
+        "local": false
+      },
+      {
+        "name": "local_rbf_docs_c10",
+        "kind": "rbf",
+        "view": "docs",
+        "C": 10.0,
+        "local": true
+      },
+      {
+        "name": "local_linear_dense_lexical",
+        "kind": "linear",
+        "view": "dense_lexical",
+        "C": 0.1,
+        "local": true
+      }
+    ],
+    "shrinkages": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "blends": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "outer_seed": 42,
+    "script_sha256": "0e9495e535b26a619ba519c9d06eed0b33c61cdcf02ff79395b1ac5c7595d1f1",
+    "features_sha256": "3e34876a38c82c61d38b24ad5c248514bb2314946e20ab341fac4f8ad8af4c85",
+    "data_sha256": "a04540ba4bd3da33e0126d4f4e7ae8948b4c90a24da72a706e2fc399bf80b4ce",
+    "metric": "official equal-word macro-F1",
+    "target": 0.8,
+    "limitations": "Repeatedly inspected development data. No final untouched test set. No test-label fitting or threshold selection."
+  },
+  "summary": [
+    {
+      "system": "best_global_candidate",
+      "official_f1": 0.7316246022826907,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6885640945046885,
+        "exportera": 0.6380566801619434,
+        "fru": 0.6486396074933096,
+        "fröken": 0.6705985146352118,
+        "förort": 0.8530982905982906,
+        "herre": 0.6016634676903391,
+        "kvinna": 0.8152395514780836,
+        "motiv": 0.8783814589665654,
+        "skär": 0.615686274509804,
+        "suga": 0.906318082788671
+      }
+    },
+    {
+      "system": "per_word_selected",
+      "official_f1": 0.6962762418667552,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7197526091998454,
+        "exportera": 0.6037234042553192,
+        "fru": 0.5963089330024813,
+        "fröken": 0.553464499572284,
+        "förort": 0.8059681520139168,
+        "herre": 0.5550314465408805,
+        "kvinna": 0.7516922728961696,
+        "motiv": 0.8673252279635258,
+        "skär": 0.5817512877115526,
+        "suga": 0.9277445855115758
+      }
+    },
+    {
+      "system": "word_expert_blend",
+      "official_f1": 0.7244924297165365,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7253945480631276,
+        "exportera": 0.6908130541407281,
+        "fru": 0.6135696588526777,
+        "fröken": 0.6286585365853659,
+        "förort": 0.813200498132005,
+        "herre": 0.5695817490494297,
+        "kvinna": 0.8058207072673196,
+        "motiv": 0.9246337131863253,
+        "skär": 0.5455072463768116,
+        "suga": 0.9277445855115758
+      }
+    },
+    {
+      "system": "component_local_lr_target_c0.01",
+      "official_f1": 0.7593998990656463,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7037560898947037,
+        "exportera": 0.7002012072434608,
+        "fru": 0.6560669456066945,
+        "fröken": 0.7494800831866901,
+        "förort": 0.866642958748222,
+        "herre": 0.6400029931158335,
+        "kvinna": 0.8154945431409975,
+        "motiv": 0.8862117121310865,
+        "skär": 0.648397872077199,
+        "suga": 0.9277445855115758
+      }
+    },
+    {
+      "system": "component_local_lr_target_c0.1",
+      "official_f1": 0.7522627967446456,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7197164948453608,
+        "exportera": 0.754299175500589,
+        "fru": 0.6344059329133956,
+        "fröken": 0.7494800831866901,
+        "förort": 0.8532289628180039,
+        "herre": 0.5964828897338403,
+        "kvinna": 0.8360231990823761,
+        "motiv": 0.8608481092557525,
+        "skär": 0.625,
+        "suga": 0.8931431201104464
+      }
+    },
+    {
+      "system": "component_local_lr_target_c1.0",
+      "official_f1": 0.7373143064939394,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6947368421052631,
+        "exportera": 0.6380566801619434,
+        "fru": 0.6631147540983606,
+        "fröken": 0.7494800831866901,
+        "förort": 0.8333259255966932,
+        "herre": 0.5964828897338403,
+        "kvinna": 0.8305194805194805,
+        "motiv": 0.8683128381701919,
+        "skär": 0.6335267569310122,
+        "suga": 0.8655868144359193
+      }
+    },
+    {
+      "system": "component_local_rbf_target_c1.0",
+      "official_f1": 0.5165920825148806,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.4375269383650208,
+        "exportera": 0.3838345864661654,
+        "fru": 0.5150442477876106,
+        "fröken": 0.5352564102564102,
+        "förort": 0.5531545951714019,
+        "herre": 0.5256453234998324,
+        "kvinna": 0.45267131242741,
+        "motiv": 0.8573969544621305,
+        "skär": 0.43871706758304696,
+        "suga": 0.4666733891297771
+      }
+    },
+    {
+      "system": "component_local_rbf_target_c10.0",
+      "official_f1": 0.6704138187528639,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.5209871745044695,
+        "exportera": 0.6157813305827746,
+        "fru": 0.5671406003159558,
+        "fröken": 0.6336842105263157,
+        "förort": 0.8128008557675166,
+        "herre": 0.5703441295546559,
+        "kvinna": 0.739036534885116,
+        "motiv": 0.8831124117748321,
+        "skär": 0.5823863636363636,
+        "suga": 0.7788645759806393
+      }
+    },
+    {
+      "system": "component_local_rbf_target_c100.0",
+      "official_f1": 0.7279486866921572,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6877563576702215,
+        "exportera": 0.6138987043580683,
+        "fru": 0.6672154597716661,
+        "fröken": 0.6938089905615101,
+        "förort": 0.8327311655292386,
+        "herre": 0.5712121212121212,
+        "kvinna": 0.830607476635514,
+        "motiv": 0.8753747323340471,
+        "skär": 0.6137387387387387,
+        "suga": 0.8931431201104464
+      }
+    },
+    {
+      "system": "component_local_rbf_target_docs_c1.0",
+      "official_f1": 0.496551581589239,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.4705710530159194,
+        "exportera": 0.44725806451612904,
+        "fru": 0.41966985174047305,
+        "fröken": 0.5775559751820879,
+        "förort": 0.4962160225695222,
+        "herre": 0.4693441479155765,
+        "kvinna": 0.4086041201108791,
+        "motiv": 0.6242582417582417,
+        "skär": 0.6573426573426573,
+        "suga": 0.39469568174090447
+      }
+    },
+    {
+      "system": "component_local_rbf_target_docs_c10.0",
+      "official_f1": 0.6687332644079527,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.5366441406045366,
+        "exportera": 0.5852014652014652,
+        "fru": 0.5616815476190475,
+        "fröken": 0.7178683385579937,
+        "förort": 0.7797552836484983,
+        "herre": 0.6021704903283851,
+        "kvinna": 0.6973076538126082,
+        "motiv": 0.9040479469325213,
+        "skär": 0.6140350877192982,
+        "suga": 0.6886206896551724
+      }
+    },
+    {
+      "system": "component_local_rbf_target_docs_c100.0",
+      "official_f1": 0.7440998948932338,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7088803088803088,
+        "exportera": 0.6138987043580683,
+        "fru": 0.6918240807498197,
+        "fröken": 0.6705985146352118,
+        "förort": 0.8466598515489577,
+        "herre": 0.6258050757091065,
+        "kvinna": 0.814852302278142,
+        "motiv": 0.9066550936845481,
+        "skär": 0.65,
+        "suga": 0.911825017088175
+      }
+    },
+    {
+      "system": "component_local_rbf_target_meta_c1.0",
+      "official_f1": 0.5839964422084706,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.4956128965266601,
+        "exportera": 0.42634245187436676,
+        "fru": 0.580359796100304,
+        "fröken": 0.6716981132075472,
+        "förort": 0.7032907750404604,
+        "herre": 0.5152362062747926,
+        "kvinna": 0.5530399659863945,
+        "motiv": 0.7054655870445343,
+        "skär": 0.6310868245294474,
+        "suga": 0.5578318055001993
+      }
+    },
+    {
+      "system": "component_local_rbf_target_meta_c10.0",
+      "official_f1": 0.6466765304615383,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.5137491616364855,
+        "exportera": 0.4502656434474616,
+        "fru": 0.5383277470785397,
+        "fröken": 0.7494800831866901,
+        "förort": 0.7051428571428572,
+        "herre": 0.5775218596715718,
+        "kvinna": 0.6440198537652773,
+        "motiv": 0.8063442768411713,
+        "skär": 0.6241095890410959,
+        "suga": 0.8578042328042328
+      }
+    },
+    {
+      "system": "component_local_rbf_target_meta_c100.0",
+      "official_f1": 0.6935190363632111,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6262886597938144,
+        "exportera": 0.5945153862256647,
+        "fru": 0.6250427642832707,
+        "fröken": 0.6484848484848484,
+        "förort": 0.7732930298719772,
+        "herre": 0.6016634676903391,
+        "kvinna": 0.7388899607691812,
+        "motiv": 0.862728078947865,
+        "skär": 0.6073717948717948,
+        "suga": 0.8569123726933549
+      }
+    },
+    {
+      "system": "component_local_lexical_c0.1",
+      "official_f1": 0.6482284593106736,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7260458839406208,
+        "exportera": 0.4844290657439446,
+        "fru": 0.5063063063063064,
+        "fröken": 0.4836795252225519,
+        "förort": 0.7860581208771618,
+        "herre": 0.5241412442949795,
+        "kvinna": 0.7295646022252235,
+        "motiv": 0.8241534432980462,
+        "skär": 0.6250164929410212,
+        "suga": 0.7928899082568808
+      }
+    },
+    {
+      "system": "component_local_lexical_c1.0",
+      "official_f1": 0.6639002789895068,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7088803088803088,
+        "exportera": 0.4844290657439446,
+        "fru": 0.5063063063063064,
+        "fröken": 0.5684523809523809,
+        "förort": 0.7578909612625538,
+        "herre": 0.6128109452736319,
+        "kvinna": 0.7187812812812813,
+        "motiv": 0.8223753051970701,
+        "skär": 0.6508774244623301,
+        "suga": 0.8081988105352591
+      }
+    },
+    {
+      "system": "component_global_lr_meta_c0.01",
+      "official_f1": 0.6832966746028171,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6574312714776632,
+        "exportera": 0.6452380952380953,
+        "fru": 0.6333630686886709,
+        "fröken": 0.5784008307372793,
+        "förort": 0.7999644381223329,
+        "herre": 0.5197529188161825,
+        "kvinna": 0.7502649708532061,
+        "motiv": 0.861813267095266,
+        "skär": 0.6682855040470934,
+        "suga": 0.718452380952381
+      }
+    },
+    {
+      "system": "component_global_lr_meta_c0.1",
+      "official_f1": 0.6681923597690838,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6669515517333475,
+        "exportera": 0.6345972458026787,
+        "fru": 0.5898072941551202,
+        "fröken": 0.6042809364548495,
+        "förort": 0.7999644381223329,
+        "herre": 0.5524292912574938,
+        "kvinna": 0.7230475382003396,
+        "motiv": 0.8448855803694513,
+        "skär": 0.622161930601171,
+        "suga": 0.6437977909940527
+      }
+    },
+    {
+      "system": "component_local_rbf_docs_c10",
+      "official_f1": 0.5597567730748796,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.49106815443449103,
+        "exportera": 0.40343597583169544,
+        "fru": 0.5488335090932638,
+        "fröken": 0.6168168168168168,
+        "förort": 0.5081018518518519,
+        "herre": 0.6190889241168905,
+        "kvinna": 0.637560042764,
+        "motiv": 0.8235146496016061,
+        "skär": 0.5517573423206548,
+        "suga": 0.39739046391752575
+      }
+    },
+    {
+      "system": "component_local_linear_dense_lexical",
+      "official_f1": 0.6787664997217965,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7289140537364457,
+        "exportera": 0.4844290657439446,
+        "fru": 0.6324045407636738,
+        "fröken": 0.5684523809523809,
+        "förort": 0.773172033446006,
+        "herre": 0.6242697822623473,
+        "kvinna": 0.7173489278752436,
+        "motiv": 0.8192546583850931,
+        "skär": 0.6412974883251293,
+        "suga": 0.7981220657276995
+      }
+    },
+    {
+      "system": "component_reference_docs_base",
+      "official_f1": 0.6796333071387347,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6616666666666666,
+        "exportera": 0.5752296484003802,
+        "fru": 0.6077870025765817,
+        "fröken": 0.6286585365853659,
+        "förort": 0.7263626251390434,
+        "herre": 0.6332735247208932,
+        "kvinna": 0.7379310344827585,
+        "motiv": 0.7996064928676831,
+        "skär": 0.6335470085470085,
+        "suga": 0.7922705314009661
+      }
+    },
+    {
+      "system": "component_reference_target_base",
+      "official_f1": 0.7193954269736536,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.691751700680272,
+        "exportera": 0.6696230598669624,
+        "fru": 0.6867416559100129,
+        "fröken": 0.6705985146352118,
+        "förort": 0.7999644381223329,
+        "herre": 0.5627953471464922,
+        "kvinna": 0.8134928291208439,
+        "motiv": 0.8976793248945147,
+        "skär": 0.5704109589041095,
+        "suga": 0.830896440455783
+      }
+    },
+    {
+      "system": "component_reference_target_ensemble_dense",
+      "official_f1": 0.732891075131137,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.70716663937558,
+        "exportera": 0.719279882771614,
+        "fru": 0.6514103081267261,
+        "fröken": 0.6867283950617284,
+        "förort": 0.8197997775305895,
+        "herre": 0.5810693138279345,
+        "kvinna": 0.8003147747393271,
+        "motiv": 0.9103235747303544,
+        "skär": 0.5661859203198629,
+        "suga": 0.8866321648276536
+      }
+    },
+    {
+      "system": "component_reference_docs_target_dense",
+      "official_f1": 0.732623155706881,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.7037384725826936,
+        "exportera": 0.6895833333333333,
+        "fru": 0.6818306010928962,
+        "fröken": 0.6938089905615101,
+        "förort": 0.8,
+        "herre": 0.6057122953674678,
+        "kvinna": 0.8022727272727272,
+        "motiv": 0.9153364237639894,
+        "skär": 0.5510204081632653,
+        "suga": 0.8829283049309267
+      }
+    },
+    {
+      "system": "component_reference_lemma_svm",
+      "official_f1": 0.6261101128021471,
+      "target_reached": false,
+      "per_word": {
+        "dumpa": 0.6121936575514437,
+        "exportera": 0.5576248313090418,
+        "fru": 0.5565095003518649,
+        "fröken": 0.5474922600619195,
+        "förort": 0.7265572895824997,
+        "herre": 0.5180752201625067,
+        "kvinna": 0.6421059950287671,
+        "motiv": 0.7222821576763485,
+        "skär": 0.7061469265367316,
+        "suga": 0.6721132897603486
+      }
+    }
+  ],
+  "elapsed_seconds": 61.630761999986134
+}

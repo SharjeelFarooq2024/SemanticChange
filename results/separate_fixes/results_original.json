@@ -1,0 +1,252 @@
+{
+  "protocol": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "outer_seed": 42,
+    "inner_seed": "42 + outer_fold * 10",
+    "grouping": "near_dup_groups(Jaccard >= 0.80)",
+    "headline_metric": "official equal-word macro-F1",
+    "components": {
+      "docs_base": [
+        "docs",
+        0.1,
+        false
+      ],
+      "docs_weighted": [
+        "docs",
+        0.1,
+        true
+      ],
+      "legacy_both_base": [
+        "legacy_both",
+        0.1,
+        false
+      ],
+      "legacy_ensemble_dense": [
+        "legacy_both",
+        0.05,
+        true
+      ],
+      "lemma_svm": [
+        "svm",
+        null,
+        true
+      ]
+    },
+    "ablations": {
+      "baseline_docs": [
+        "docs_base",
+        1.0,
+        0.5,
+        null
+      ],
+      "minority_weighting_only": [
+        "docs_weighted",
+        1.0,
+        0.5,
+        "baseline_docs"
+      ],
+      "threshold_selection_only": [
+        "docs_base",
+        1.0,
+        "select",
+        "baseline_docs"
+      ],
+      "legacy_context_control": [
+        "legacy_both_base",
+        1.0,
+        0.5,
+        "baseline_docs"
+      ],
+      "original_ensemble": [
+        "legacy_ensemble_dense",
+        0.8,
+        0.5,
+        "baseline_docs"
+      ]
+    },
+    "combined_components": [
+      "docs_base",
+      "docs_weighted",
+      "fixed_both_base",
+      "fixed_ensemble_dense",
+      "target_base",
+      "target_ensemble_dense",
+      "docs_target_dense"
+    ],
+    "combined_dense_weights": [
+      1.0,
+      0.8
+    ],
+    "shrinkage_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "feature_signatures": {
+      "docs": "d00b62dd856735186a49d74e143867fc98f2fe4818bf156c4a3b58447979816b",
+      "legacy_both": "63195a342c10559e4b77ec5b14c1b82ac82fe721390616289e747c3d90d415f5"
+    },
+    "code_signature": "2b8767bd9493361ab5c865297ce61eb81e8e4d09099d77c5e44da5e2a3fe62b1",
+    "data_signature": "a04540ba4bd3da33e0126d4f4e7ae8948b4c90a24da72a706e2fc399bf80b4ce",
+    "original_only": true,
+    "limitations": "Reused development data; outer splits were inspected previously. No hidden-test or untouched-holdout claim."
+  },
+  "summary": [
+    {
+      "system": "baseline_docs",
+      "official_f1": 0.680828635100571,
+      "pooled_macro_f1": 0.8351630021909784,
+      "accuracy": 0.8477054967221381,
+      "reference": null,
+      "fold_f1": [
+        0.647194251831726,
+        0.6983565342134187,
+        0.6043962100210579,
+        0.7179878911459261,
+        0.6958942782072703
+      ]
+    },
+    {
+      "system": "minority_weighting_only",
+      "official_f1": 0.6848016143347744,
+      "pooled_macro_f1": 0.8310999426311845,
+      "accuracy": 0.843671205244579,
+      "reference": "baseline_docs",
+      "fold_f1": [
+        0.6605149061480818,
+        0.7016147542546122,
+        0.5952760921891587,
+        0.7326730943716951,
+        0.6924797837696437
+      ],
+      "delta_vs_reference": 0.0039729792342033665,
+      "paired_word_bootstrap_ci95": [
+        -0.0026515934910234006,
+        0.011217027122595466
+      ]
+    },
+    {
+      "system": "threshold_selection_only",
+      "official_f1": 0.6845479909063645,
+      "pooled_macro_f1": 0.8223825203153746,
+      "accuracy": 0.8356026222894604,
+      "reference": "baseline_docs",
+      "fold_f1": [
+        0.6734199445943809,
+        0.7101285240902346,
+        0.6030867036420422,
+        0.7133745745210873,
+        0.6871236563199965
+      ],
+      "delta_vs_reference": 0.0037193558057935228,
+      "paired_word_bootstrap_ci95": [
+        -0.008711822883990875,
+        0.015066364725415077
+      ]
+    },
+    {
+      "system": "legacy_context_control",
+      "official_f1": 0.6873299826882702,
+      "pooled_macro_f1": 0.8394394580508182,
+      "accuracy": 0.8502269288956127,
+      "reference": "baseline_docs",
+      "fold_f1": [
+        0.6519851503464407,
+        0.6748238608756767,
+        0.6115750890450724,
+        0.7173785503203117,
+        0.7053009876598065
+      ],
+      "delta_vs_reference": 0.006501347587699158,
+      "paired_word_bootstrap_ci95": [
+        -0.018551133721065337,
+        0.028762478593498505
+      ]
+    },
+    {
+      "system": "original_ensemble",
+      "official_f1": 0.6884671968409009,
+      "pooled_macro_f1": 0.8370283437543147,
+      "accuracy": 0.848714069591528,
+      "reference": "baseline_docs",
+      "fold_f1": [
+        0.6476456068408842,
+        0.689059227567477,
+        0.6296953001898254,
+        0.7183346418519201,
+        0.6967948766290096
+      ],
+      "delta_vs_reference": 0.007638561740329841,
+      "paired_word_bootstrap_ci95": [
+        -0.01044428161457674,
+        0.023632021476616565
+      ]
+    }
+  ],
+  "per_word_f1": {
+    "baseline_docs": {
+      "dumpa": 0.6574032403240324,
+      "exportera": 0.5752296484003802,
+      "fru": 0.6258634538152611,
+      "fröken": 0.6199213630406291,
+      "förort": 0.7198007471980075,
+      "herre": 0.6282294555539337,
+      "kvinna": 0.741335372069317,
+      "motiv": 0.8039083557951483,
+      "skär": 0.6598639455782314,
+      "suga": 0.7767307692307692
+    },
+    "minority_weighting_only": {
+      "dumpa": 0.6838839510313601,
+      "exportera": 0.5752296484003802,
+      "fru": 0.6296142248102319,
+      "fröken": 0.6118237590630229,
+      "förort": 0.7333333333333333,
+      "herre": 0.630355276907001,
+      "kvinna": 0.7311903976371149,
+      "motiv": 0.8094375963020031,
+      "skär": 0.6508774244623301,
+      "suga": 0.7922705314009661
+    },
+    "threshold_selection_only": {
+      "dumpa": 0.6633825944170773,
+      "exportera": 0.6037234042553192,
+      "fru": 0.64217232043319,
+      "fröken": 0.6042809364548495,
+      "förort": 0.7398959583833533,
+      "herre": 0.5940637757916805,
+      "kvinna": 0.7203471552555448,
+      "motiv": 0.8254610886189834,
+      "skär": 0.6689189189189189,
+      "suga": 0.7832337565347274
+    },
+    "legacy_context_control": {
+      "dumpa": 0.7009335649153279,
+      "exportera": 0.5861111111111111,
+      "fru": 0.5799062049062049,
+      "fröken": 0.6381378979363301,
+      "förort": 0.7390606182256123,
+      "herre": 0.6557680144017904,
+      "kvinna": 0.7129660178159023,
+      "motiv": 0.8277342015687434,
+      "skär": 0.7217038539553753,
+      "suga": 0.7109783420463032
+    },
+    "original_ensemble": {
+      "dumpa": 0.6851932262266609,
+      "exportera": 0.5658508158508159,
+      "fru": 0.6388027295285359,
+      "fröken": 0.6286585365853659,
+      "förort": 0.7665732959850606,
+      "herre": 0.6399491094147582,
+      "kvinna": 0.7136213047910296,
+      "motiv": 0.8320268131458897,
+      "skär": 0.6870748299319729,
+      "suga": 0.7269213069489185
+    }
+  },
+  "elapsed_seconds": 290.14576959994156
+}

@@ -1,0 +1,6 @@
+{
+  "official_prediction_sets_verified": 33,
+  "primary_seed_checkpoints_replayed": 40,
+  "preserved_xlmr_evidence_files": 342,
+  "reference_seed_f1": 0.7632764947919356
+}

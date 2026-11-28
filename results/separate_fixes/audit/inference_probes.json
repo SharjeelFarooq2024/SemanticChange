@@ -1,0 +1,9 @@
+{
+  "new_text_with_reused_id_is_wrongly_considered_cached": true,
+  "different_text_reuses_training_features": true,
+  "unseen_encoder_called": false,
+  "affects_saved_cv_score": false,
+  "cv_reason": "Saved CV runner uses immutable raw-row-aligned feature arrays and checks original usage/cache hashes, rather than this live inference lookup.",
+  "location": "scripts/stage3_definition_matching.py:169-171",
+  "additional_reporting_issue": "scripts/predict.py labels a score held-out when directory paths differ, without checking identity or text overlap."
+}

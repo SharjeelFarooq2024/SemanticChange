@@ -211,7 +211,7 @@ def test_predict_script_handles_unlabeled_unseen_data(tmp_path):
         data_dir=test_dir,
         output_path=out_file,
         train_dir=train_dir,
-        model_type="auto",
+        model_type="baseline_svm",
         shrinkage=0.5,
     )
 
@@ -219,3 +219,15 @@ def test_predict_script_handles_unlabeled_unseen_data(tmp_path):
     assert len(lines) == 2
     assert [(r["word"], r["sentence_id"]) for r in lines] == [("dumpa", "te_1"), ("kvinna", "te_2")]
     assert all(r["label"] in (0, 1) for r in lines)
+
+
+def test_auto_prediction_falls_back_when_dense_representations_are_missing(monkeypatch):
+    from scripts import predict
+
+    def missing_cache(**kwargs):
+        raise FileNotFoundError("Representations unavailable")
+
+    monkeypatch.setattr(predict, "DenseFeatureStore", missing_cache)
+    name, factory = predict._build_model_factory("auto", pd.DataFrame(), pd.DataFrame())
+    assert name == "baseline_svm"
+    assert isinstance(factory(42), predict.BaselineSVMWrapper)
