@@ -13,7 +13,7 @@ python -B Assignment_3/scripts/infer.py --input my_usages.jsonl --output my_pred
 
 The inference default now points to `best_xlmr/artifacts/model.joblib`. The reported 76.3276% is held-out development CV, not a final hidden-test result. The original required comparison systems remain as historical experiment evidence below.
 
-The current archive is [xlmr_final_package.zip](xlmr_final_package.zip), containing the main XLM-R model, trained checkpoints, reference data, reproduction instructions, ablations and retained historical comparisons. Extract it into an empty directory and run commands from the extracted root containing `Assignment_3` and `data`. Pretrained encoder weights are downloaded at the pinned revision using `--allow-download`. [PACKAGE_MANIFEST.json](PACKAGE_MANIFEST.json) lists every bundled source/artifact hash; [final_package.json](final_package.json) records the archive hash. Rebuild with `python -B Assignment_3/scripts/package_xlmr.py`.
+The current archive is [Assignment_3.zip](Assignment_3.zip): the entire `Assignment_3` folder, including hidden files, local dependencies, caches, checkpoints, documentation, ablations and retained historical comparisons. Only ZIP files themselves are excluded to avoid nested archives. No folders from elsewhere in the project are bundled. Extract into your project root; the main model still requires the reference dataset at `data/raw/dev/SV/` (see its README). Pretrained encoder weights are downloaded at the pinned revision using `--allow-download`. [PACKAGE_MANIFEST.json](PACKAGE_MANIFEST.json) lists bundled file hashes. Rebuild with `python -B Assignment_3/scripts/package_xlmr.py`.
 
 ## Historical comparison package
 

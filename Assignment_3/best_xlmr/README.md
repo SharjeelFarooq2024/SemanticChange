@@ -29,7 +29,7 @@ All settings and encoder file hashes are in [config.json](config.json). The clas
 
 ## 1. Get the code and data
 
-Copy/clone this repository onto your PC, or extract `Assignment_3/xlmr_final_package.zip` into an empty directory. Run the following commands from the repository/extracted root, the directory containing `Assignment_3` and `data`. The ZIP includes trained classifier checkpoints, frozen features, reference data and ablation evidence; pretrained encoder weights are downloaded separately at the pinned revision.
+Copy/clone this repository onto your PC, or extract `Assignment_3/Assignment_3.zip` into your project root. Run the following commands from the project root, the directory containing `Assignment_3` and `data`. The ZIP contains the entire Assignment 3 folder, including trained classifier checkpoints, frozen features and ablation evidence. The dataset in `data/raw/dev/SV/` is outside Assignment 3 and must be supplied separately. Pretrained encoder weights are downloaded separately at the pinned revision.
 
 The supplied dataset is `data/raw/dev/SV/`. You need both:
 

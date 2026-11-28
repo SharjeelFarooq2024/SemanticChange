@@ -1,21 +1,9 @@
 {
-  "archive": "xlmr_final_package.zip",
-  "bytes": 602325769,
-  "sha256": "95d1c60b36ca20d201348b4670836e55ab11370531c7dcc3ef101b5b73f66c64",
-  "files": 1126,
-  "archive_content_verified": true,
+  "archive": "Assignment_3.zip",
+  "scope": "Entire Assignment_3 folder, including hidden files, caches and empty directories",
+  "only_exclusion": "ZIP files themselves, to avoid nested archives",
   "selected_model": "xlmr_target_layers_word_poly_svm",
-  "encoder": "FacebookAI/xlm-roberta-base",
   "official_f1": 0.7632764947919356,
-  "score_protocol": "Five-fold grouped development CV, reference seed 42; not hidden-test F1",
-  "three_seed_mean_official_f1": 0.7460372575009705,
-  "three_seed_std_official_f1": 0.014942701694903854,
-  "main_checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e",
-  "ablation_prediction_sets_verified": 33,
-  "ablation_checkpoints_replayed": 40,
-  "historical_comparisons_included": true,
-  "pretrained_weights_included": false,
-  "readme": "Assignment_3/best_xlmr/README.md",
-  "reproduce": "python -B Assignment_3/best_xlmr/run.py reproduce --data-dir data/raw/dev/SV --allow-download",
-  "supporting_files": "Existing shared source, tests, configs, Assignment_2 dependencies and permitted reference data are included; they are read-only packaging inputs."
+  "score_protocol": "Grouped development CV, reference seed 42; not hidden-test F1",
+  "external_project_folders_included": false
 }

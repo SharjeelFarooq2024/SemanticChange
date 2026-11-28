@@ -10,7 +10,7 @@ python -B Assignment_3/scripts/infer.py --input my_usages.jsonl --output my_pred
 
 New-input inference requires `word`, `sentence_id`, `text`, `start`, `end`; offsets identify the annotated target occurrence. Defaults use the new XLM-R checkpoint. The commands below describe the retained historical comparison package; explicitly pass its checkpoint to use it.
 
-The current verified archive is `Assignment_3/xlmr_final_package.zip`. Extract it and run from the extracted root. It includes reference data, current main-model checkpoints, ablations and the historical comparisons with their supporting source. Encoder weights require the pinned download described in the main README. Rebuild only the archive with `python -B Assignment_3/scripts/package_xlmr.py`; archive integrity and file hashes are checked before publication.
+The current verified archive is `Assignment_3/Assignment_3.zip`. It contains the entire Assignment 3 folder, including hidden files and caches; only ZIP files themselves are excluded. Extract into your project root. Dataset files and shared project dependencies outside Assignment 3 are not bundled. Encoder weights require the pinned download described in the main README. Rebuild with `python -B Assignment_3/scripts/package_xlmr.py`; all archived file hashes are verified.
 
 ## Historical comparison package commands
 
@@ -44,7 +44,7 @@ python -B Assignment_3/scripts/run_advanced_hybrid.py
 
 The first experiment command reproduces all required baselines and original retrieval ablations. The second fits the selected word-aware hybrid procedure over five seeds and publishes the final package. It compares word-class-balanced linear models, per-lemma experts, RBF classifiers, gradient boosting and predefined ensembles. Vocabulary, SVD, scaling, heads and thresholds are fitted inside grouped training folds. All five choices are frozen before outer evaluation. The full candidate search traces are required selection evidence, not additional final models.
 
-Historical deliverables are in `Assignment_3/results/`. The historical model's raw predictions, five checkpoints, split definitions, official-format files and measured resource logs are in `Assignment_3/runs/advanced_hybrid/`. Required baseline/ablation results and frozen caches are in `Assignment_3/runs/completed/`; they are comparison evidence. `Assignment_3/xlmr_final_package.zip` includes these alongside the current `best_xlmr/` model and ablations. Older ZIPs are excluded. Rebuild the package after creating new output files.
+Historical deliverables are in `Assignment_3/results/`. The historical model's raw predictions, five checkpoints, split definitions, official-format files and measured resource logs are in `Assignment_3/runs/advanced_hybrid/`. Required baseline/ablation results and frozen caches are in `Assignment_3/runs/completed/`; they are comparison evidence. `Assignment_3/Assignment_3.zip` includes these alongside the current `best_xlmr/` model and ablations. Older ZIPs are excluded. Rebuild the package after creating new output files.
 
 Public pretrained weights are external because of their size. Models are `intfloat/multilingual-e5-small` and `FacebookAI/xlm-roberta-base`, with exact revisions in `configs/complete_experiments.json`. Cache identities, model hashes and representation hashes are in `runs/completed/artifacts/`. New text requires those cached model weights; existing corpus inputs can use the packaged frozen representations.
 
