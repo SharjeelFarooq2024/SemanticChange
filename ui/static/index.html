@@ -18,7 +18,7 @@
         <div class="brand-mark" aria-hidden="true">SV</div>
         <div>
           <h1 class="brand-title">SemEval-SV Workbench</h1>
-          <p class="brand-subtitle">SemEval-2027 Task 3 · XLM-R Target-Layer Word SVM</p>
+          <p class="brand-subtitle">Original XLM-R · Sense discovery, temporal change &amp; target-sense matching</p>
         </div>
       </div>
 
@@ -42,32 +42,36 @@
           <span class="nav-index">01</span>
           <span>
             <strong>Overview</strong>
-            <small>Progression &amp; KPIs</small>
+            <small>Three-task results &amp; scope</small>
           </span>
         </button>
-        <button class="nav-item" data-tab="ablations" role="tab" aria-selected="false" type="button">
+        <button id="nav-tasks" class="nav-item" data-tab="tasks" role="tab" aria-selected="false" aria-controls="tab-tasks" type="button">
           <span class="nav-index">02</span>
+          <span><strong>Senses &amp; Change</strong><small>Tasks 1a &amp; 1b explorer</small></span>
+        </button>
+        <button class="nav-item" data-tab="ablations" role="tab" aria-selected="false" type="button">
+          <span class="nav-index">03</span>
           <span>
             <strong>Ablations &amp; Stats</strong>
             <small>Controls, CIs &amp; Errors</small>
           </span>
         </button>
         <button class="nav-item" data-tab="corpus" role="tab" aria-selected="false" type="button">
-          <span class="nav-index">03</span>
+          <span class="nav-index">04</span>
           <span>
             <strong>Corpus Explorer</strong>
             <small>Timelines &amp; Concordances</small>
           </span>
         </button>
         <button class="nav-item" data-tab="inference" role="tab" aria-selected="false" type="button">
-          <span class="nav-index">04</span>
+          <span class="nav-index">05</span>
           <span>
-            <strong>Live XLM-R Studio</strong>
-            <small>Custom Text &amp; Span Scoring</small>
+            <strong>Subtask 2 Studio</strong>
+            <small>Live target-sense matching</small>
           </span>
         </button>
         <button class="nav-item" data-tab="retrieval" role="tab" aria-selected="false" type="button">
-          <span class="nav-index">05</span>
+          <span class="nav-index">06</span>
           <span>
             <strong>IR Explorer</strong>
             <small>BM25, Dense &amp; RRF Demos</small>
@@ -78,7 +82,7 @@
       <section class="scope-box" aria-label="Evaluation scope notice">
         <h2>Protocol Scope</h2>
         <p id="rail-scope-note">
-          Metrics reflect 5-fold grouped development CV with zero cross-fold near-duplicate leakage.
+          Swedish development results: joint sense induction for 1a/1b and grouped CV for 2. There is no combined score or hidden-test result.
         </p>
         <div class="scope-meta" id="rail-scope-meta">Loading telemetry…</div>
       </section>
@@ -91,21 +95,24 @@
       <section id="tab-overview" class="tab-panel active" role="tabpanel">
         <div class="section-head">
           <div>
-            <h2>System Performance &amp; Architecture Overview</h2>
+            <h2>Original XLM-R · Three-task results</h2>
             <p class="section-desc">
-              Comparing historical baselines, information retrieval fusion, archived hybrid runs, and the selected target-subword XLM-R classifier.
+              One original encoder, added sense discovery and temporal change, and the unchanged binary classifier. Scores below use different evaluation protocols.
             </p>
           </div>
           <div class="badge-group" id="verification-badges"></div>
         </div>
 
+        <div class="kpi-grid task-kpi-grid" id="three-task-kpis" aria-live="polite"></div>
+        <p id="three-task-scope" class="scope-banner"></p>
+        <div class="subsection-label">Subtask 2 · reference classifier details</div>
         <div class="kpi-grid" id="overview-kpis"></div>
 
         <div class="split-grid">
           <article class="card">
             <div class="card-header">
               <div>
-                <h3>Phase-by-Phase Official F1 Progression</h3>
+                <h3>Subtask 2 · Historical F1 Progression</h3>
                 <p>Within-word two-class macro-F1 across development CV evaluations</p>
               </div>
               <span class="card-tag">Official Metric</span>
@@ -129,7 +136,7 @@
           <article class="card">
             <div class="card-header">
               <div>
-                <h3>Per-Lemma Official F1 Breakdown</h3>
+                <h3>Subtask 2 · Per-word F1</h3>
                 <p>Click any Swedish lemma to inspect its 1880–2023 semantic trajectory</p>
               </div>
               <span class="card-tag">10 Target Words</span>
@@ -140,7 +147,7 @@
           <article class="card">
             <div class="card-header">
               <div>
-                <h3>Diachronic Corpus Volume &amp; Sense Share</h3>
+                <h3>Corpus Volume &amp; Binary Target-sense Share</h3>
                 <p>Usage distribution across 10 historical &amp; modern Swedish intervals</p>
               </div>
               <span class="card-tag">1880–2023</span>
@@ -160,22 +167,60 @@
         </article>
       </section>
 
-      <!-- TAB 2: ABLATIONS & DIAGNOSTICS -->
+      <section id="tab-tasks" class="tab-panel" role="tabpanel" aria-labelledby="nav-tasks" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Sense discovery &amp; change over time</h2>
+            <p class="section-desc">Explore saved cluster assignments and adjacent-period change from the original XLM-R representations.</p>
+          </div>
+          <label class="field"><span>Target word</span><select id="tasks-word-select" class="input-control"></select></label>
+        </div>
+        <div class="scope-banner">Subtask 1 groups multiple usages jointly. Its anonymous cluster IDs are separate from the binary labels in Subtask 2.</div>
+        <div id="task-word-kpis" class="kpi-grid task-kpi-grid" aria-live="polite"></div>
+        <article class="card">
+          <div class="card-header"><div><h3>1a · Discovered senses by period</h3><p>Each bar shows the predicted cluster proportions within a period.</p></div><span class="card-tag">Unlabeled clustering</span></div>
+          <div id="sense-distribution-chart" class="chart-host"></div>
+          <div id="cluster-legend" class="cluster-legend"></div>
+          <p class="hint-text">Colors identify anonymous predicted clusters; cluster numbers do not match gold sense IDs.</p>
+        </article>
+        <article class="card">
+          <div class="card-header"><div><h3>1b · Adjacent-period semantic change</h3><p>Predicted vs. annotated Jensen–Shannon distance, from 0 (stable) to 1 (disjoint distributions).</p></div><span class="card-tag">Minimum 10 usages per period</span></div>
+          <div id="temporal-change-chart" class="chart-host"></div>
+          <div id="temporal-change-table" class="table-scroll"></div>
+        </article>
+        <article class="card">
+          <div class="card-header"><div><h3>Saved evaluation outputs</h3><p>Downloads are development artifacts; the binary predictions are held-out OOF predictions.</p></div></div>
+          <div class="export-actions">
+            <a class="btn btn-secondary btn-sm" href="/api/export?name=task_metrics" download="three_task_metrics.json">Three-task metrics</a>
+            <a class="btn btn-secondary btn-sm" href="/api/export?name=predictions_1" download="SV_subtask1.jsonl">Sense assignments</a>
+            <a class="btn btn-secondary btn-sm" href="/api/export?name=temporal" download="SV_temporal_change.csv">Temporal change CSV</a>
+            <a class="btn btn-secondary btn-sm" href="/api/export?name=predictions_2" download="SV_subtask2_oof.jsonl">Binary OOF predictions</a>
+            <button id="tasks-open-corpus" class="btn btn-ghost btn-sm" type="button">Inspect this word's usages</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABLATIONS & DIAGNOSTICS -->
       <section id="tab-ablations" class="tab-panel" role="tabpanel" hidden>
         <div class="section-head">
           <div>
-            <h2>Matched Ablations, Uncertainty &amp; Error Taxonomy</h2>
+            <h2>Three-task ablations &amp; diagnostics</h2>
             <p class="section-desc">
-              3-seed matched component removals (seeds 42, 100, 2026) and historical retrieval / error benchmarks.
+              Separate controls for sense discovery/change and binary classification. Their protocols and score units stay separate.
             </p>
           </div>
         </div>
 
+        <article class="card">
+          <div class="card-header"><div><h3>Subtasks 1a &amp; 1b · Matched controls</h3><p>Same 1,983 usages and periods; frozen encoder; no classifier retraining or gold sense-count selection.</p></div><a class="btn btn-secondary btn-sm" href="/api/export?name=sense_ablations" download="sense_change_ablations.csv">Download CSV</a></div>
+          <div id="sense-ablations-table" class="table-scroll"></div>
+          <p id="sense-ablations-note" class="scope-banner"></p>
+        </article>
         <div class="split-grid">
           <article class="card">
             <div class="card-header">
               <div>
-                <h3>Ablation Delta vs. Full XLM-R Model</h3>
+                <h3>Subtask 2 · Ablation Delta vs. Full Model</h3>
                 <p>Mean F1 change &amp; 95% paired word bootstrap intervals (0/10 pass Holm p &lt; 0.05)</p>
               </div>
               <span class="card-tag">11 Variants</span>
@@ -198,9 +243,10 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h3>Complete 3-Seed Ablation Matrix</h3>
-              <p>Matched outer/inner CV evaluations holding features, near-duplicate groups, and official metric fixed</p>
+              <h3>Subtask 2 · Complete 3-Seed Ablation Matrix</h3>
+              <p>Compare with the full-model three-seed mean of 74.6037%, not the 76.3276% reference seed. None passes Holm p &lt; 0.05.</p>
             </div>
+            <a class="btn btn-secondary btn-sm" href="/api/export?name=binary_ablations" download="binary_ablations.csv">Download CSV</a>
           </div>
           <div id="ablations-table-host" class="table-scroll"></div>
         </article>
@@ -208,7 +254,7 @@
         <article class="card">
           <div class="card-header">
             <div>
-              <h3>Classical &amp; Pretrained Baselines (Assignment 1 &amp; 2)</h3>
+              <h3>Historical Classical &amp; Retrieval Baselines</h3>
               <p>TF-IDF, EDA feature pipelines, and Assignment 2 retrieval ranking benchmarks</p>
             </div>
           </div>
@@ -243,7 +289,7 @@
           </div>
           <div class="split-grid tight-top">
             <div>
-              <h4 class="subcard-title">Temporal Sense Shift (Gold vs. Predicted Target Share)</h4>
+              <h4 class="subcard-title">Subtask 2 · Binary Target-sense Share</h4>
               <div id="word-timeline-chart" class="chart-host"></div>
             </div>
             <div>
@@ -303,9 +349,9 @@
       <section id="tab-inference" class="tab-panel" role="tabpanel" hidden>
         <div class="section-head">
           <div>
-            <h2>Live Offline XLM-R Target-Span Inference</h2>
+            <h2>Subtask 2 · Live Target-sense Inference</h2>
             <p class="section-desc">
-              Runs frozen layers [9–12] + [5–8] target-subword pooling (`1,536` dims) and the trained per-word polynomial SVM offline.
+              Classifies one usage with the unchanged original per-word SVM. Sense discovery and temporal change require a corpus of usages; explore those in Senses &amp; Change.
             </p>
           </div>
         </div>
@@ -363,7 +409,7 @@
 
               <div class="action-row">
                 <button id="run-predict-btn" class="btn btn-primary" type="button">Run Live XLM-R Classification</button>
-                <span class="hint-text">First run warms weights into memory (~1–2s); subsequent calls run in &lt;0.35s.</span>
+                <span class="hint-text">Runs locally. The first prediction loads encoder weights and may take longer.</span>
               </div>
             </div>
           </article>
@@ -440,5 +486,6 @@
   </div>
 
   <script src="/static/app.js" defer></script>
+  <script src="/static/tasks.js" defer></script>
 </body>
 </html>

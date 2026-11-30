@@ -1,18 +1,30 @@
 # Semantic Change Across Multiple Time Periods
 
-Swedish usage classification and semantic change experiments for SemEval-2027 Task 3.
+Swedish sense discovery, semantic change and target-sense classification for SemEval-2027 Task 3.
 
-**Current main model: XLM-R only, official development CV F1 76.3276%.** Complete source, pinned environment, exact reproduction, training and inference instructions: [Assignment_3/best_xlmr/README.md](Assignment_3/best_xlmr/README.md). Assignment 3's default inference uses this model. Earlier results below are historical experiments.
+**Current main model: XLM-R only, Subtask 2 development CV F1 76.3276%.** Complete source, pinned environment, exact reproduction, training and inference instructions: [Assignment_3/best_xlmr/README.md](Assignment_3/best_xlmr/README.md). Assignment 3's default inference uses this model. Earlier results below are historical experiments.
+
+The original model now supports all three evaluations through [original_xlmr_all_tasks](Assignment_3/original_xlmr_all_tasks/README.md): **66.9438% B-cubed F1 (1a)**, **0.422876 Spearman (1b)** and the unchanged **76.3276% binary CV F1 (2)**. These are separate Swedish development scores. [Sense/change controls](Assignment_3/original_xlmr_all_tasks/ABLATIONS.md) and [binary three-seed ablations](Assignment_3/best_xlmr/ABLATIONS.md) use distinct protocols.
 
 ### Interactive Web Workbench (`SemEval-SV Workbench`)
 
-Launch the responsive research dashboard, diachronic corpus/error explorer, retrieval demo, and live offline XLM-R inference studio:
+Launch the three-task dashboard, predicted sense/temporal explorer, task-specific ablations, corpus/error explorer and live Subtask 2 studio:
 
 ```powershell
-.\.venv\Scripts\python.exe -B ui/server.py --open-browser
+python -B ui/server.py --open-browser
 ```
 
 Serves at `http://127.0.0.1:8765/` with zero external CDN or extra Python framework dependencies (`ui/server.py`, `ui/data_service.py`, `ui/static/`).
+
+The dashboard reads the saved original-model results directly. **Senses & Change** shows predicted cluster proportions and annotated/predicted adjacent-period Jensen–Shannon distances; **Ablations & Stats** separates 1a/1b controls from Subtask 2's three-seed estimates. Downloads include the exact metrics, cluster assignments and OOF binary predictions. The single-sentence studio remains Subtask 2, restricted to the original trained words. English display glosses do not change the Swedish evaluation language.
+
+```powershell
+python -B Assignment_3/original_xlmr_all_tasks/run.py evaluate
+python -B Assignment_3/original_xlmr_all_tasks/ablations.py
+python -B -m pytest -p no:cacheprovider tests/test_ui.py -q
+```
+
+Regenerate the saved artifacts before starting/restarting the dashboard. The sense/change controls expose trade-offs: a one-cluster baseline has high clustering F1 but zero temporal correlation, so no combined or universally best three-task score is claimed.
 
 ## Separate-fix evaluation — 28 November 2026
 

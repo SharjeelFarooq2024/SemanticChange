@@ -1,0 +1,6 @@
+[17232:8924:1130/205851.785:ERROR:chrome\installer\util\google_update_settings_win.cc:270] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+
+DevTools listening on ws://127.0.0.1:50283/devtools/browser/a4e36f3c-8054-4e37-a7d5-c388b5bec9da
+[17232:25380:1130/205851.985:ERROR:gpu\ipc\service\gpu_channel_manager.cc:928] ContextResult::kFatalFailure: Failed to create shared context for virtualization.
+[17232:25380:1130/205852.005:ERROR:gpu\ipc\service\gpu_channel_manager.cc:928] ContextResult::kFatalFailure: Failed to create shared context for virtualization.
+[17232:25380:1130/205852.005:ERROR:gpu\ipc\service\gpu_channel_manager.cc:928] ContextResult::kFatalFailure: Failed to create shared context for virtualization.

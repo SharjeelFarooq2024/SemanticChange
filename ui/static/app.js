@@ -19,6 +19,8 @@ const state = {
     total: 0,
   },
   wordCache: new Map(),
+  taskWord: "motiv",
+  taskCache: new Map(),
 };
 
 const tooltip = (() => {
@@ -266,7 +268,7 @@ let _langEN = false;
 function isLangEN() { return _langEN; }
 
 function refreshTranslatedControls() {
-  ["corpus-word-select", "infer-word", "ret-word"].forEach((id) => {
+  ["corpus-word-select", "infer-word", "ret-word", "tasks-word-select"].forEach((id) => {
     const sel = document.getElementById(id);
     if (!sel) return;
     Array.from(sel.options).forEach((opt) => {
@@ -360,7 +362,7 @@ function buildEnGlossBar(word, label) {
 }
 
 function switchTab(tabId, updateHash = true) {
-  const valid = new Set(["overview", "ablations", "corpus", "inference", "retrieval"]);
+  const valid = new Set(["overview", "tasks", "ablations", "corpus", "inference", "retrieval"]);
   const target = valid.has(tabId) ? tabId : "overview";
   state.activeTab = target;
   document.querySelectorAll(".nav-item").forEach((btn) => {
@@ -380,6 +382,7 @@ function switchTab(tabId, updateHash = true) {
   }
   if (target === "ablations" && !state.ablations) loadAblations();
   if (target === "corpus") ensureWordLoaded(state.selectedWord);
+  if (target === "tasks" && state.overview) loadTaskWord(state.taskWord);
 }
 
 /* ---------- Overview Rendering & SVG Charts ---------- */
@@ -387,11 +390,12 @@ function switchTab(tabId, updateHash = true) {
 function renderOverview(data) {
   state.overview = data;
   const h = data.headline;
+  renderTaskCards(data.tasks);
 
   // Badges & rail meta
   const badges = document.getElementById("verification-badges");
   badges.replaceChildren(
-    el("span", { class: `badge ${h.group_leakage ? "badge-err" : "badge-ok"}`, text: h.group_leakage ? "Group leakage!" : "Zero Group Leakage" }),
+    el("span", { class: `badge ${h.group_leakage ? "badge-err" : "badge-ok"}`, text: h.group_leakage ? "Task 2 group overlap!" : "Task 2: groups disjoint" }),
     el("span", { class: `badge ${h.reference_status === "exact_match" ? "badge-ok" : "badge-warn"}`, text: `Replay: ${h.reference_status}` }),
     el("span", { class: "badge badge-accent", text: `${h.scope_note}` }),
   );
@@ -401,7 +405,7 @@ function renderOverview(data) {
   // KPIs
   const kpis = [
     {
-      label: "Reference Official F1 (Seed 42)",
+      label: "Task 2 · Reference F1 (Seed 42)",
       value: fmtPct(h.official_f1_seed42),
       sub: `${h.model_name} · ${h.prediction_disagreements ?? 0} replay diffs`,
       highlight: true,
@@ -707,6 +711,10 @@ function renderWordsSummaryTable(words) {
 
 function populateSelectors(data) {
   const words = data.words.map((w) => w.word).sort();
+  const tasksWordSel = document.getElementById("tasks-word-select");
+  tasksWordSel.replaceChildren(...words.map((w) => el("option", { value: w, text: formatWordOption(w) })));
+  if (!words.includes(state.taskWord)) state.taskWord = words[0];
+  tasksWordSel.value = state.taskWord;
 
   const corpusWordSel = document.getElementById("corpus-word-select");
   corpusWordSel.replaceChildren(
@@ -745,6 +753,7 @@ async function loadAblations() {
     renderErrorTaxonomy(data.error_taxonomy, data.retrieval_metrics);
     renderAblationsTable(data.ablations);
     renderClassicalComparison(data.classical_subtask2, data.rrf_ablation);
+    renderSenseAblations(data.sense_ablations || []);
   } catch (err) {
     showAlert(err.message);
   }
@@ -1101,6 +1110,7 @@ async function loadUsages() {
                 el("span", { class: "mono-text", text: item.sentence_id }),
                 el("span", { class: "badge", text: `${item.period_label} (${item.year || "—"})` }),
                 el("span", { class: "badge", text: `Fold ${item.outer_fold} · Group ${item.near_dup}` }),
+                el("span", { class: "badge badge-accent", text: Number.isInteger(item.predicted_cluster) ? `1a cluster C${item.predicted_cluster}` : "1a cluster unavailable" }),
               ]),
               el("div", { class: "usage-meta" }, [
                 el("span", { class: "mono-text", text: `score=${fmtNum(item.score, 3)} / th=${fmtNum(item.threshold, 3)}` }),
@@ -1117,7 +1127,7 @@ async function loadUsages() {
               ]),
             ]),
             txtNode,
-            buildEnGlossBar(item.word, item.label),
+            buildEnGlossBar(item.word, item.gold),
           ]);
         }),
       );
@@ -1420,6 +1430,11 @@ function bindEvents() {
   document.getElementById("infer-end").addEventListener("input", refreshInferenceStudioUI);
   document.getElementById("infer-auto-btn").addEventListener("click", autoDetectTargetSpan);
   document.getElementById("run-predict-btn").addEventListener("click", runLivePrediction);
+  document.getElementById("tasks-word-select").addEventListener("change", (e) => {
+    state.taskWord = e.target.value;
+    loadTaskWord(state.taskWord);
+  });
+  document.getElementById("tasks-open-corpus").addEventListener("click", () => jumpToWord(state.taskWord));
 
   // Retrieval form
   document.getElementById("retrieval-form").addEventListener("submit", runRetrieval);

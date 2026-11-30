@@ -1,0 +1,3 @@
+
+DevTools listening on ws://127.0.0.1:50283/devtools/browser/7b80ae76-950b-4d9b-adea-6df9fdad4d15
+[6196:30808:1130/210123.014:ERROR:mojo\public\cpp\bindings\lib\interface_endpoint_client.cc:748] Message 2 rejected by interface blink.mojom.Widget

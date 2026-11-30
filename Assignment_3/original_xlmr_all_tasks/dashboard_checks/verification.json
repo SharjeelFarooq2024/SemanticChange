@@ -1,0 +1,13 @@
+{
+  "api_and_live_inference_tests_passed": 9,
+  "dom_contract_passed": true,
+  "javascript_syntax_checks_passed": true,
+  "sense_ablation_variants": 6,
+  "binary_ablation_variants": 11,
+  "original_package": {
+    "files_checked": 127,
+    "changed_files": 0
+  },
+  "visual_browser_verified": false,
+  "visual_check_limitation": "Headless browser could not complete: Windows renderer restrictions and critically low available committed memory. DOM behavior tested without a layout engine."
+}

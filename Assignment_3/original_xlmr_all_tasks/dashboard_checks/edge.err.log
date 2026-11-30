@@ -1,0 +1,10 @@
+[1130/210014.608:ERROR:third_party\crashpad\crashpad\client\settings.cc:299] Settings version is not 7
+[22760:2520:1130/210015.939:ERROR:chrome\installer\util\google_update_settings_win.cc:546] Failed opening key Software\Microsoft\EdgeUpdate\ClientStateMedium\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5
+[22760:2520:1130/210015.939:ERROR:chrome\installer\util\google_update_settings_win.cc:589] Failed opening key Software\Microsoft\EdgeUpdate\ClientStateMedium\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set urlstats; result: 5
+[22760:28212:1130/210015.939:ERROR:chrome\browser\net\system_network_context_manager.cc:1498] Cannot use V8 Proxy resolver in single process mode.
+[22760:28212:1130/210016.091:ERROR:chrome\browser\net\system_network_context_manager.cc:1498] Cannot use V8 Proxy resolver in single process mode.
+
+DevTools listening on ws://127.0.0.1:50283/devtools/browser/d892a0ae-3333-4365-a1bd-426bda144de3
+[22760:25948:1130/210016.344:ERROR:chrome\installer\util\google_update_settings_win.cc:546] Failed opening key Software\Microsoft\EdgeUpdate\ClientStateMedium\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} to set usagestats; result: 5
+[22760:28212:1130/210016.353:ERROR:chrome\browser\ui\edge_window_tab_manager\api\wtm_interface_impl.cc:472] Failed to open registry key
+[22760:28212:1130/210016.367:ERROR:chrome\browser\net\system_network_context_manager.cc:1498] Cannot use V8 Proxy resolver in single process mode.

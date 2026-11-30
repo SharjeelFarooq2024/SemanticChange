@@ -128,6 +128,80 @@ def test_api_retrieval_and_predict_validation(service):
     assert status_huge == 413
 
 
+def test_three_task_summary_uses_distinct_metrics_and_protocols(service):
+    status, overview = _get_json(service, "/api/overview")
+    assert status == 200
+    tasks = overview["tasks"]
+    assert tasks["available"] is True
+    assert [t["id"] for t in tasks["tasks"]] == ["1a", "1b", "2"]
+    assert [t["value"] for t in tasks["tasks"]] == pytest.approx([0.6694384712011272, 0.42287637187948574, 0.7632764947919355])
+    assert tasks["tasks"][1]["format"] == "correlation"
+    assert tasks["verification"]["original_package"]["changed_files"] == 0
+    status, direct = _get_json(service, "/api/tasks")
+    assert status == 200 and direct == tasks
+
+
+def test_sense_change_detail_preserves_periods_and_fractional_gold(service):
+    from scipy.spatial.distance import jensenshannon
+    import numpy as np
+    status, detail = _get_json(service, "/api/tasks?word=kvinna")
+    assert status == 200 and detail["available"] is True
+    assert detail["clusters"] >= 1
+    assert len(detail["periods"]) == 10
+    assert len(detail["changes"]) == 9
+    for period in detail["periods"]:
+        assert sum(row["proportion"] for row in detail["distributions"] if row["period"] == period) == pytest.approx(1.0)
+    # Check a temporal gold distance independently using fractional membership.
+    change = detail["changes"][-1]
+    rows = service._ensure_loaded()["records"]
+    counts = []
+    for period in [change["period_1"], change["period_2"]]:
+        count = {}
+        for row in rows:
+            if row["word"] == "kvinna" and row["period_label"] == period:
+                for sense in row["senses"]:
+                    count[sense] = count.get(sense, 0) + 1/len(row["senses"])
+        counts.append(count)
+    labels = sorted(set(counts[0]) | set(counts[1]))
+    a,b = [np.array([c.get(s,0) for s in labels]) for c in counts]
+    assert change["gold_distance"] == pytest.approx(jensenshannon(a/a.sum(),b/b.sum(),base=2))
+    status, _ = _get_json(service, "/api/tasks?word=untrained_word")
+    assert status == 400
+
+
+def test_ablations_keep_task_1_controls_separate_from_task_2_seed_means(service):
+    status, data = _get_json(service, "/api/ablations")
+    assert status == 200
+    assert len(data["ablations"]) == 11
+    assert len(data["sense_ablations"]) == 6
+    full = next(row for row in data["sense_ablations"] if row["variant"] == "full")
+    assert full["bcubed_f1"] == pytest.approx(0.6694384712011272)
+    assert full["spearman"] == pytest.approx(0.42287637187948574)
+    one = next(row for row in data["sense_ablations"] if row["variant"] == "one_cluster")
+    assert one["spearman"] == 0
+    assert "74.6037%" in data["binary_protocol"]
+
+
+def test_result_exports_are_real_artifacts_and_do_not_accept_paths(service):
+    status, mime, raw = dispatch_get(service, "/api/export?name=task_metrics")
+    assert status == 200 and "json" in mime
+    assert json.loads(raw)["subtask2"]["original_prediction_disagreements"] == 0
+    status, mime, raw = dispatch_get(service, "/api/export?name=predictions_1")
+    assert status == 200
+    assert len(raw.splitlines()) == 1983
+    assert isinstance(json.loads(raw.splitlines()[0])["label"],list)
+    status, _, _ = dispatch_get(service, "/api/export?name=../../README.md")
+    assert status == 400
+
+
+def test_missing_three_task_artifacts_are_explicit_not_zero_or_binary_scores(service):
+    isolated = ProjectDataService(ROOT)
+    isolated._store = {**service._ensure_loaded(), "tasks_metrics": None}
+    summary = isolated.get_tasks_summary()
+    assert summary["available"] is False and summary["tasks"] == []
+    assert isolated.get_task_detail("kvinna")["available"] is False
+
+
 def test_api_live_xlmr_prediction_roundtrip(service):
     status, health = _get_json(service, "/api/health")
     assert status == 200

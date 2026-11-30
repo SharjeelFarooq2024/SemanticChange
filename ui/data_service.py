@@ -118,6 +118,16 @@ class ProjectDataService:
         config_json = _read_json(xlmr_dir / "config.json")
         model_meta_path = xlmr_dir / "artifacts/model.json"
         model_meta = _read_json(model_meta_path) if model_meta_path.exists() else {}
+        tasks_dir = self.root / "Assignment_3/original_xlmr_all_tasks/results/swedish"
+        tasks_metrics_path = tasks_dir / "metrics.json"
+        tasks_metrics = _read_json(tasks_metrics_path) if tasks_metrics_path.exists() else None
+        cluster_rows = _read_csv_records(tasks_dir / "SV_cluster_assignments.csv")
+        clusters = {(r["word"], r["sentence_id"]): _safe_int(r["cluster"]) for r in cluster_rows}
+        task_word_rows = _read_csv_records(tasks_dir / "SV_subtask1_per_word.csv")
+        task_distributions = _read_csv_records(tasks_dir / "SV_sense_distributions.csv")
+        task_changes = _read_csv_records(tasks_dir / "SV_temporal_change.csv")
+        sense_ablation_dir = self.root / "Assignment_3/original_xlmr_all_tasks/ablations"
+        sense_ablations = _read_csv_records(sense_ablation_dir / "summary.csv")
 
         merged = usages.merge(subtask2, on=["word", "sentence_id"], how="left", validate="one_to_one")
         merged = merged.merge(
@@ -136,8 +146,8 @@ class ProjectDataService:
         else:
             merged["near_dup"] = np.arange(len(merged))
             merged["outer_fold"] = 0
-            merged["prediction"] = merged["gold"]
-            merged["score"] = 0.5
+            merged["prediction"] = None
+            merged["score"] = None
 
         def_map = {str(r["word"]): str(r["definition"]) for r in definitions.to_dict("records")}
         fold_thresholds: dict[tuple[int, str], float] = {}
@@ -202,6 +212,7 @@ class ProjectDataService:
                 "outer_fold": fold_id,
                 "outcome": outcome,
                 "senses": [str(s) for s in senses],
+                "predicted_cluster": clusters.get((word, str(row["sentence_id"]))),
             })
 
         return {
@@ -220,6 +231,11 @@ class ProjectDataService:
             "rrf_ablation": rrf_ablation,
             "classical_rows": classical_rows,
             "demo_inputs": demo_inputs,
+            "tasks_metrics": tasks_metrics,
+            "task_word_rows": task_word_rows,
+            "task_distributions": task_distributions,
+            "task_changes": task_changes,
+            "sense_ablations": sense_ablations,
         }
 
     def health(self) -> dict[str, Any]:
@@ -240,6 +256,7 @@ class ProjectDataService:
             "offline_encoder_ready": offline_encoder_ready,
             "checkpoint_ready": checkpoint_ready,
             "live_encoder_loaded": self._encoder is not None,
+            "three_task_results_ready": store["tasks_metrics"] is not None,
         }
 
     def get_overview(self) -> dict[str, Any]:
@@ -374,6 +391,7 @@ class ProjectDataService:
                 })
 
         return {
+            "tasks": self.get_tasks_summary(),
             "headline": {
                 "model_name": store["config"]["model_name"],
                 "encoder_name": store["config"]["encoder"]["name"],
@@ -392,7 +410,7 @@ class ProjectDataService:
                 "group_leakage": bool(store["verification"].get("group_leakage", False)),
                 "reference_status": store["verification"].get("reference_check", {}).get("status", "unknown"),
                 "prediction_disagreements": store["verification"].get("reference_check", {}).get("prediction_disagreements"),
-                "scope_note": store["config"]["reference"]["evaluation_scope"],
+                "scope_note": "Swedish development: 1a/1b joint sense induction; 2 grouped CV. No combined or hidden-test score.",
             },
             "folds": [
                 {
@@ -494,7 +512,94 @@ class ProjectDataService:
             "rrf_ablation": rrf,
             "error_taxonomy": error_tax,
             "classical_subtask2": classical,
+            "sense_ablations": [
+                {"variant": row["variant"], "hypothesis": row["hypothesis"],
+                 **{key: _safe_float(row.get(key)) for key in
+                    ("bcubed_f1", "bcubed_precision", "bcubed_recall", "spearman", "bcubed_delta", "spearman_delta")},
+                 "predicted_clusters_total": _safe_int(row.get("predicted_clusters_total"))}
+                for row in store["sense_ablations"]
+            ],
+            "sense_protocol": "Tasks 1a/1b: deterministic matched controls on the same Swedish corpus; original encoder and binary checkpoint unchanged. No seed SD or significance claim.",
+            "binary_protocol": "Task 2: three-seed mean over 42, 100, 2026; compare against the 74.6037% full-model mean, not the 76.3276% reference seed.",
         }
+
+    def get_tasks_summary(self) -> dict[str, Any]:
+        store = self._ensure_loaded()
+        metrics = store["tasks_metrics"]
+        if metrics is None:
+            return {"available": False, "message": "Three-task results are unavailable. Run the original_xlmr_all_tasks evaluation first.", "tasks": []}
+        first, change, binary = (metrics[key] for key in ("subtask1a", "subtask1b", "subtask2"))
+        return {
+            "available": True, "pipeline": metrics["pipeline"], "language": metrics["language"],
+            "rows": metrics["rows"], "words": metrics["words"],
+            "scope": "Swedish development results. The three metrics have different protocols and are not a combined score.",
+            "tasks": [
+                {"id": "1a", "title": "Sense discovery", "metric": "B-cubed F1", "value": first["fcubed"],
+                 "format": "percent", "scope": "Joint clustering of unlabeled usages", "precision": first["precision"], "recall": first["recall"]},
+                {"id": "1b", "title": "Change over time", "metric": "Spearman correlation", "value": change["spearman"],
+                 "format": "correlation", "scope": f"{change['eligible_adjacent_period_pairs']} eligible adjacent-period pairs", "minimum_instances": change["minimum_instances_per_period"]},
+                {"id": "2", "title": "Target-sense matching", "metric": "Binary macro-F1", "value": binary["official_f1"],
+                 "format": "percent", "scope": "Original 5-fold grouped development CV"},
+            ],
+            "verification": metrics["verification"],
+            "binary_scope": "Original per-word classifiers support the ten trained Swedish words. A single-sentence prediction is Subtask 2 only.",
+        }
+
+    def get_task_detail(self, word: str) -> dict[str, Any]:
+        store = self._ensure_loaded()
+        if word not in store["definitions"]:
+            raise ValueError(f"Unknown target word '{word}'")
+        if store["tasks_metrics"] is None:
+            return {"available": False, "word": word, "message": "Saved sense-discovery results are unavailable."}
+        items = [r for r in store["records"] if r["word"] == word]
+        by_period = {p: [r for r in items if r["period_label"] == p] for p in ALL_PERIODS}
+        gold = {}
+        for period, rows in by_period.items():
+            counts = Counter()
+            for row in rows:
+                if row["senses"]:
+                    for sense in row["senses"]:
+                        counts[sense] += 1/len(row["senses"])
+            gold[period] = counts
+        from scipy.spatial.distance import jensenshannon
+        changes = []
+        for row in store["task_changes"]:
+            if row["word"] != word:
+                continue
+            left, right = row["period_1"], row["period_2"]
+            labels = sorted(set(gold.get(left, {})) | set(gold.get(right, {})))
+            a = np.array([gold[left][s] for s in labels], dtype=float)
+            b = np.array([gold[right][s] for s in labels], dtype=float)
+            gold_distance = float(jensenshannon(a/a.sum(), b/b.sum(), base=2)) if a.sum() and b.sum() else None
+            n1, n2 = len(by_period.get(left, [])), len(by_period.get(right, []))
+            changes.append({"period_1": left, "period_2": right, "predicted_distance": _safe_float(row["js_distance_base2"]),
+                            "gold_distance": gold_distance, "count_1": n1, "count_2": n2,
+                            "eligible": n1 >= 10 and n2 >= 10})
+        distributions = [{"period": row["period_label"], "cluster": _safe_int(row["cluster"]),
+                          "count": _safe_int(row["count"]), "proportion": _safe_float(row["proportion"])}
+                         for row in store["task_distributions"] if row["word"] == word]
+        score = next((r for r in store["task_word_rows"] if r["word"] == word), {})
+        return {"available": True, "word": word, "definition": store["definitions"][word], "usage_count": len(items),
+                "bcubed_f1": _safe_float(score.get("bcubed_f1")), "bcubed_precision": _safe_float(score.get("bcubed_precision")),
+                "bcubed_recall": _safe_float(score.get("bcubed_recall")), "clusters": _safe_int(score.get("predicted_clusters")),
+                "periods": [p for p in ALL_PERIODS if by_period[p]], "distributions": distributions, "changes": changes,
+                "scope": "Anonymous predicted cluster IDs are not aligned with gold sense IDs. Gold change uses fractional counts for ambiguous annotations."}
+
+    def export_artifact(self, name: str) -> tuple[str, bytes]:
+        base = self.root / "Assignment_3/original_xlmr_all_tasks"
+        exports = {
+            "task_metrics": (base / "results/swedish/metrics.json", "application/json; charset=utf-8"),
+            "clusters": (base / "results/swedish/SV_cluster_assignments.csv", "text/csv; charset=utf-8"),
+            "temporal": (base / "results/swedish/SV_temporal_change.csv", "text/csv; charset=utf-8"),
+            "predictions_1": (base / "results/swedish/SV_subtask1.jsonl", "application/x-ndjson; charset=utf-8"),
+            "predictions_2": (base / "results/swedish/SV_subtask2.jsonl", "application/x-ndjson; charset=utf-8"),
+            "sense_ablations": (base / "ablations/summary.csv", "text/csv; charset=utf-8"),
+            "binary_ablations": (self.root / "Assignment_3/best_xlmr/ablations/summary.csv", "text/csv; charset=utf-8"),
+        }
+        if name not in exports:
+            raise ValueError("Unknown result export")
+        path, mime = exports[name]
+        return mime, path.read_bytes()
 
     def get_word_detail(self, word: str) -> dict[str, Any]:
         store = self._ensure_loaded()
@@ -722,7 +827,7 @@ class ProjectDataService:
             "margin_from_threshold": score - word_threshold,
             "prediction": pred,
             "prediction_label": (
-                "Matches target modern definition (1)" if pred == 1 else "Does not match target definition / historical sense (0)"
+                "Matches target definition (1)" if pred == 1 else "Does not match target definition (0)"
             ),
             "training_context_overlap": overlap,
             "latency_ms": elapsed_ms,

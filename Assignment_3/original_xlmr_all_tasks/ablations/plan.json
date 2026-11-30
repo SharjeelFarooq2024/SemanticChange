@@ -1,0 +1,27 @@
+{
+  "tasks": [
+    "1a",
+    "1b"
+  ],
+  "dataset": "Swedish development; same 1983 usages and periods",
+  "parameters": {
+    "features": "Unmodified original frozen target embeddings; no PCA or learned metric",
+    "linkage": "average",
+    "distance": "cosine",
+    "cluster_selection": "maximum unlabeled silhouette",
+    "max_clusters": 40,
+    "minimum_silhouette": 0.05
+  },
+  "new_encoder_passes": 0,
+  "classifier_retraining": false,
+  "subtask2_ablations": "../best_xlmr/ablations/summary.csv (separate three-seed grouped CV protocol)",
+  "hypotheses": {
+    "full": "Reference: upper and middle target layers with unlabeled cluster-count selection.",
+    "upper_only": "Remove the middle target-layer block.",
+    "middle_only": "Remove the upper target-layer block.",
+    "context_pooling": "Replace target-subword pooling with mean pooling of the same context/layers.",
+    "fixed_two_clusters": "Replace unlabeled cluster-count selection with a fixed count of two, without gold sense counts.",
+    "one_cluster": "Degenerate control: remove sense separation; predicted temporal change is zero."
+  },
+  "interpretation": "Matched deterministic development controls; no seed SD, retraining uncertainty or significance claim. Task 2 is not rerun or changed."
+}

@@ -1,0 +1,104 @@
+{
+  "plan": {
+    "tasks": [
+      "1a",
+      "1b"
+    ],
+    "dataset": "Swedish development; same 1983 usages and periods",
+    "parameters": {
+      "features": "Unmodified original frozen target embeddings; no PCA or learned metric",
+      "linkage": "average",
+      "distance": "cosine",
+      "cluster_selection": "maximum unlabeled silhouette",
+      "max_clusters": 40,
+      "minimum_silhouette": 0.05
+    },
+    "new_encoder_passes": 0,
+    "classifier_retraining": false,
+    "subtask2_ablations": "../best_xlmr/ablations/summary.csv (separate three-seed grouped CV protocol)",
+    "hypotheses": {
+      "full": "Reference: upper and middle target layers with unlabeled cluster-count selection.",
+      "upper_only": "Remove the middle target-layer block.",
+      "middle_only": "Remove the upper target-layer block.",
+      "context_pooling": "Replace target-subword pooling with mean pooling of the same context/layers.",
+      "fixed_two_clusters": "Replace unlabeled cluster-count selection with a fixed count of two, without gold sense counts.",
+      "one_cluster": "Degenerate control: remove sense separation; predicted temporal change is zero."
+    },
+    "interpretation": "Matched deterministic development controls; no seed SD, retraining uncertainty or significance claim. Task 2 is not rerun or changed."
+  },
+  "variants": [
+    {
+      "variant": "full",
+      "hypothesis": "Reference: upper and middle target layers with unlabeled cluster-count selection.",
+      "bcubed_f1": 0.6694384712011272,
+      "bcubed_precision": 0.6617353080892143,
+      "bcubed_recall": 0.733031017747055,
+      "spearman": 0.42287637187948574,
+      "predicted_clusters_total": 26,
+      "bcubed_delta": 0.0,
+      "spearman_delta": 0.0
+    },
+    {
+      "variant": "upper_only",
+      "hypothesis": "Remove the middle target-layer block.",
+      "bcubed_f1": 0.7178694793927975,
+      "bcubed_precision": 0.6509297929459317,
+      "bcubed_recall": 0.8799666026844843,
+      "spearman": 0.35242962930590377,
+      "predicted_clusters_total": 20,
+      "bcubed_delta": 0.048431008191670344,
+      "spearman_delta": -0.07044674257358197
+    },
+    {
+      "variant": "middle_only",
+      "hypothesis": "Remove the upper target-layer block.",
+      "bcubed_f1": 0.586605904759155,
+      "bcubed_precision": 0.6709179095819484,
+      "bcubed_recall": 0.6303062787353653,
+      "spearman": 0.38928399397590585,
+      "predicted_clusters_total": 41,
+      "bcubed_delta": -0.08283256644197223,
+      "spearman_delta": -0.033592377903579884
+    },
+    {
+      "variant": "context_pooling",
+      "hypothesis": "Replace target-subword pooling with mean pooling of the same context/layers.",
+      "bcubed_f1": 0.7353897000815475,
+      "bcubed_precision": 0.6567549834732892,
+      "bcubed_recall": 0.9093816852440787,
+      "spearman": 0.33394590130740526,
+      "predicted_clusters_total": 20,
+      "bcubed_delta": 0.06595122888042027,
+      "spearman_delta": -0.08893047057208048
+    },
+    {
+      "variant": "fixed_two_clusters",
+      "hypothesis": "Replace unlabeled cluster-count selection with a fixed count of two, without gold sense counts.",
+      "bcubed_f1": 0.6884019717873753,
+      "bcubed_precision": 0.6571627068074538,
+      "bcubed_recall": 0.7914287368271429,
+      "spearman": 0.42805971386120284,
+      "predicted_clusters_total": 20,
+      "bcubed_delta": 0.018963500586248072,
+      "spearman_delta": 0.0051833419817171045
+    },
+    {
+      "variant": "one_cluster",
+      "hypothesis": "Degenerate control: remove sense separation; predicted temporal change is zero.",
+      "bcubed_f1": 0.7563415432223628,
+      "bcubed_precision": 0.6464234901205773,
+      "bcubed_recall": 0.9811562528047861,
+      "spearman": 0,
+      "predicted_clusters_total": 10,
+      "bcubed_delta": 0.0869030720212356,
+      "spearman_delta": -0.42287637187948574
+    }
+  ],
+  "source_features_sha256": "36094c5beda7149ccd6de450c118a0a1a8c43b2b19aa1ca04247020d8b59084f",
+  "full_predictions_match_main": true,
+  "original_package": {
+    "files_checked": 127,
+    "changed_files": 0
+  },
+  "official_scorer_sha256": "d18547b57373bba0e1d22c8b2ceb40fb79e9ec5e4a799e177887591673962717"
+}

@@ -1113,6 +1113,30 @@ body:not(.lang-en) .en-gloss-bar { display: none; }
 .en-word-panel .muted-text { color: var(--ink-secondary); }
 body:not(.lang-en) .en-word-panel { display: none; }
 
+/* Original-model three-task views */
+.task-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.task-card { border-top: 3px solid var(--accent); }
+.task-card-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.task-id { display: inline-grid; place-items: center; min-width: 30px; padding: 3px 6px; border-radius: 6px; color: var(--accent); background: var(--accent-soft); font-family: var(--font-mono); font-weight: 700; }
+.task-metric-name { color: var(--ink-secondary); font-size: 13px; font-weight: 600; margin: 3px 0; }
+.task-link { margin-top: 10px; padding-left: 0; white-space: normal; text-align: left; }
+.scope-banner { margin: 0; padding: 11px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--ink-secondary); font-size: 12.5px; }
+.scope-banner:empty { display: none; }
+.subsection-label { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-secondary); margin-top: 4px; }
+.cluster-legend, .export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.cluster-legend { margin: 5px 0 12px; }
+.cluster-key { display: inline-flex; align-items: center; gap: 6px; font: 12px var(--font-mono); color: var(--ink-secondary); }
+.legend-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+.gold-swatch { background: var(--emerald); }
+.predicted-swatch { background: var(--accent); }
+.data-table tr.reference-row { background: var(--accent-soft); font-weight: 600; }
+#sense-ablations-note { margin-top: 14px; }
+@media (max-width: 680px) {
+  .task-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .export-actions { align-items: stretch; flex-direction: column; }
+  .task-card .kpi-value { font-size: 1.9rem; }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .split-grid {

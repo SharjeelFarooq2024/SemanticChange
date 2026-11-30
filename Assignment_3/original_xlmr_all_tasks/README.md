@@ -10,6 +10,8 @@ This pipeline reuses the original frozen XLM-R target features and keeps the ori
 
 The metrics are separate. Subtask 1 is transductive over each word's unlabeled development corpus; Subtask 2 is held-out usage CV. The scores are not one combined metric and do not establish hidden-test or six-language performance. The unchanged full-data Subtask 2 checkpoint is used for future inference; the recorded F1 comes from its separate original held-out fold checkpoints.
 
+The main web dashboard now displays these scores, predicted sense distributions, adjacent-period temporal change and [task-specific ablations](ABLATIONS.md). Start it from the project root with `python -B ui/server.py --open-browser`, then open **Senses & Change** or **Ablations & Stats**. Run `python -B Assignment_3/original_xlmr_all_tasks/ablations.py` to regenerate the six matched task-1 controls; the binary ablations remain unchanged.
+
 ## Architecture
 
 1. **Original features:** pinned `FacebookAI/xlm-roberta-base`, revision `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`; target-subword pooling from layers 9–12 and 5–8; concatenate and L2-normalize to 1,536 dimensions. Original annotated offsets and context settings are retained.

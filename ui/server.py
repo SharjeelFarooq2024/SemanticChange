@@ -85,6 +85,12 @@ def dispatch_get(svc: ProjectDataService, raw_path: str) -> tuple[int, str, byte
             return _json_response(HTTPStatus.OK, svc.get_overview())
         if path == "/api/ablations":
             return _json_response(HTTPStatus.OK, svc.get_ablations())
+        if path == "/api/tasks":
+            word = params.get("word", [""])[0]
+            return _json_response(HTTPStatus.OK, svc.get_task_detail(word) if word else svc.get_tasks_summary())
+        if path == "/api/export":
+            mime, raw = svc.export_artifact(params.get("name", [""])[0])
+            return HTTPStatus.OK, mime, raw
         if path == "/api/word":
             word = params.get("name", [""])[0]
             return _json_response(HTTPStatus.OK, svc.get_word_detail(word))

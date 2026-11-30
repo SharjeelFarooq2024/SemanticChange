@@ -1,0 +1,15 @@
+{
+  "mode": "DOM contract using real service fixtures; no browser layout engine",
+  "task_cards": [
+    "66.94%",
+    "0.4229",
+    "76.33%"
+  ],
+  "sense_chart_present": true,
+  "temporal_rows": 9,
+  "sense_ablation_rows": 6,
+  "binary_ablation_rows": 11,
+  "tab_switch_works": true,
+  "missing_results_explicit": true,
+  "visual_layout_verified": false
+}
