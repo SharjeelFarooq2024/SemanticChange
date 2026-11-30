@@ -65,12 +65,21 @@ class _NumpyIndexFlatIP:
         return sorted_scores, indices
 
 
+_FAISS_PROBED = False
+_FAISS_MODULE = None
+
+
 def _try_import_faiss():
+    global _FAISS_PROBED, _FAISS_MODULE
+    if _FAISS_PROBED:
+        return _FAISS_MODULE
+    _FAISS_PROBED = True
     try:
         import faiss
-        return faiss
+        _FAISS_MODULE = faiss
     except Exception:
-        return None
+        _FAISS_MODULE = None
+    return _FAISS_MODULE
 
 
 class DenseRetriever:
@@ -239,23 +248,19 @@ class DenseRetriever:
     # ------------------------------------------------------------------ #
     # Retrieval
     # ------------------------------------------------------------------ #
-    def retrieve(
+    def _score_query_vector(
         self,
-        query_text: str,
+        index,
+        query_vector: np.ndarray,
         top_k: int = 100,
         allowed_doc_ids: Optional[Sequence[str]] = None,
     ) -> List[Hit]:
-        """Return the top hits for ``query_text`` (cosine over normalized vectors)."""
-        index = self._require_index()
-        query_vector = self.encoder.encode([query_text], kind="query")
-
-        # Exact candidate restriction: search the whole index, then filter.
-        # (Corpus is small; see README for the large-corpus alternative.)
+        query_2d = np.ascontiguousarray(query_vector.reshape(1, -1), dtype=np.float32)
         depth = len(self._doc_ids) if allowed_doc_ids is not None else min(
             top_k, index.ntotal
         )
         depth = max(depth, 1)
-        scores, indices = index.search(np.ascontiguousarray(query_vector), depth)
+        scores, indices = index.search(query_2d, depth)
 
         allowed = (
             set(str(doc_id) for doc_id in allowed_doc_ids)
@@ -283,19 +288,37 @@ class DenseRetriever:
 
         return sort_and_rank(scored, top_k=top_k)
 
+    def retrieve(
+        self,
+        query_text: str,
+        top_k: int = 100,
+        allowed_doc_ids: Optional[Sequence[str]] = None,
+    ) -> List[Hit]:
+        """Return the top hits for ``query_text`` (cosine over normalized vectors)."""
+        index = self._require_index()
+        query_vector = self.encoder.encode([query_text], kind="query")
+        return self._score_query_vector(
+            index, query_vector[0], top_k=top_k, allowed_doc_ids=allowed_doc_ids
+        )
+
     def retrieve_batch(
         self,
         queries: Sequence[Any],
         top_k: int = 100,
         allowed_doc_ids_by_query: Optional[Dict[str, Sequence[str]]] = None,
     ) -> Dict[str, List[Hit]]:
-        """Retrieve for many queries; keys are ``query.query_id``."""
+        """Retrieve for many queries in one batched encode pass; keys are ``query.query_id``."""
+        index = self._require_index()
+        query_list = list(queries)
+        if not query_list:
+            return {}
+        query_vectors = self.encoder.encode([q.text for q in query_list], kind="query")
         results: Dict[str, List[Hit]] = {}
-        for query in queries:
+        for query, q_vec in zip(query_list, query_vectors):
             allowed = None
             if allowed_doc_ids_by_query is not None:
                 allowed = allowed_doc_ids_by_query.get(query.query_id)
-            results[query.query_id] = self.retrieve(
-                query.text, top_k=top_k, allowed_doc_ids=allowed
+            results[query.query_id] = self._score_query_vector(
+                index, q_vec, top_k=top_k, allowed_doc_ids=allowed
             )
         return results

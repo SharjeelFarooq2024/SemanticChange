@@ -1,0 +1,12 @@
+Assignment_3/*.md text eol=lf
+Assignment_3/*.txt text eol=lf
+Assignment_3/*.json text eol=lf
+Assignment_3/best_xlmr/*.py text eol=lf
+Assignment_3/best_xlmr/*.json text eol=lf
+Assignment_3/best_xlmr/*.md text eol=lf
+Assignment_3/best_xlmr/*.txt text eol=lf
+Assignment_3/best_xlmr/*.jsonl text eol=lf
+Assignment_3/configs/*.json text eol=lf
+Assignment_3/scripts/*.py text eol=lf
+Assignment_3/src/*.py text eol=lf
+Assignment_3/tests/*.py text eol=lf

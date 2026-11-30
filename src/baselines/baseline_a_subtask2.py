@@ -109,6 +109,65 @@ def _metrics(y_true, y_pred) -> dict:
     }
 
 
+@lru_cache(maxsize=None)
+def morphological_forms(word: str) -> frozenset[str]:
+    """Return likely Swedish surface forms for *word* so inflections are masked cleanly."""
+    w = str(word).lower().strip()
+    if not w:
+        return frozenset()
+    forms: set[str] = {w}
+
+    # --- Noun suffixes (strong & weak declensions) --------------------
+    forms.update({w + "n", w + "en", w + "et"})
+    for pl in ("ar", "er", "or", "r"):
+        forms.add(w + pl)
+        forms.add(w + pl + "na")
+
+    # --- Verb suffixes -----------------------------------------------
+    forms.update({w + "er", w + "ar", w + "r"})
+    forms.update({w + "ade", w + "de", w + "te"})
+    forms.update({w + "at", w + "t", w + "tt", w + "it"})
+    forms.update({w + "ande", w + "ende"})
+    forms.update({w + "as", w + "es"})
+
+    # --- Stem-final 'a'/'e' drop (weak -a nouns & verbs like kvinna/suga) --
+    if w.endswith("a") and len(w) > 2:
+        stem = w[:-1]
+        forms.update({
+            stem, stem + "n", stem + "en", stem + "et",
+            stem + "ar", stem + "arna",
+            stem + "er", stem + "erna",
+            stem + "or", stem + "orna",
+            stem + "r", stem + "rna",
+            stem + "de", stem + "te",
+            stem + "at", stem + "it",
+            stem + "ande", stem + "ende",
+            stem + "as", stem + "es",
+        })
+
+    # Genitive -s across base and inflected forms (skip words already ending in 's')
+    forms.update({f + "s" for f in list(forms) if not f.endswith("s")})
+    return frozenset(forms)
+
+
+@lru_cache(maxsize=None)
+def mask_pattern(word: str) -> re.Pattern:
+    """Compile and cache an alternation regex matching all surface forms of *word*."""
+    all_forms = morphological_forms(word.lower())
+    alternation = "|".join(re.escape(f) for f in sorted(all_forms, key=len, reverse=True))
+    return re.compile(rf"\b(?:{alternation})\b", re.IGNORECASE)
+
+
+def mask_target_texts(df: pd.DataFrame) -> list[str]:
+    """Replace morphological variants of each row's target word with ``[TARGET]``."""
+    masked: list[str] = []
+    for raw_word, raw_text in zip(df["word"], df["text"]):
+        w = "" if raw_word is None or pd.isna(raw_word) else str(raw_word).strip()
+        t = "" if raw_text is None or pd.isna(raw_text) else str(raw_text)
+        masked.append(mask_pattern(w).sub("[TARGET]", t) if w else t)
+    return masked
+
+
 def _split(df: pd.DataFrame, config: dict):
     stratify = df["label_value"] if config["evaluation"].get("stratify", True) else None
     return train_test_split(df, test_size=config["evaluation"]["test_size"], random_state=config["evaluation"]["random_state"], stratify=stratify)
@@ -204,71 +263,10 @@ def run(project_root: Path | None = None) -> dict:
     # TF-IDF vectorisation, ensuring the model cannot reconstruct word identity
     # from any morphological variant in the context window.
 
-    @lru_cache(maxsize=None)
-    def _morphological_forms(word: str) -> frozenset[str]:
-        """Return a set of likely Swedish surface forms for *word*.
-
-        Covers the most productive morphological patterns for Swedish nouns,
-        adjectives, and verbs so that no inflected form leaks word identity
-        into the ablated TF-IDF matrix.
-        """
-        w = word.lower().rstrip()
-        forms: set[str] = {w}  # base form always included
-
-        # --- Noun suffixes (strong & weak declensions) --------------------
-        # Definite singular: + n/en/et
-        forms.update({w + "n", w + "en", w + "et"})
-        # Definite plural / plural indefinite: + ar/er/or/r + (na/na/na)
-        for pl in ("ar", "er", "or", "r"):
-            forms.add(w + pl)
-            forms.add(w + pl + "na")
-        # Genitive (add s to base and each generated form — productive rule)
-        forms.update({f + "s" for f in set(forms)})
-
-        # --- Verb suffixes -----------------------------------------------
-        # Present: +er / +ar / +r
-        forms.update({w + "er", w + "ar", w + "r"})
-        # Past weak: +ade / +de / +te
-        forms.update({w + "ade", w + "de", w + "te"})
-        # Supine / past participle: +at / +t / +tt / +it
-        forms.update({w + "at", w + "t", w + "tt", w + "it"})
-        # Present participle: +ande / +ende
-        forms.update({w + "ande", w + "ende"})
-        # Passive: +as / +es
-        forms.update({w + "as", w + "es"})
-
-        # --- Stem-final e-drop (common in Swedish strong verbs) -----------
-        # e.g. "skriva" → stem "skriv" → "skriver", "skrev" (handled above
-        # for the already-stemmed form; here we also try dropping final 'a')
-        if w.endswith("a") and len(w) > 2:
-            stem = w[:-1]
-            forms.update({
-                stem, stem + "er", stem + "ar", stem + "r",
-                stem + "s", stem + "de", stem + "te",
-            })
-
-        return frozenset(forms)
-
-    def _build_mask_pattern(word: str) -> re.Pattern:
-        """Compile a single alternation regex for all morphological forms."""
-        all_forms = _morphological_forms(word.lower())
-        # Sort longest-first so longer forms match before shorter prefixes
-        alternation = "|".join(re.escape(f) for f in sorted(all_forms, key=len, reverse=True))
-        return re.compile(rf"\b(?:{alternation})\b", re.IGNORECASE)
-
-    def _mask_word_morphological(row) -> str:
-        """Replace every morphological variant of the target word with [TARGET]."""
-        w = str(row.get("word", "") or "").strip()
-        t = str(row.get("text", "") or "")
-        if not w:
-            return t
-        pattern = _build_mask_pattern(w)
-        return pattern.sub("[TARGET]", t)
-
     train_ablated = train.copy()
-    train_ablated["text"] = train_ablated.apply(_mask_word_morphological, axis=1)
+    train_ablated["text"] = mask_target_texts(train_ablated)
     test_ablated = test.copy()
-    test_ablated["text"] = test_ablated.apply(_mask_word_morphological, axis=1)
+    test_ablated["text"] = mask_target_texts(test_ablated)
     feature_train_ablated = build_feature_frame(train_ablated, config)
     feature_test_ablated = build_feature_frame(test_ablated, config)
 

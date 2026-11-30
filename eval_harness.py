@@ -8,7 +8,7 @@ Provides:
 - diagnostics: Per-word table of support, AUC, minority AP, oracle F1, actual F1, threshold loss, and minority recall.
 - paired_bootstrap: Paired bootstrap significance testing on matched rows/repeats.
 - leave_one_lemma_out: LOLO cross-validation across 10 lemmata.
-- leave_one_period_out: LOPO cross-validation across 7 time periods.
+- leave_one_period_out: LOPO cross-validation across all historical periods.
 """
 from __future__ import annotations
 
@@ -93,79 +93,97 @@ def near_dup_groups(
     threshold: float = 0.80,
 ) -> np.ndarray:
     """Group near-duplicate texts into connected components.
-    
+
     Identifies exact duplicates and near-duplicates via token-set Jaccard overlap
-    (>= threshold) on normalized text. Returns integer group IDs for each text.
+    (>= threshold) on normalized text using path-compressed Union-Find.
     """
     clean_texts = [
         re.sub(r"\s+", " ", re.sub(r"[^\w\s]", "", str(t).lower())).strip()
         for t in texts
     ]
-    token_sets = [set(t.split()) for t in clean_texts]
-    n = len(texts)
+    n = len(clean_texts)
+    parent = list(range(n))
 
-    # Inverted index for fast candidate filtering
+    def find(node: int) -> int:
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    # Collapse exact normalized duplicates in O(N) before candidate pairing
+    text_to_rep: Dict[str, int] = {}
+    unique_reps: List[int] = []
+    for i, ct in enumerate(clean_texts):
+        rep = text_to_rep.get(ct)
+        if rep is None:
+            text_to_rep[ct] = i
+            unique_reps.append(i)
+        else:
+            union(rep, i)
+
+    token_sets = {i: set(clean_texts[i].split()) for i in unique_reps}
     inverted: Dict[str, List[int]] = {}
-    for i, s in enumerate(token_sets):
-        for token in s:
-            inverted.setdefault(token, []).append(i)
+    for rep in unique_reps:
+        for token in token_sets[rep]:
+            inverted.setdefault(token, []).append(rep)
 
-    # Candidate pairs sharing tokens
-    pairs = set()
-    for token, doc_ids in inverted.items():
+    for doc_ids in inverted.values():
         if 1 < len(doc_ids) < 300:
             for idx_a in range(len(doc_ids)):
+                i = doc_ids[idx_a]
+                s1 = token_sets[i]
+                len1 = len(s1)
                 for idx_b in range(idx_a + 1, len(doc_ids)):
-                    i, j = doc_ids[idx_a], doc_ids[idx_b]
-                    if i > j:
-                        i, j = j, i
-                    pairs.add((i, j))
+                    j = doc_ids[idx_b]
+                    if find(i) == find(j):
+                        continue
+                    s2 = token_sets[j]
+                    len2 = len(s2)
+                    if min(len1, len2) < threshold * max(len1, len2):
+                        continue
+                    common = len(s1 & s2)
+                    total = len1 + len2 - common
+                    if total > 0 and common / total >= threshold:
+                        union(i, j)
 
-    # Also check exact normalized text match
-    text_to_indices: Dict[str, List[int]] = {}
-    for i, ct in enumerate(clean_texts):
-        text_to_indices.setdefault(ct, []).append(i)
-    for idx_list in text_to_indices.values():
-        if len(idx_list) > 1:
-            for idx_a in range(len(idx_list)):
-                for idx_b in range(idx_a + 1, len(idx_list)):
-                    i, j = sorted((idx_list[idx_a], idx_list[idx_b]))
-                    pairs.add((i, j))
+    # Also check representatives whose every token appears >= 300 times
+    unindexed = [
+        rep for rep in unique_reps
+        if token_sets[rep] and all(len(inverted[tok]) >= 300 for tok in token_sets[rep])
+    ]
+    for i in unindexed:
+        s1 = token_sets[i]
+        len1 = len(s1)
+        rarest_tok = min(s1, key=lambda t: len(inverted[t]))
+        for j in inverted[rarest_tok]:
+            if i == j or find(i) == find(j):
+                continue
+            s2 = token_sets[j]
+            len2 = len(s2)
+            if min(len1, len2) < threshold * max(len1, len2):
+                continue
+            common = len(s1 & s2)
+            total = len1 + len2 - common
+            if total > 0 and common / total >= threshold:
+                union(i, j)
 
-    adj: Dict[int, List[int]] = {i: [] for i in range(n)}
-    for i, j in pairs:
-        s1, s2 = token_sets[i], token_sets[j]
-        if not s1 or not s2:
-            if clean_texts[i] == clean_texts[j]:
-                adj[i].append(j)
-                adj[j].append(i)
-            continue
-        intersection = len(s1 & s2)
-        union = len(s1 | s2)
-        if union > 0 and (intersection / union >= threshold or clean_texts[i] == clean_texts[j]):
-            adj[i].append(j)
-            adj[j].append(i)
-
-    # Connected components
-    visited = set()
+    comp_ids: Dict[int, int] = {}
     groups = np.zeros(n, dtype=int)
-    group_id = 0
     for i in range(n):
-        if i not in visited:
-            queue = [i]
-            visited.add(i)
-            comp = [i]
-            while queue:
-                curr = queue.pop(0)
-                for neighbor in adj[curr]:
-                    if neighbor not in visited:
-                        visited.add(neighbor)
-                        comp.append(neighbor)
-                        queue.append(neighbor)
-            for member in comp:
-                groups[member] = group_id
-            group_id += 1
-
+        root = find(i)
+        gid = comp_ids.get(root)
+        if gid is None:
+            gid = len(comp_ids)
+            comp_ids[root] = gid
+        groups[i] = gid
     return groups
 
 
@@ -275,9 +293,22 @@ repeated_cv = run_cv
 # 4. Calibration & Best Threshold
 # ============================================================================ #
 
-def _word_macro_f1_for_thresh(y: np.ndarray, prob: np.ndarray, t: float) -> float:
-    pred = (prob >= t).astype(int)
-    return float(f1_score(y, pred, average="macro", zero_division=0))
+def _binary_macro_vec(y: np.ndarray, predictions: np.ndarray) -> np.ndarray:
+    """Vectorized two-class macro-F1 across threshold columns matching sklearn."""
+    pred = np.asarray(predictions, dtype=bool)
+    if pred.ndim == 1:
+        pred = pred[:, None]
+    pos = np.asarray(y, dtype=bool)[:, None]
+    tp = np.sum(pos & pred, axis=0)
+    tn = np.sum(~pos & ~pred, axis=0)
+    fp = np.sum(~pos & pred, axis=0)
+    fn = np.sum(pos & ~pred, axis=0)
+    pden = 2 * tp + fp + fn
+    nden = 2 * tn + fp + fn
+    pf = np.divide(2 * tp, pden, out=np.zeros_like(pden, dtype=float), where=pden > 0)
+    nf = np.divide(2 * tn, nden, out=np.zeros_like(nden, dtype=float), where=nden > 0)
+    n_classes = (pden > 0).astype(int) + (nden > 0).astype(int)
+    return np.divide(pf + nf, n_classes, out=np.zeros_like(pf, dtype=float), where=n_classes > 0)
 
 
 def best_threshold(
@@ -288,7 +319,7 @@ def best_threshold(
     n_quantiles: int = 39,
 ) -> Dict[str, Any]:
     """Fit per-word decision thresholds shrunk toward a global cutoff.
-    
+
     threshold(w) = shrinkage * global_threshold + (1 - shrinkage) * local_threshold(w)
     """
     y = np.asarray(y_true, dtype=int)
@@ -296,36 +327,31 @@ def best_threshold(
     w = np.asarray(words)
 
     candidate_thresholds = np.linspace(0.05, 0.95, n_quantiles)
+    unique_words = np.unique(w)
 
-    # 1. Global cutoff maximizing overall macro F1
-    best_global_t = 0.5
-    best_global_score = -1.0
-    for t in candidate_thresholds:
-        score = official_f1(w, y, (p >= t).astype(int))
-        if score > best_global_score:
-            best_global_score = score
-            best_global_t = float(t)
+    # 1. Global cutoff maximizing overall macro F1 (vectorized over thresholds)
+    per_word_masks = [w == word_val for word_val in unique_words]
+    word_scores = np.mean(
+        [_binary_macro_vec(y[m], p[m, None] >= candidate_thresholds[None, :]) for m in per_word_masks],
+        axis=0,
+    )
+    best_global_t = float(candidate_thresholds[int(np.argmax(word_scores))])
 
     # 2. Local cutoffs per word
     calibrated_thresholds: Dict[str, float] = {}
-    for word_val in np.unique(w):
-        mask = w == word_val
+    for word_val, mask in zip(unique_words, per_word_masks):
         y_w, p_w = y[mask], p[mask]
-
         best_w_t = best_global_t
-        best_w_score = -1.0
 
         # Only sweep if both classes exist
         if len(np.unique(y_w)) >= 2:
-            for t in candidate_thresholds:
-                # Safeguard: do not allow trivial 0 or all 1 prediction if both classes exist
-                pred_w = (p_w >= t).astype(int)
-                if len(np.unique(pred_w)) < 2:
-                    continue
-                score = _word_macro_f1_for_thresh(y_w, p_w, t)
-                if score > best_w_score:
-                    best_w_score = score
-                    best_w_t = float(t)
+            pred_mat = p_w[:, None] >= candidate_thresholds[None, :]
+            counts = pred_mat.sum(axis=0)
+            eligible = (counts > 0) & (counts < len(y_w))
+            if eligible.any():
+                local_scores = _binary_macro_vec(y_w, pred_mat)
+                local_scores[~eligible] = -1.0
+                best_w_t = float(candidate_thresholds[int(np.argmax(local_scores))])
 
         final_t = shrinkage * best_global_t + (1.0 - shrinkage) * best_w_t
         calibrated_thresholds[str(word_val)] = float(final_t)
@@ -401,14 +427,11 @@ def diagnostics(
         # Actual F1
         actual_f1 = float(f1_score(y_w, pred_w, average="macro", zero_division=0))
 
-        # Oracle F1 (best threshold for this word)
+        # Oracle F1 (best threshold for this word, vectorized)
         oracle_f1 = actual_f1
         if len(np.unique(y_w)) >= 2:
-            for t in candidate_thresholds:
-                t_pred = (prob_w >= t).astype(int)
-                score = float(f1_score(y_w, t_pred, average="macro", zero_division=0))
-                if score > oracle_f1:
-                    oracle_f1 = score
+            t_scores = _binary_macro_vec(y_w, prob_w[:, None] >= candidate_thresholds[None, :])
+            oracle_f1 = max(oracle_f1, float(t_scores.max()))
 
         threshold_loss = float(oracle_f1 - actual_f1)
 

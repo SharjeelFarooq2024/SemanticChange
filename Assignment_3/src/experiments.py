@@ -40,8 +40,9 @@ def make_split(data, protocol, seed, fraction=.2):
     if protocol == "stratified":
         train, test = train_test_split(index, test_size=fraction, random_state=seed, stratify=data.label_value)
     elif protocol == "grouped_text":
+        strat = data.word.astype(str) + "_" + data.label_value.astype(str)
         splitter = StratifiedGroupKFold(n_splits=round(1/fraction), shuffle=True, random_state=seed)
-        train, test = next(splitter.split(index, data.label_value, data.text_group))
+        train, test = next(splitter.split(index, strat, data.text_group))
     else:
         raise ValueError(f"Unknown split protocol: {protocol}")
     if set(train) & set(test) or len(train)+len(test) != len(data):

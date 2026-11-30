@@ -25,6 +25,47 @@ def test_subtask2_join_reports_unmatched_and_malformed_rows():
     assert diagnostics["malformed_labels"] == 1
 
 
+def test_subtask2_join_prefers_compound_word_sentence_id_key():
+    usage = pd.DataFrame({
+        "word": ["kvinna", "herre"],
+        "sentence_id": ["shared_1", "shared_1"],
+        "text": ["En kvinna.", "En herre."],
+    })
+    labels = pd.DataFrame({
+        "word": ["kvinna", "herre"],
+        "sentence_id": ["shared_1", "shared_1"],
+        "label": [1, 0],
+    })
+    merged, diagnostics = join_subtask2_labels(usage, labels)
+    assert diagnostics["matched_records"] == 2
+    assert diagnostics["duplicate_label_records"] == 0
+    assert merged.set_index("word")["label_value"].to_dict() == {"kvinna": 1, "herre": 0}
+
+
+def test_morphological_forms_covers_swedish_inflections():
+    from src.baselines.baseline_a_subtask2 import morphological_forms
+
+    kvinna_forms = morphological_forms("kvinna")
+    assert {"kvinna", "kvinnor", "kvinnorna", "kvinnors"}.issubset(kvinna_forms)
+    assert "sugit" in morphological_forms("suga")
+
+
+def test_cluster_transition_count_subtracts_initial_period(tmp_path):
+    from src.baselines.evaluate import _classify_cluster_transitions
+
+    dist_path = tmp_path / "dist.csv"
+    pd.DataFrame([
+        {"distribution_type": "cluster", "word": "one_shift", "period_label": "1880-1883", "category": 0, "count": 5},
+        {"distribution_type": "cluster", "word": "one_shift", "period_label": "2022-2023", "category": 1, "count": 5},
+        {"distribution_type": "cluster", "word": "two_shifts", "period_label": "1880-1883", "category": 0, "count": 5},
+        {"distribution_type": "cluster", "word": "two_shifts", "period_label": "1950-1953", "category": 1, "count": 5},
+        {"distribution_type": "cluster", "word": "two_shifts", "period_label": "2022-2023", "category": 0, "count": 5},
+    ]).to_csv(dist_path, index=False)
+    shifting, stable = _classify_cluster_transitions(dist_path, min_shifts=2)
+    assert shifting == ["two_shifts"]
+    assert stable == ["one_shift"]
+
+
 def test_subtask1_multi_valued_labels_are_preserved():
     assert parse_sense_labels([1, 2]) == ["1", "2"]
     assert parse_sense_labels("[3, 4]") == ["3", "4"]
@@ -136,4 +177,17 @@ def test_missing_model_dependencies_raise_clear_error(tmp_path, monkeypatch):
     })
     monkeypatch.setattr(ea, "load_model", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("Mock connection error")))
     with pytest.raises(BaselineDataError, match="XLM-R"):
-        load_frozen_usage_embeddings(usage, config, tmp_path)
+        load_frozen_usage_embeddings(usage, config, tmp_path)
+
+
+def test_mask_target_texts_masks_swedish_inflections_and_handles_missing():
+    from src.baselines.baseline_a_subtask2 import mask_target_texts
+
+    frame = pd.DataFrame({
+        "word": ["kvinna", None, "suga"],
+        "text": ["En kvinna och kvinnorna talade.", "Ingen masking här.", "De hade sugit på karamellen."],
+    })
+    masked = mask_target_texts(frame)
+    assert masked[0] == "En [TARGET] och [TARGET] talade."
+    assert masked[1] == "Ingen masking här."
+    assert masked[2] == "De hade [TARGET] på karamellen."

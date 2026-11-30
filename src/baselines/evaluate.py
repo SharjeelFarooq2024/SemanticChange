@@ -168,6 +168,27 @@ def write_subtask1_outputs(root: Path, config: dict) -> dict[str, str]:
     return {"subtask1_metrics": str(metrics_path), "subtask1_distributions": str(distributions_path), "subtask1_assignments": str(assignments_path), "subtask1_interpretation": str(interpretation_path)}
 
 
+def _classify_cluster_transitions(dist_path: Path, min_shifts: int = 2) -> tuple[list[str], list[str]]:
+    """Split words into shifting (>= min_shifts transitions) vs stable clusters."""
+    shift_words: list[str] = []
+    stable_words: list[str] = []
+    if not dist_path.exists():
+        return shift_words, stable_words
+    dist_df = pd.read_csv(dist_path)
+    c_dist = dist_df[dist_df["distribution_type"] == "cluster"]
+    if c_dist.empty:
+        return shift_words, stable_words
+    dominant_per_p = c_dist.loc[c_dist.groupby(["word", "period_label"])["count"].idxmax()]
+    for w, w_df in dominant_per_p.groupby("word"):
+        w_sorted = w_df.sort_values("period_label")
+        shifts = max(0, int((w_sorted["category"] != w_sorted["category"].shift()).sum() - 1))
+        if shifts >= min_shifts:
+            shift_words.append(str(w))
+        else:
+            stable_words.append(str(w))
+    return shift_words, stable_words
+
+
 def write_baseline_findings(root: Path, config: dict, comparison: pd.DataFrame, diagnostics: dict, missing: list[str]) -> str:
     """Write structured Markdown findings connecting baseline results to EDA.
 
@@ -263,20 +284,7 @@ def write_baseline_findings(root: Path, config: dict, comparison: pd.DataFrame, 
 
     # ── Subtask 1 Temporal Dynamics ────────────────────────────────────────
     dist_path = tables / "subtask1_cluster_period_distributions.csv"
-    shift_words = []
-    stable_words = []
-    if dist_path.exists():
-        dist_df = pd.read_csv(dist_path)
-        c_dist = dist_df[dist_df["distribution_type"] == "cluster"]
-        if not c_dist.empty:
-            dominant_per_p = c_dist.loc[c_dist.groupby(["word", "period_label"])["count"].idxmax()]
-            for w, w_df in dominant_per_p.groupby("word"):
-                w_sorted = w_df.sort_values("period_label")
-                shifts = (w_sorted["category"] != w_sorted["category"].shift()).sum()
-                if shifts >= 2:
-                    shift_words.append(w)
-                else:
-                    stable_words.append(w)
+    shift_words, stable_words = _classify_cluster_transitions(dist_path)
 
     lines: list[str] = [
         "# Baseline Findings: Read–Reason–Interpret–Verify",

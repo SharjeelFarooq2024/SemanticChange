@@ -65,3 +65,6 @@ Reference prediction check: exact_match
 Fitting full-data checkpoint; this step does not measure test F1.
 Full-data checkpoint: C:\Users\Sharj\Downloads\5th\Projects\RL_Project\SemanticChange\Assignment_3\best_xlmr\artifacts\model.joblib (1.0s)
 Verified 1983 checkpoint predictions; official F1 0.7632764947919356
+Command: verify; config: C:\Users\DAR\Desktop\SemanticChange\Assignment_3\best_xlmr\config.json; data: data\raw\dev\SV
+Validated XLM-R feature cache: C:\Users\DAR\Desktop\SemanticChange\Assignment_3\best_xlmr\artifacts\features.npz
+Verified 1983 checkpoint predictions; official F1 0.7632764947919356

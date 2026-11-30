@@ -1,3 +1,5 @@
+> **Archived Snapshot Note:** This document records an earlier Part 1 (`Assignment_3/outputs/`) positive-class-F1 benchmark run (`0.489`). Current results using the official within-word two-class macro-F1 scorer live in [best_xlmr/README.md](best_xlmr/README.md) (**76.33%** seed 42 / **74.60%** 3-seed mean) and [Assignment_3/results/](results/).
+
 # Assignment 3: Completed Experiments & Statistical Analysis (Part 1, Sections 1–2)
 
 **SemEval 2027 / ICASSP 2027 Shared Task / Challenge Project**  

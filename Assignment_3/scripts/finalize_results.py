@@ -195,7 +195,7 @@ def package_final():
     with zipfile.ZipFile(archive) as package:
         if package.testzip() is not None:
             raise AssertionError("Final ZIP failed its integrity check")
-    dump_json(archive.with_suffix(".json"), {"archive": archive.name, "bytes": archive.stat().st_size,
+    dump_json(archive.with_suffix(".legacy_hybrid.json"), {"archive": archive.name, "bytes": archive.stat().st_size,
         "sha256": sha256(archive), "selected_model": "advanced_hybrid", "discarded_trials_included": False})
     print(f"Final package verified: {archive.stat().st_size / 2**20:.1f} MiB")
 
@@ -203,10 +203,12 @@ def package_final():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-replay", action="store_true", help="Only for repackaging after a verified replay")
+    parser.add_argument("--legacy-package-zip", action="store_true", help="Also build superseded final_package.zip (use package_xlmr.py for main Assignment_3.zip)")
     args = parser.parse_args()
     findings = summarize_final(replay=not args.skip_replay)
     refresh_manifests()
-    package_final()
+    if args.legacy_package_zip:
+        package_final()
     print(f"Selected model official F1: {findings['official_f1_mean']:.6f} +/- {findings['official_f1_std']:.6f}")
 
 

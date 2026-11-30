@@ -22,9 +22,14 @@ def exact_sign_flip(differences):
     d = np.asarray(differences, dtype=float)
     if not len(d) or not np.isfinite(d).all():
         raise ValueError("Expected nonempty finite paired values")
-    assignments = np.arange(2**len(d), dtype=np.uint64)[:, None]
-    signs = 2*((assignments >> np.arange(len(d), dtype=np.uint64)) & 1).astype(float)-1
-    return float(np.mean(abs((signs*d).mean(axis=1)) >= abs(d.mean())-1e-12))
+    obs = abs(d.mean()) - 1e-12
+    if len(d) <= 20:
+        assignments = np.arange(2**len(d), dtype=np.uint64)[:, None]
+        signs = 2 * ((assignments >> np.arange(len(d), dtype=np.uint64)) & 1).astype(float) - 1
+        return float(np.mean(np.abs((signs * d).mean(axis=1)) >= obs))
+    rng = np.random.default_rng(42)
+    signs = rng.choice([-1.0, 1.0], size=(100000, len(d)))
+    return float((np.sum(np.abs((signs * d).mean(axis=1)) >= obs) + 1) / 100001)
 
 
 def holm_adjust(pvalues):

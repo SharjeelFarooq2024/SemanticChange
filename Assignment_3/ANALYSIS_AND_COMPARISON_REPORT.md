@@ -1,3 +1,5 @@
+> **Archived Snapshot Note:** This document analyzes the earlier Part 1 (`Assignment_3/outputs/`) positive-class-F1 run. Current verified runs using the official two-class macro-F1 scorer are under [best_xlmr/README.md](best_xlmr/README.md) and [Assignment_3/results/](results/).
+
 # Assignment 3 analysis and comparison
 
 ## 3 Ablation analysis and reliability

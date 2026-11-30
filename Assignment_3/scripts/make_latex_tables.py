@@ -22,6 +22,11 @@ def booktabs(tex: str) -> str:
 
 
 def make_table1() -> None:
+    if not CSV_DIR.exists():
+        raise FileNotFoundError(
+            f"Missing archived table directory: {CSV_DIR}. "
+            "Part 1 outputs/tables were superseded by Assignment_3/results/ and Assignment_3/best_xlmr/results/."
+        )
     df = pd.read_csv(CSV_DIR / "table1_multi_seed_subtask2_benchmark.csv")
     lines = [
         r"\begin{table}[t]",

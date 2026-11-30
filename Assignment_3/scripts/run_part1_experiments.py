@@ -96,14 +96,18 @@ def official_subtask2_f1(widx: np.ndarray, y_true: np.ndarray, y_pred: np.ndarra
 
 
 def per_word_f1_vector(widx: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray, n_words: int) -> np.ndarray:
-    """Compute per-word positive-class F1 vector of length n_words."""
+    """Compute per-word within-word two-class macro-F1 vector of length n_words."""
     y = np.asarray(y_true, dtype=int)
     p = np.asarray(y_pred, dtype=int)
     tp = np.bincount(widx, weights=(y == 1) & (p == 1), minlength=n_words)
+    tn = np.bincount(widx, weights=(y == 0) & (p == 0), minlength=n_words)
     fp = np.bincount(widx, weights=(y == 0) & (p == 1), minlength=n_words)
     fn = np.bincount(widx, weights=(y == 1) & (p == 0), minlength=n_words)
-    den = 2 * tp + fp + fn
-    return np.divide(2 * tp, den, out=np.zeros_like(den, dtype=float), where=den > 0)
+    pden, nden = 2 * tp + fp + fn, 2 * tn + fp + fn
+    pf = np.divide(2 * tp, pden, out=np.zeros(n_words, dtype=float), where=pden > 0)
+    nf = np.divide(2 * tn, nden, out=np.zeros(n_words, dtype=float), where=nden > 0)
+    n_classes = (pden > 0).astype(int) + (nden > 0).astype(int)
+    return np.divide(pf + nf, n_classes, out=np.zeros(n_words, dtype=float), where=n_classes > 0)
 
 
 def compute_all_metrics(widx: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray, n_words: int) -> Dict[str, float]:

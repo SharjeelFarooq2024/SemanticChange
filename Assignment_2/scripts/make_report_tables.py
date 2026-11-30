@@ -110,12 +110,17 @@ def main() -> None:
     sc = pd.read_csv(EVAL / "ablation_scope.csv").set_index("scope")
     fk = pd.read_csv(EVAL / "ablation_fusion_k.csv")
     fk.columns = [c.strip() for c in fk.columns]
-    kcol = [c for c in fk.columns if c.lower() in ("k", "rrf_k", "fusion_k")]
+    kcol = [c for c in fk.columns if c.lower() in ("k", "k_parameter", "rrf_k", "fusion_k")]
     lines = [f"BM25, per-word pool & {sc.loc['per_word','mrr']:.3f} & {sc.loc['per_word','map']:.3f} & {sc.loc['per_word','ndcg@10']:.3f} \\\\",
              f"BM25, global pool & {sc.loc['global','mrr']:.3f} & {sc.loc['global','map']:.3f} & {sc.loc['global','ndcg@10']:.3f} \\\\",
              "\\midrule"]
     for _, r in fk.iterrows():
-        kv = int(r[kcol[0]]) if kcol else int([10, 30, 60, 100][_])
+        if kcol:
+            kv = int(r[kcol[0]])
+        elif "variant" in r and str(r["variant"]).startswith("k="):
+            kv = int(str(r["variant"]).split("=", 1)[1])
+        else:
+            raise ValueError(f"Missing RRF k column in ablation_fusion_k.csv: {list(fk.columns)}")
         lines.append(f"Hybrid, RRF $k={kv}$ & {r['mrr']:.3f} & {r['map']:.3f} & {r['ndcg@10']:.3f} \\\\")
     (OUT / "ablation.tex").write_text(grid(
         "\\begin{tabular}{lccc}\n\\toprule\nVariant & MRR & MAP & nDCG@10 \\\\\n\\midrule\n"

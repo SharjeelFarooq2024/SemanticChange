@@ -97,12 +97,14 @@ class DenseEncoder:
             device = torch.device(self.device_pref)
 
         cache_dir = str(self.model_cache_dir) if self.model_cache_dir else None
-        # If the configured cache does not contain this model, fall back to the
-        # default HuggingFace cache (avoids re-downloading weights that are
-        # already present there, e.g. the Assignment 1 XLM-R ablation).
-        if cache_dir is not None:
-            model_folder = f"models--{model_name.replace('/', '--')}"
-            if not (Path(cache_dir) / model_folder).exists():
+        model_folder = f"models--{model_name.replace('/', '--')}"
+        # If the configured cache does not contain this model, check the local
+        # workspace EDA cache before falling back to the default HuggingFace cache.
+        if cache_dir is None or not (Path(cache_dir) / model_folder).exists():
+            repo_cache = Path(__file__).resolve().parents[3] / "data/processed/eda/embeddings"
+            if (repo_cache / model_folder).exists():
+                cache_dir = str(repo_cache)
+            elif cache_dir is not None:
                 cache_dir = None
         self.log.info("Loading encoder '%s' on %s ...", model_name, device)
         try:

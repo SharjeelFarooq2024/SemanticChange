@@ -1,3 +1,5 @@
+> **Archived Snapshot Note:** Summarizes the retired Part 1/2 (`Assignment_3/outputs/`) positive-class-F1 snapshot (`0.489`). See [Assignment_3/README.md](README.md) and [best_xlmr/README.md](best_xlmr/README.md) for current results (**76.33%** seed 42 / **74.60%** 3-seed mean).
+
 # Assignment 3 findings summary
 
 The strongest observed local official F1 is frozen XLM-R + logistic regression: 0.489 ± 0.022 across five splits. Always-positive scores 0.470 ± 0.018, so the best classifier's advantage is small and is not confirmed by the exact five-pair test.

@@ -204,12 +204,34 @@ def verify(frame, features, config, output, artifacts):
     print(f"Verified {replayed} checkpoint predictions; official F1 {result['official_f1']:.16f}")
 
 
+def _ensure_local_hf_hub_cache(config, model_dir=None):
+    """Reuse an already-verified workspace HF hub snapshot when default caches lack it."""
+    if model_dir is not None or os.environ.get("HF_HUB_CACHE"):
+        return
+    encoder = config["encoder"]
+    revision = encoder["revision"]
+    required = list(encoder["files_sha256"])
+    package_cache = PACKAGE / "model_cache" / revision
+    if all((package_cache / name).is_file() for name in required):
+        return
+    default_hub = Path.home() / ".cache/huggingface/hub"
+    for folder_name in ("models--FacebookAI--xlm-roberta-base", "models--xlm-roberta-base"):
+        if all((default_hub / folder_name / "snapshots" / revision / name).is_file() for name in required):
+            return
+    repo_hub = PACKAGE.parents[1] / "data/processed/eda/embeddings"
+    for folder_name in ("models--FacebookAI--xlm-roberta-base", "models--xlm-roberta-base"):
+        if all((repo_hub / folder_name / "snapshots" / revision / name).is_file() for name in required):
+            os.environ["HF_HUB_CACHE"] = str(repo_hub)
+            return
+
+
 def predict_frame(bundle, inputs, feature_path, model_dir=None, allow_download=False, force=False):
     config = bundle["config"]
     frame = validate_usages(inputs)
     unknown = sorted(set(frame.word)-set(bundle["model"].heads))
     if unknown:
         raise ValueError(f"Words absent from checkpoint training: {unknown}")
+    _ensure_local_hf_hub_cache(config, model_dir)
     features = prepare_features(frame, config, feature_path, model_dir, allow_download, force)
     scores = bundle["model"].predict_scores(features, frame.word.to_numpy())
     labels = apply_calibration(frame.word.to_numpy(), scores, bundle["calibration"])
@@ -259,6 +281,7 @@ def main():
         with threadpool_limits(limits=config["evaluation"]["numerical_threads"]):
             print(f"Command: {args.command}; config: {args.config}; data: {args.data_dir}", flush=True)
             frame = load_training(args.data_dir)
+            _ensure_local_hf_hub_cache(config, args.model_dir)
             features = prepare_features(frame, config, args.features, args.model_dir, args.allow_download, args.force_features)
             if args.command == "prepare":
                 return

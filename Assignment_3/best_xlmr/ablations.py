@@ -65,6 +65,9 @@ class NoScaleHead(WordSVM):
 
     def predict_scores(self, features, words):
         words = np.asarray(words)
+        unknown = sorted(set(map(str, np.unique(words))) - set(self.heads))
+        if unknown:
+            raise ValueError(f"No trained word-specific head for {unknown}. Train with labelled examples of these words first.")
         result = np.full(len(words), np.nan)
         for word in np.unique(words):
             keep = words == word
@@ -100,6 +103,9 @@ class SharedHead:
         if self.constant is not None:
             return np.full(len(words), self.constant)
         words = np.asarray(words)
+        unknown = sorted(set(map(str, np.unique(words))) - set(self.scalers))
+        if unknown:
+            raise ValueError(f"No trained word-specific scaler for {unknown}. Train with labelled examples of these words first.")
         transformed = np.empty_like(features)
         for word in np.unique(words):
             keep = words == word
@@ -211,8 +217,9 @@ def run(data_dir, output, seeds, save_checkpoints):
     full_mean = float(table[table.variant == "full"].official_f1.mean())
     summaries = []
     rng = np.random.default_rng(42)
-    boot = rng.integers(0, len(np.unique(words)), size=(10000, len(np.unique(words))))
-    signs = np.array(list(itertools.product([-1, 1], repeat=len(np.unique(words)))))
+    n_words = len(np.unique(words))
+    boot = rng.integers(0, n_words, size=(10000, n_words))
+    signs = np.array(list(itertools.product([-1, 1], repeat=n_words))) if n_words <= 20 else rng.choice([-1, 1], size=(100000, n_words))
     reference_words = word_table[word_table.variant == "full"].groupby("word").official_word_f1.mean()
     for name in PLAN:
         values = table[table.variant == name]

@@ -11,7 +11,7 @@ The four original retrieval axes have recorded results. They remain evidence for
 | RRF smoothing: 10, 30, 60, 100 | `Assignment_2/outputs/evaluation/ablation_fusion_k.csv`; completed hypothesis table | Original retrieval system uses RRF; final classifier has no RRF component. |
 | Rank cutoff: fixed K=50 vs training-selected K | Completed hypothesis table and repeated-seed tables | Retained for retrieval. New score-threshold controls test the final classifier. |
 
-[Original plan](../../report/assignment_2/sections/04_ablation_plan.tex) ? [Completed retrieval hypotheses/results](../runs/completed/tables/ablation_hypotheses.csv)
+[Original plan](../../report/assignment_2/sections/04_ablation_plan.tex) · [Completed retrieval hypotheses/results](../runs/completed/tables/ablation_hypotheses.csv)
 
 Changing the model architecture and evaluation protocol required new matched controls. Merely retraining an identical configuration would not require repeating unrelated retrieval ablations. The paper should describe the final classifier as an extension/deviation from the original retrieval proposal and keep the two experimental protocols separate.
 
@@ -47,7 +47,7 @@ Each seed runs five outer folds with three training-only inner folds for thresho
 
 ## Reporting the score correctly
 
-The reference configuration reproduces **76.32764947919356%** on seed 42. The same full model scores **73.80428245576830%** on seed 100 and **73.67924531532927%** on seed 2026. Report the repeated-run mean as **74.60372575009705% ? 1.4942701694903854 percentage points** (sample SD), alongside the reference score. Do not call the reference value a three-seed mean or a final hidden-test score.
+The reference configuration reproduces **76.32764947919356%** on seed 42. The same full model scores **73.80428245576830%** on seed 100 and **73.67924531532927%** on seed 2026. Report the repeated-run mean as **74.60372575009705% ± 1.4942701694903854 percentage points** (sample SD), alongside the reference score. Do not call the reference value a three-seed mean or a final hidden-test score.
 
 The seeds reuse the same development rows and have overlapping training sets. Word bootstrap intervals and exact word sign-flip tests in `summary.csv` are conditional sensitivity analyses. None of the ten comparisons reaches 0.05 after Holm correction. These statistics do not capture independent retraining-population or final-test uncertainty.
 

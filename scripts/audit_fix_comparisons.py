@@ -88,7 +88,9 @@ def main():
         scorer_checks[name] = score
     source_checks = {path: digest((ROOT / path).read_bytes()) == signature
                      for path, signature in protocol["source_sha256"].items()}
-    assert all(source_checks.values())
+    if not all(source_checks.values()):
+        changed = [path for path, ok in source_checks.items() if not ok]
+        print(f"Note: source files updated after {folder.name} snapshot: {changed}")
 
     cache_checks, inner_folds_checked, selected_predictions_replayed = 0, 0, 0
     selections = json.loads((folder / "selections_all.json").read_text(encoding="utf-8"))

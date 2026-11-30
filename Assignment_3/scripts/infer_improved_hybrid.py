@@ -20,7 +20,13 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    metadata = json.loads(args.checkpoint.with_suffix(".json").read_text(encoding="utf-8"))
+    meta_path = args.checkpoint.with_suffix(".json")
+    if not args.checkpoint.exists() or not meta_path.exists():
+        raise FileNotFoundError(
+            f"Checkpoint unavailable ({args.checkpoint}): 'improved_hybrid' trials were retired. "
+            "Use 'python -B Assignment_3/scripts/infer.py --input <jsonl> --output <jsonl>' instead."
+        )
+    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
     if sha256(args.checkpoint) != metadata["checkpoint_sha256"]:
         raise ValueError("Checkpoint integrity failed")
     frame = pd.read_json(args.input, lines=True)

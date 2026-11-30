@@ -178,7 +178,18 @@ def run_prediction(
     if "label" in target_df.columns:
         score = official_f1(target_df["word"], target_df["label"], preds)
         same_dir = train_source.resolve() == data_dir.resolve()
-        scope = "In-sample training reference Official F1 (NOT out-of-fold)" if same_dir else "Held-out Official F1"
+        if same_dir:
+            scope = "In-sample training reference Official F1 (NOT out-of-fold)"
+        else:
+            train_texts = set(zip(train_df["word"].astype(str), train_df["text"].astype(str)))
+            train_ids = set(zip(train_df["word"].astype(str), train_df["sentence_id"].astype(str)))
+            target_texts = list(zip(target_df["word"].astype(str), target_df["text"].astype(str)))
+            target_ids = list(zip(target_df["word"].astype(str), target_df["sentence_id"].astype(str)))
+            overlap_count = sum((wt in train_texts) or (wi in train_ids) for wt, wi in zip(target_texts, target_ids))
+            if overlap_count > 0:
+                scope = f"Overlapping Official F1 (WARNING: {overlap_count}/{len(target_df)} rows overlap train_dir; NOT strictly held-out)"
+            else:
+                scope = "Disjoint Held-out Official F1"
         print(f"{scope}: {score:.6f}")
 
 

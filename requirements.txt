@@ -12,5 +12,6 @@ umap-learn
 scipy
 joblib
 psutil
+threadpoolctl
 rank-bm25
 bcubed==1.5

@@ -41,8 +41,8 @@ def main():
 
     t0 = time.time()
     for fold, (train_idx, test_idx) in enumerate(outer_splitter.split(df, strat_keys, groups)):
-        train_fold = df.iloc[train_idx].reset_index(drop=True)
-        test_fold = df.iloc[test_idx].reset_index(drop=True)
+        train_fold = df.iloc[train_idx].copy()
+        test_fold = df.iloc[test_idx].copy()
 
         inner_strat = train_fold["word"].astype(str) + "_" + train_fold["label"].astype(str)
         inner_groups = train_fold["near_dup"].to_numpy()

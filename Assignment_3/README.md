@@ -17,7 +17,7 @@ The current archive is [Assignment_3.zip](Assignment_3.zip): the entire `Assignm
 
 ## Historical comparison package
 
-The selected model is `advanced_hybrid`: official F1 **0.666339 ? 0.021437** over five grouped development splits, pooled macro F1 **0.828844**, accuracy **0.844255**. The official 0.8 target remains unmet; these reused development splits do not establish hidden-test performance.
+The selected model is `advanced_hybrid`: official F1 **0.666339 ± 0.021437** over five grouped development splits, pooled macro F1 **0.828844**, accuracy **0.844255**. The official 0.8 target remains unmet; these reused development splits do not establish hidden-test performance.
 
 - [results/model_scores.csv](results/model_scores.csv): selected model and required baseline/ablation comparisons.
 - [results/](results/): seed statistics, paired tests, per-word metrics, quantified errors, representative examples, figure and JSON findings.

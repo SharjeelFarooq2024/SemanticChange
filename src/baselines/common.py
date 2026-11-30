@@ -61,17 +61,19 @@ def _scalar_label(value: Any) -> int | None:
 
 
 def join_subtask2_labels(usage: pd.DataFrame, labels: pd.DataFrame) -> tuple[pd.DataFrame, Dict[str, Any]]:
-    required = {"sentence_id", "label"}
+    use_compound = {"word", "sentence_id"}.issubset(usage.columns) and {"word", "sentence_id"}.issubset(labels.columns)
+    join_keys = ["word", "sentence_id"] if use_compound else ["sentence_id"]
+    required = {*join_keys, "label"}
     if not required.issubset(labels.columns):
-        raise BaselineDataError("Subtask 2 must contain sentence_id and label columns")
-    label_frame = labels[["sentence_id", "label"]].copy()
+        raise BaselineDataError(f"Subtask 2 must contain {sorted(required)} columns")
+    label_frame = labels[[*join_keys, "label"]].copy()
     label_frame["label_value"] = label_frame["label"].map(_scalar_label)
     malformed = int(label_frame["label_value"].isna().sum())
     label_frame = label_frame.dropna(subset=["label_value"]).copy()
     label_frame["label_value"] = label_frame["label_value"].astype(int)
-    duplicate_labels = int(label_frame["sentence_id"].duplicated(keep=False).sum())
-    label_frame = label_frame.drop_duplicates("sentence_id", keep="first")
-    merged = usage.merge(label_frame[["sentence_id", "label_value"]], on="sentence_id", how="left", indicator=True)
+    duplicate_labels = int(label_frame.duplicated(join_keys, keep=False).sum())
+    label_frame = label_frame.drop_duplicates(join_keys, keep="first")
+    merged = usage.merge(label_frame[[*join_keys, "label_value"]], on=join_keys, how="left", indicator=True)
     unmatched = int((merged["_merge"] != "both").sum())
     diagnostics = {
         "usage_records": int(len(usage)),

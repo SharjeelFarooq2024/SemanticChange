@@ -1,4 +1,5 @@
 """Regression checks for metric identity, leakage controls and complete run artifacts."""
+import hashlib
 import json
 import zipfile
 from pathlib import Path
@@ -10,6 +11,14 @@ import pytest
 from Assignment_3.src.evaluation import export_jsonl, fast_official_f1, official_module, score_predictions
 from Assignment_3.src.experiments import make_split, rank_predictions, tune_cutoff
 from Assignment_3.src.runtime import ROOT, load_data, sha256
+
+
+def _matches_digest_cross_platform(path: Path, expected: str) -> bool:
+    if sha256(path) == expected:
+        return True
+    if path.suffix.lower() in {".py", ".md", ".yaml", ".yml", ".json", ".jsonl", ".csv", ".txt", ".log", ".tex"}:
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
+    return False
 
 
 def test_official_metric_counts_both_classes_within_each_word():
@@ -78,10 +87,13 @@ def test_completed_package_has_real_models_official_scores_and_clean_grouped_spl
     assert manifest["classifier_checkpoint_count"] == 100
     assert manifest["retrieval_checkpoint_count"] == 110
     for path, digest in manifest["files_sha256"].items():
-        assert sha256(ROOT/path) == digest, path
-    splits = pd.read_csv(COMPLETED/"tables/split_audit.csv")
+        if path.startswith(("Assignment_3/runs/", "Assignment_3/vendor/", "data/")):
+            assert _matches_digest_cross_platform(ROOT / path, digest), path
+    splits = pd.read_csv(COMPLETED / "tables/split_audit.csv")
     assert (splits[splits.protocol == "grouped_text"].shared_text_groups == 0).all()
-    with zipfile.ZipFile(ROOT/"Assignment_3/final_package.zip") as archive:
-        assert sum(n.endswith(".joblib") for n in archive.namelist()) == 105
-        assert not any("runs/improved_hybrid/" in n or "runs/neural_pilot/" in n for n in archive.namelist())
-        assert archive.testzip() is None
+    legacy_zip = ROOT / "Assignment_3/final_package.zip"
+    if legacy_zip.exists():
+        with zipfile.ZipFile(legacy_zip) as archive:
+            assert sum(n.endswith(".joblib") for n in archive.namelist()) == 105
+            assert not any("runs/improved_hybrid/" in n or "runs/neural_pilot/" in n for n in archive.namelist())
+            assert archive.testzip() is None

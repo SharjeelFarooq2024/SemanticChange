@@ -61,18 +61,24 @@ def macro_f1(y, p):
 
 
 def official_f1(widx, y, p, n_words):
-    """Official Subtask 2 metric: positive-class F1 per word, averaged over words.
+    """Official Subtask 2 metric: within-word two-class macro-F1 averaged over observed words.
 
-    F1_w = 2TP / (2TP + FP + FN); a word with no positives and no predicted
-    positives contributes 0 (so the always-0 majority baseline scores 0).
+    Matches Assignment_2.src.evaluation.metrics.compute_classification_metrics
+    and Assignment_3/vendor/official/evaluation.py.
     """
-    y = np.asarray(y); p = np.asarray(p)
+    y = np.asarray(y, dtype=int)
+    p = np.asarray(p, dtype=int)
     tp = np.bincount(widx, weights=(y == 1) & (p == 1), minlength=n_words)
+    tn = np.bincount(widx, weights=(y == 0) & (p == 0), minlength=n_words)
     fp = np.bincount(widx, weights=(y == 0) & (p == 1), minlength=n_words)
     fn = np.bincount(widx, weights=(y == 1) & (p == 0), minlength=n_words)
-    den = 2 * tp + fp + fn
-    f1 = np.divide(2 * tp, den, out=np.zeros_like(den), where=den > 0)
-    return float(f1.mean())
+    pden, nden = 2 * tp + fp + fn, 2 * tn + fp + fn
+    pf = np.divide(2 * tp, pden, out=np.zeros(n_words, dtype=float), where=pden > 0)
+    nf = np.divide(2 * tn, nden, out=np.zeros(n_words, dtype=float), where=nden > 0)
+    n_classes = (pden > 0).astype(int) + (nden > 0).astype(int)
+    word_scores = np.divide(pf + nf, n_classes, out=np.zeros(n_words, dtype=float), where=n_classes > 0)
+    observed = n_classes > 0
+    return float(word_scores[observed].mean()) if observed.any() else 0.0
 
 
 def boot_ci(stat, n, rng):
@@ -87,8 +93,10 @@ def main() -> None:
 
     # Sanity: identical split to the Assignment 1 baselines.
     a1_pred = pd.read_csv(REPO_ROOT / "outputs/baselines/classical/subtask2_predictions.csv")
-    a1_ids = set(a1_pred[a1_pred.model == "majority"]["sentence_id"])
-    assert a1_ids == set(test["sentence_id"]), "test split does not match Assignment 1 split"
+    maj_rows = a1_pred[a1_pred.model == "majority"]
+    a1_keys = set(zip(maj_rows["word"].astype(str), maj_rows["sentence_id"].astype(str)))
+    test_keys = list(zip(test["word"].astype(str), test["sentence_id"].astype(str)))
+    assert a1_keys == set(test_keys), "test split does not match Assignment 1 split"
     print("OK: test split identical to Assignment 1 baselines")
 
     rng = np.random.default_rng(SEED)
@@ -135,9 +143,13 @@ def main() -> None:
         if not pp.exists():
             continue
         a = pd.read_csv(pp)
+        idx_keys = pd.MultiIndex.from_frame(test[["word", "sentence_id"]].astype(str))
         for model, g in a.groupby("model"):
-            g = g.set_index("sentence_id").loc[test["sentence_id"]]
-            add_row(rows, model, "assignment1", np.nan, g["prediction"].to_numpy())
+            g_indexed = g.assign(
+                word=g["word"].astype(str),
+                sentence_id=g["sentence_id"].astype(str),
+            ).set_index(["word", "sentence_id"]).loc[idx_keys]
+            add_row(rows, model, "assignment1", np.nan, g_indexed["prediction"].to_numpy())
     res = pd.DataFrame(rows).drop_duplicates(["system", "setting"]).sort_values("official_f1", ascending=False)
     res.to_csv(OUT / "heldout_subtask2_benchmark.csv", index=False)
     print(res.round(3).to_string(index=False))

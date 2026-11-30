@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -111,3 +112,39 @@ def test_ablation_heads_are_train_only_and_can_be_reloaded(tmp_path):
         path = tmp_path / f"{variant}.joblib"
         joblib.dump(head, path)
         np.testing.assert_array_equal(expected, joblib.load(path).predict_scores(matrix[test], words[test]))
+    for variant in ["no_scaling", "shared_classifier"]:
+        head = factory(variant, config()).fit(matrix[fit], words[fit], labels[fit])
+        with pytest.raises(ValueError, match="unseen|No trained"):
+            head.predict_scores(matrix[:1], np.array(["unseen_word"]))
+
+
+def test_local_hf_hub_cache_and_runtime_resolve_reuse_workspace_snapshot(tmp_path, monkeypatch):
+    from Assignment_3.src.runtime import resolve_model
+    from best_xlmr.run import _ensure_local_hf_hub_cache
+
+    cfg = config()
+    revision = cfg["encoder"]["revision"]
+    snap = ROOT / "data/processed/eda/embeddings/models--FacebookAI--xlm-roberta-base/snapshots" / revision
+    if not snap.exists():
+        pytest.skip("Local EDA XLM-R snapshot not present")
+
+    monkeypatch.delenv("HF_HUB_CACHE", raising=False)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    _ensure_local_hf_hub_cache(cfg, model_dir=None)
+    assert Path(os.environ["HF_HUB_CACHE"]).resolve() == (ROOT / "data/processed/eda/embeddings").resolve()
+
+    resolved = resolve_model({"model_name": cfg["encoder"]["name"], "revision": revision}, allow_download=False)
+    assert resolved.resolve() == snap.resolve()
+
+
+def test_xlmr_feature_source_hash_and_package_manifest_hygiene():
+    assert sha256(ROOT / "Assignment_3/best_xlmr/features.py") == (
+        "56c998724ad329bba61ffdd56d29325ca79daa72a6d0f23af9d42a30fd89d802"
+    )
+    manifest = json.loads((ROOT / "Assignment_3/PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+    files = manifest["files_sha256"]
+    assert files
+    for rel in files:
+        assert "__pycache__" not in rel
+        assert not rel.endswith((".pyc", ".tmp", ".partial.npz", ".zip"))
+        assert (ROOT / rel).is_file(), rel

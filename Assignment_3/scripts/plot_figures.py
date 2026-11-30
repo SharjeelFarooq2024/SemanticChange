@@ -19,9 +19,12 @@ import seaborn as sns
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 A3_ROOT = REPO_ROOT / "Assignment_3"
-TABLES_DIR = A3_ROOT / "outputs" / "tables"
+TABLES_DIR = (
+    A3_ROOT / "outputs" / "tables"
+    if (A3_ROOT / "outputs" / "tables").exists()
+    else A3_ROOT / "runs" / "completed" / "tables"
+)
 FIG_DIR = A3_ROOT / "outputs" / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Styling
 plt.rcParams.update({
@@ -216,6 +219,12 @@ def plot_forest_paired_differences() -> None:
 
 
 def main() -> None:
+    if not TABLES_DIR.exists():
+        raise FileNotFoundError(
+            f"Part 1/2 summary tables not found at {TABLES_DIR}. "
+            "Run the Part 1/2 pipeline first or inspect Assignment_3/best_xlmr/ABLATIONS.md."
+        )
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_model_benchmark()
     plot_threshold_tuning()
     plot_per_word_heatmap()

@@ -35,7 +35,7 @@ The follow-up [comparison/leakage audit](results/separate_fixes/audit/audit.json
 
 The controls answer different questions: target pooling gains **6.29 points against window mean pooling**, and **4.20 points against the normal full-sentence baseline**. The combined model adds just **0.24 points over target pooling alone**, with an unadjusted paired-word 95% interval **[-1.61, +2.04] points**. Its superiority over that stronger control is not established. All bootstrap intervals above condition on the same OOF predictions across ten words; they do not measure retraining or development-selection uncertainty. As a conservative sensitivity check, exact two-sided word sign-flip tests followed by Holm correction over the six original comparisons give adjusted p-values **0.1055** for pooling versus window mean and **0.1660** for combined versus the sentence baseline. None of the six comparisons passes 0.05 under that test family. The numerical gains are promising development evidence, rather than confirmed improvement on untouched data.
 
-The audit also replays all 50 selected outer-test prediction sets from the saved component probabilities and recorded thresholds. Separate [inference probes](results/separate_fixes/audit/inference_probes.json) reproduce a live-cache issue: an existing `(word, sentence_id)` can select an old cached embedding even when the input text changes. `predict.py` additionally determines its "held-out" score label from different directory paths without verifying data disjointness. These issues are outside the saved CV runner, which uses checked, immutable raw-row-aligned arrays. They remain open inference issues; the audit does not modify the historical training/evaluation code or its recorded source hashes.
+The audit also replays all 50 selected outer-test prediction sets from the saved component probabilities and recorded thresholds. Separate [inference probes](results/separate_fixes/audit/inference_probes.json) reproduced a live-cache bug where an existing `(word, sentence_id)` could reuse a stale cached embedding when the input text changed, and a `predict.py` split-label heuristic based only on directory paths. Both inference issues have now been fixed in `scripts/stage3_definition_matching.py` (exact text/context cache validation) and `scripts/predict.py` (content-based overlap checks against `train_dir`), while the saved CV results in `results/separate_fixes/` remain preserved as audited.
 
 ```powershell
 python -B scripts/audit_fix_comparisons.py
@@ -75,20 +75,20 @@ Detailed audit, generalization analysis, shuffled-definition ablation findings, 
 
 ---
 
-The selected model is the word-aware hybrid in `Assignment_3/runs/advanced_hybrid`. Its official F1 is **0.666339 ? 0.021437** across five grouped development splits. Pooled macro F1 is **0.828844** and accuracy is **0.844255**. These are distinct metrics; official F1 has not reached 0.8. The development splits were previously inspected, so these are not hidden-test results.
+### Historical Assignment 3 comparison package (`advanced_hybrid`, superseded by `best_xlmr`)
 
-Use [Assignment 3 execution instructions](Assignment_3/RUNNING.md), [final model scores](Assignment_3/results/model_scores.csv), and the [final reproducibility package](Assignment_3/final_package.zip). Baseline and ablation evidence remains in `Assignment_3/runs/completed` for the assignment comparisons. Discarded model trials and duplicate result packages have been removed.
+The earlier archived hybrid model is preserved in `Assignment_3/runs/advanced_hybrid`. Its official F1 is **0.666339 ± 0.021437** across five grouped development splits. Pooled macro F1 is **0.828844** and accuracy is **0.844255**. These are distinct metrics; official F1 has not reached 0.8. The development splits were previously inspected, so these are not hidden-test results.
+
+Use [Assignment 3 execution instructions](Assignment_3/RUNNING.md) and [historical model scores](Assignment_3/results/model_scores.csv). Default inference in `Assignment_3/scripts/infer.py` and `demo.py` now uses `Assignment_3/best_xlmr/artifacts/model.joblib`; pass `--checkpoint Assignment_3/runs/advanced_hybrid/checkpoints/seed_42.joblib` to invoke the historical hybrid explicitly. Baseline and ablation evidence remains in `Assignment_3/runs/completed` for the assignment comparisons. Discarded model trials and duplicate result packages have been removed.
 
 Install dependencies with `python -m pip install -r requirements.txt`. Run commands from the repository root.
 
 ```powershell
-# Predict using the selected model; --checkpoint is optional.
-python -B Assignment_3/scripts/infer.py --input Assignment_3/runs/completed/demo_inputs.jsonl --output Assignment_3/results/demo_predictions.jsonl
-
-# Demo also defaults to the selected model.
+# Default inference and demo now run the selected XLM-R model (pass --checkpoint to use advanced_hybrid).
+python -B Assignment_3/scripts/infer.py --input Assignment_3/best_xlmr/demo_inputs.jsonl --output Assignment_3/results/demo_predictions.jsonl
 python -B Assignment_3/scripts/demo.py
 
-# Refresh final tables, replay the five checkpoints and rebuild the package.
+# Refresh historical comparison tables/check-replay (--legacy-package-zip builds the archived ZIP if needed).
 python -B Assignment_3/scripts/finalize_results.py
 
 python -B -m pytest tests Assignment_2/tests Assignment_3/tests -q

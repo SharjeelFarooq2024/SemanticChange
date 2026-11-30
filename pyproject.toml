@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+pythonpath = [".", "Assignment_3/.deps"]
+testpaths = ["tests", "Assignment_2/tests", "Assignment_3/tests"]
+norecursedirs = [".venv", ".deps", "runs", "outputs", "results", "data"]

@@ -45,7 +45,8 @@ def resources(reference_relative):
     scores = {s: frame.set_index(["query_id", "doc_id"]) for s, frame in frames.items()}
     pools = {word: {s: frame.loc[frame.query_id == word, "score"].to_numpy()
                     for s, frame in frames.items()} for word in definitions}
-    return {"raw": raw.set_index("sentence_id"), "positions": {sid:i for i,sid in enumerate(raw.sentence_id)},
+    return {"raw_texts": {(str(r.word), str(r.sentence_id)): r.text for r in raw.itertuples(index=False)},
+            "positions": {(str(w), str(sid)): i for i, (w, sid) in enumerate(zip(raw.word, raw.sentence_id))},
             "vectors": vectors, "queries": query_vectors, "bm25": bm25,
             "scores": scores, "pools": pools, "definitions": definitions,
             "profile": meta["identity"]["model"]}
@@ -61,8 +62,9 @@ def query_document_features(frame, reference_relative):
         if row.word not in store["definitions"]:
             raise ValueError(f"Unknown target lemma {row.word!r}; this checkpoint uses the ten provided definitions")
         sid = getattr(row, "sentence_id", None)
-        if sid in store["positions"] and store["raw"].loc[sid, "text"] == row.text and store["raw"].loc[sid, "word"] == row.word:
-            vectors[i] = store["vectors"][store["positions"][sid]]
+        key = (str(row.word), str(sid)) if sid is not None else None
+        if key is not None and key in store["positions"] and store["raw_texts"].get(key) == row.text:
+            vectors[i] = store["vectors"][store["positions"][key]]
         else:
             unknown.append(i)
     if unknown:

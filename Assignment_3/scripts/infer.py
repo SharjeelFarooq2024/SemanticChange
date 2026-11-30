@@ -18,7 +18,15 @@ DEFAULT_CHECKPOINT = ROOT / "Assignment_3/best_xlmr/artifacts/model.joblib"
 
 def predict_inputs(inputs, checkpoint=DEFAULT_CHECKPOINT):
     checkpoint = Path(checkpoint)
-    metadata = json.loads(checkpoint.with_suffix(".json").read_text(encoding="utf-8"))
+    meta_path = checkpoint.with_suffix(".json")
+    if not checkpoint.exists() or not meta_path.exists():
+        raise FileNotFoundError(
+            f"Missing checkpoint or metadata ({checkpoint}). "
+            "Restore Assignment_3/best_xlmr/artifacts/model.joblib via "
+            "'python -B Assignment_3/best_xlmr/run.py reproduce --data-dir data/raw/dev/SV --allow-download' "
+            "or pass --checkpoint Assignment_3/runs/advanced_hybrid/checkpoints/seed_42.joblib."
+        )
+    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
     if metadata.get("config", {}).get("model_name") == "xlmr_target_layers_word_poly_svm":
         from best_xlmr.pipeline import sha256
         from best_xlmr.run import predict_frame

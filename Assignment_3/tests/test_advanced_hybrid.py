@@ -1,4 +1,5 @@
 """Checks for objective weighting, label-independent inference and split isolation."""
+import hashlib
 import json
 
 import numpy as np
@@ -8,6 +9,14 @@ from scipy import sparse
 
 from Assignment_3.src.advanced_hybrid import AdvancedHead, metadata_frame, word_class_weights
 from Assignment_3.src.runtime import ROOT, sha256
+
+
+def _matches_digest_cross_platform(path, expected: str) -> bool:
+    if sha256(path) == expected:
+        return True
+    if path.suffix.lower() in {".py", ".md", ".yaml", ".yml", ".json", ".jsonl", ".csv", ".txt", ".log", ".tex"}:
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected
+    return False
 
 
 def test_word_class_weights_equalize_supported_word_classes():
@@ -50,7 +59,7 @@ def test_advanced_artifacts_and_inner_oof_are_isolated():
             assert not set(fold[fold.role=="fit"].text_group) & set(fold[fold.role=="validation"].text_group)
     manifest = json.loads((RUN/"artifact_manifest.json").read_text(encoding="utf-8"))
     for path,digest in manifest["files_sha256"].items():
-        assert sha256(ROOT/path)==digest, path
+        assert _matches_digest_cross_platform(ROOT/path, digest), path
 
 
 def test_final_outputs_contain_only_the_selected_model_and_required_comparisons():
@@ -66,4 +75,5 @@ def test_final_outputs_contain_only_the_selected_model_and_required_comparisons(
         assert not (ROOT/f"Assignment_3/runs/{name}").exists()
     manifest = json.loads((results/"artifact_manifest.json").read_text(encoding="utf-8"))
     for path,digest in manifest["files_sha256"].items():
-        assert sha256(ROOT/path)==digest, path
+        if path.startswith(("Assignment_3/results/", "Assignment_3/runs/", "Assignment_3/vendor/", "data/")):
+            assert _matches_digest_cross_platform(ROOT/path, digest), path

@@ -41,8 +41,9 @@ def _interaction_vectors(u: np.ndarray, q: np.ndarray) -> np.ndarray:
 class DenseFeatureStore:
     """Key-indexed dense interaction store resolving rows safely regardless of DataFrame index.
 
-    Looks up precomputed embeddings by (word, text) or (word, sentence_id) against the
-    verified artifact caches, and computes unseen rows on the fly when local encoder weights exist.
+    Looks up precomputed embeddings strictly by exact (word, text) (plus matching usage
+    context window when mode uses context embeddings), and encodes changed or unseen rows
+    on the fly instead of trusting a reused sentence_id.
     """
 
     def __init__(
@@ -85,35 +86,69 @@ class DenseFeatureStore:
 
         self.query_map = {w: queries[i] for i, w in enumerate(query_words)}
 
-        # Map exact text & sentence_id identities from usages.jsonl to cache indices
+        # Map exact (word, text) -> candidate cache indices (never reuse stale text via ID)
         usages_path = self.root / "data/raw/dev/SV/usages.jsonl"
-        self.sid_word_to_idx: dict[tuple[str, str], int] = {}
-        self.text_word_to_idx: dict[tuple[str, str], int] = {}
+        self.text_word_to_indices: dict[tuple[str, str], list[int]] = {}
+        self._raw_sids: list[str] = []
+        self._raw_contexts: list[str] = []
         if usages_path.exists():
+            from src.eda.embedding_analysis import build_usage_context
+
             df_raw = pd.read_json(usages_path, lines=True)
             if len(df_raw) == len(doc_ids) and df_raw["sentence_id"].astype(str).tolist() == doc_ids:
-                for idx, row in enumerate(df_raw.itertuples(index=False)):
-                    w_str = str(row.word)
-                    self.sid_word_to_idx[(w_str, str(row.sentence_id))] = idx
-                    self.text_word_to_idx[(w_str, str(row.text))] = idx
+                for idx, row_dict in enumerate(df_raw.to_dict("records")):
+                    w_str = str(row_dict["word"])
+                    txt_str = str(row_dict["text"])
+                    self.text_word_to_indices.setdefault((w_str, txt_str), []).append(idx)
+                    self._raw_sids.append(str(row_dict["sentence_id"]))
+                    self._raw_contexts.append(build_usage_context(row_dict))
 
         self._docs = docs
         self._clf_ctx = clf_ctx
         self._live_cache: dict[str, tuple[np.ndarray, np.ndarray | None]] = {}
 
+    def _resolve_cached_index(self, row_dict: dict) -> int | None:
+        w = str(row_dict.get("word", ""))
+        txt = str(row_dict.get("text", ""))
+        candidates = self.text_word_to_indices.get((w, txt))
+        if not candidates:
+            return None
+        need_ctx = self.mode in ("ctx", "both") and self._clf_ctx is not None
+        req_ctx = None
+        if need_ctx:
+            from src.eda.embedding_analysis import build_usage_context
+            req_ctx = build_usage_context(row_dict)
+        sid = str(row_dict.get("sentence_id", ""))
+        # Prefer exact (sentence_id + context) match when multiple rows share text
+        for idx in candidates:
+            if sid and self._raw_sids[idx] == sid:
+                if not need_ctx or self._raw_contexts[idx] == req_ctx:
+                    return idx
+        for idx in candidates:
+            if not need_ctx or self._raw_contexts[idx] == req_ctx:
+                return idx
+        return None
+
+    def _live_key(self, row_dict: dict) -> str:
+        w = str(row_dict.get("word", ""))
+        txt = str(row_dict.get("text", ""))
+        if self.mode in ("ctx", "both"):
+            from src.eda.embedding_analysis import build_usage_context
+            ctx = build_usage_context(row_dict)
+            return hashlib.sha256(f"{w}\t{txt}\t{ctx}".encode("utf-8")).hexdigest()
+        return hashlib.sha256(f"{w}\t{txt}".encode("utf-8")).hexdigest()
+
     def has_all_cached(self, df: pd.DataFrame) -> bool:
-        """Check whether all rows in df are covered by the precomputed artifact cache."""
-        for row in df.itertuples(index=False):
-            w = str(row.word)
+        """Check whether all rows in df match the precomputed artifact cache."""
+        for row_dict in df.to_dict("records"):
+            w = str(row_dict.get("word", ""))
             if w not in self.query_map:
                 return False
-            sid = str(getattr(row, "sentence_id", ""))
-            txt = str(row.text)
-            if (w, txt) not in self.text_word_to_idx and (w, sid) not in self.sid_word_to_idx:
+            if self._resolve_cached_index(row_dict) is None:
                 return False
         return True
 
-    def _encode_unseen(self, missing_rows: list[tuple[int, str, str]], source_rows: pd.DataFrame | None = None) -> None:
+    def _encode_unseen(self, missing_rows: list[tuple[int, dict, str]]) -> None:
         """Encode unseen sentences locally when model weights are cached on disk."""
         if self.encoder != "xlmr":
             raise FileNotFoundError(
@@ -134,20 +169,18 @@ class DenseFeatureStore:
         tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True)
         model = AutoModel.from_pretrained(str(model_path), local_files_only=True).eval().requires_grad_(False)
 
-        raw_texts = [t for _, _, t in missing_rows]
+        raw_texts = [str(row_dict["text"]) for _, row_dict, _ in missing_rows]
         max_len = int(meta["identity"].get("max_length", 512))
         doc_vecs = encode_texts(tokenizer, model, raw_texts, torch.device("cpu"), batch_size=4, max_length=max_len)
         doc_vecs = doc_vecs / np.clip(np.linalg.norm(doc_vecs, axis=1, keepdims=True), 1e-12, None)
 
         ctx_vecs = None
         if self.mode in ("ctx", "both"):
-            ctx_texts = [build_usage_context(source_rows.iloc[i] if source_rows is not None else {"word": w, "text": t})
-                         for i, w, t in missing_rows]
+            ctx_texts = [build_usage_context(row_dict) for _, row_dict, _ in missing_rows]
             ctx_vecs = encode_texts(tokenizer, model, ctx_texts, torch.device("cpu"), batch_size=4, max_length=max_len)
             ctx_vecs = ctx_vecs / np.clip(np.linalg.norm(ctx_vecs, axis=1, keepdims=True), 1e-12, None)
 
-        for pos, (_, w, txt) in enumerate(missing_rows):
-            key = hashlib.sha256(f"{w}\t{txt}".encode("utf-8")).hexdigest()
+        for pos, (_, _, key) in enumerate(missing_rows):
             self._live_cache[key] = (doc_vecs[pos], ctx_vecs[pos] if ctx_vecs is not None else None)
 
     def transform_df(self, df: pd.DataFrame) -> np.ndarray:
@@ -157,36 +190,31 @@ class DenseFeatureStore:
         u_docs = np.empty((n, d_dim), dtype=np.float32)
         u_ctx = np.empty((n, d_dim), dtype=np.float32) if self.mode in ("ctx", "both") else None
         q_vecs = np.empty((n, d_dim), dtype=np.float32)
-        missing: list[tuple[int, str, str]] = []
+        missing: list[tuple[int, dict, str]] = []
 
-        for i, row in enumerate(df.itertuples(index=False)):
-            w = str(row.word)
+        for i, row_dict in enumerate(df.to_dict("records")):
+            w = str(row_dict.get("word", ""))
             if w not in self.query_map:
                 raise KeyError(f"Unknown target word {w!r}; no definition embedding cached for this lemma.")
             q_vecs[i] = self.query_map[w]
-            sid = str(getattr(row, "sentence_id", ""))
-            txt = str(row.text)
-            idx = self.text_word_to_idx.get((w, txt))
-            if idx is None:
-                idx = self.sid_word_to_idx.get((w, sid))
+            idx = self._resolve_cached_index(row_dict)
             if idx is not None:
                 u_docs[i] = self._docs[idx]
                 if u_ctx is not None:
                     u_ctx[i] = self._clf_ctx[idx] if self._clf_ctx is not None else self._docs[idx]
             else:
-                key = hashlib.sha256(f"{w}\t{txt}".encode("utf-8")).hexdigest()
+                key = self._live_key(row_dict)
                 if key in self._live_cache:
                     d_v, c_v = self._live_cache[key]
                     u_docs[i] = d_v
                     if u_ctx is not None:
                         u_ctx[i] = c_v if c_v is not None else d_v
                 else:
-                    missing.append((i, w, txt))
+                    missing.append((i, row_dict, key))
 
         if missing:
-            self._encode_unseen(missing, source_rows=df)
-            for i, w, txt in missing:
-                key = hashlib.sha256(f"{w}\t{txt}".encode("utf-8")).hexdigest()
+            self._encode_unseen(missing)
+            for i, _, key in missing:
                 d_v, c_v = self._live_cache[key]
                 u_docs[i] = d_v
                 if u_ctx is not None:
@@ -207,6 +235,22 @@ def build_definition_features(data: pd.DataFrame, encoder: str = "xlmr", mode: s
     """Build key-aligned dense interaction features for backward compatibility."""
     store = DenseFeatureStore(encoder=encoder, mode=mode)
     return store.transform_df(data)
+
+
+def _select_array_rows(feature_source: np.ndarray, df: pd.DataFrame) -> np.ndarray:
+    """Resolve feature rows for a slice while guarding against corrupt/negative indices."""
+    if not pd.api.types.is_integer_dtype(df.index.dtype):
+        raise ValueError(
+            "Array feature_source requires integer row indices matching source rows; "
+            f"got index dtype {df.index.dtype}. Avoid non-integer reindexing."
+        )
+    idx = df.index.to_numpy(dtype=np.int64)
+    if len(idx) and (idx.min() < 0 or idx.max() >= len(feature_source)):
+        raise ValueError(
+            f"DataFrame indices [{int(idx.min())}, {int(idx.max())}] are out of bounds "
+            f"for feature matrix with {len(feature_source)} rows."
+        )
+    return feature_source[idx]
 
 
 class DenseDefinitionModel:
@@ -233,7 +277,7 @@ class DenseDefinitionModel:
     def _get_X(self, df: pd.DataFrame) -> np.ndarray:
         if isinstance(self.feature_source, DenseFeatureStore):
             return self.feature_source.transform_df(df)
-        return self.feature_source[df.index.to_numpy()]
+        return _select_array_rows(self.feature_source, df)
 
     def fit(self, df: pd.DataFrame):
         X_scaled = self.scaler.fit_transform(self._get_X(df))
@@ -275,7 +319,7 @@ class EarlyFusionModel:
     def _get_dense(self, df: pd.DataFrame) -> np.ndarray:
         if isinstance(self.feature_source, DenseFeatureStore):
             return self.feature_source.transform_df(df)
-        return self.feature_source[df.index.to_numpy()]
+        return _select_array_rows(self.feature_source, df)
 
     def fit(self, df: pd.DataFrame):
         X_sparse = self.tfidf.fit_transform(df["text"])

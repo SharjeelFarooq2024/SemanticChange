@@ -2,7 +2,7 @@
   "replayed_prediction_rows": 1983,
   "group_leakage": false,
   "official_f1": 0.7632764947919356,
-  "vendored_official_f1": 0.7632764947919355,
+  "vendored_official_f1": 0.7632764947919356,
   "reference_check": {
     "status": "exact_match",
     "prediction_disagreements": 0,

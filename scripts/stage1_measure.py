@@ -1,8 +1,9 @@
 """Stage 1: Rigorous measurement of baseline SVM and advanced_hybrid under near-duplicate vs exact-hash grouping."""
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Assignment_3/.deps"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "Assignment_3/.deps"))
 
 import hashlib
 import json
@@ -14,9 +15,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 
 from eval_harness import run_cv, near_dup_groups, diagnostics, official_f1
-from Assignment_3.src.advanced_hybrid import AdvancedBuilder, AdvancedHead, AdvancedHybridModel
-from Assignment_3.src.improved_hybrid import apply_thresholds, fit_thresholds
-from Assignment_3.src.runtime import ROOT
 
 def load_data():
     df_usages = pd.read_json(ROOT / "data/raw/dev/SV/usages.jsonl", lines=True)
@@ -64,12 +62,16 @@ class BaselineSVMWrapper:
 # ---------------------------------------------------------------------------- #
 class AdvancedHybridWrapper:
     def __init__(self, seed: int, config: dict):
+        from Assignment_3.src.advanced_hybrid import AdvancedBuilder
+
         self.seed = seed
         self.config = config
         self.builder = AdvancedBuilder(config)
         self.head_setting = {"name": "mixed_experts_C1", "kind": "experts", "C": 1.0, "global_mix": 0.5}
 
     def fit(self, df: pd.DataFrame):
+        from Assignment_3.src.advanced_hybrid import AdvancedHead
+
         views = self.builder.fit_transform(df, self.seed)
         self.head = AdvancedHead(self.head_setting, self.seed).fit(views, df)
         return self

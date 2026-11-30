@@ -26,3 +26,8 @@ def test_categories_partition_all_binary_outcomes():
     assert np.array_equal(categories != "correct", gold != hybrid)
     assert categories.tolist() == ["correct", "correct", "FP fusion addition", "FP shared false match",
                                    "FN shared miss", "FN fusion loss", "correct", "correct"]
+
+
+def test_exact_sign_flip_handles_large_vectors_without_overflow():
+    p = exact_sign_flip(np.arange(1, 25, dtype=float))
+    assert 0.0 < p <= 1.0

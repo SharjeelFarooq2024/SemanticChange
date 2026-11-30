@@ -225,21 +225,31 @@ def subgroup_evaluation(
     binary_df["doc_id"] = binary_df["doc_id"].astype(str)
     binary_df["query_id"] = binary_df["query_id"].astype(str)
     meta_df["doc_id"] = meta_df["doc_id"].astype(str)
+    meta_df["word"] = meta_df["word"].astype(str)
 
     merged = pd.merge(qrels_df, binary_df[["query_id", "doc_id", "label"]], on=["query_id", "doc_id"])
-    merged = pd.merge(merged, meta_df[["doc_id", "word", "period_label", "year"]], on="doc_id")
+    if meta_df["doc_id"].duplicated().any():
+        merged = pd.merge(
+            merged,
+            meta_df[["doc_id", "word", "period_label", "year"]],
+            left_on=["query_id", "doc_id"],
+            right_on=["word", "doc_id"],
+        )
+    else:
+        merged = pd.merge(merged, meta_df[["doc_id", "word", "period_label", "year"]], on="doc_id", validate="many_to_one")
 
     if group_by not in merged.columns:
         raise ValueError(f"group_by column '{group_by}' not found in metadata: {list(merged.columns)}")
 
     rows = []
     for group_val, grp in merged.groupby(group_by):
-        m = compute_classification_metrics(grp["relevance"], grp["label"])
+        m = compute_classification_metrics(grp["relevance"], grp["label"], words=grp["query_id"])
         rows.append({
             group_by: group_val,
             "instances": len(grp),
             "positives": int(grp["relevance"].sum()),
             "pos_ratio": float(grp["relevance"].mean()),
+            "official_f1": m["official_f1"],
             "macro_f1": m["macro_f1"],
             "binary_f1": m["binary_f1"],
             "accuracy": m["accuracy"],

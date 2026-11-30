@@ -39,16 +39,18 @@ def predict_checkpoint(checkpoint, inputs, output, log=None):
         features = build_feature_frame(data, config)
     elif metadata["input_kind"] == "frozen_xlmr_context":
         raw, _ = load_data()
-        lookup = raw.set_index("sentence_id")
-        cache = np.load(output / "artifacts/xlmr_base.npz")
-        positions = {key: i for i, key in enumerate(cache["doc_ids"])}
-        features = np.empty((len(data), cache["classifier_contexts"].shape[1]), dtype=np.float32)
-        missing = []
-        for i, row in enumerate(data.itertuples()):
-            if row.sentence_id in positions and lookup.loc[row.sentence_id, "text"] == row.text and lookup.loc[row.sentence_id, "word"] == row.word:
-                features[i] = cache["classifier_contexts"][positions[row.sentence_id]]
-            else:
-                missing.append(i)
+        raw_texts = {(str(r.word), str(r.sentence_id)): r.text for r in raw.itertuples(index=False)}
+        with np.load(output / "artifacts/xlmr_base.npz") as cache:
+            cached_ctx = cache["classifier_contexts"]
+            positions = {(str(w), str(sid)): i for i, (w, sid) in enumerate(zip(raw.word, cache["doc_ids"]))}
+            features = np.empty((len(data), cached_ctx.shape[1]), dtype=np.float32)
+            missing = []
+            for i, row in enumerate(data.itertuples(index=False)):
+                key = (str(row.word), str(row.sentence_id))
+                if key in positions and raw_texts.get(key) == row.text:
+                    features[i] = cached_ctx[positions[key]]
+                else:
+                    missing.append(i)
         if missing:
             import torch
             from transformers import AutoModel, AutoTokenizer
@@ -93,7 +95,13 @@ def retrieval_demo(config, output, word, system="hybrid", mode="saved", definiti
             from transformers import AutoModel, AutoTokenizer
             encoder = "xlmr_base" if system == "dense_xlmr" else "e5_small"
             profile = config["models"][encoder]
-            path = resolve_model(profile)
+            try:
+                path = resolve_model(profile)
+            except FileNotFoundError as exc:
+                raise FileNotFoundError(
+                    f"{exc} Run 'python -B Assignment_3/scripts/prepare_representations.py --allow-download' "
+                    "for live retrieval encoding, or use --mode saved."
+                ) from exc
             torch.set_num_threads(config["torch_threads"])
             tokenizer = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
             model = AutoModel.from_pretrained(str(path), local_files_only=True).eval().requires_grad_(False)
@@ -103,16 +111,22 @@ def retrieval_demo(config, output, word, system="hybrid", mode="saved", definiti
                 mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)
                 pooled = (hidden*mask).sum(1)/mask.sum(1).clamp(min=1)
                 vector = torch.nn.functional.normalize(pooled, dim=1).numpy()[0]
-            cache = np.load(output / f"artifacts/{encoder}.npz")
-            scores = cache["documents"] @ vector
+            with np.load(output / f"artifacts/{encoder}.npz") as cache:
+                scores = cache["documents"] @ vector
+                doc_ids = cache["doc_ids"]
             keep = set(allowed)
-            lists.append(sort_and_rank({str(i): float(s) for i,s in zip(cache["doc_ids"], scores) if str(i) in keep}, top_k=100))
+            lists.append(sort_and_rank({str(i): float(s) for i, s in zip(doc_ids, scores) if str(i) in keep}, top_k=100))
         result = reciprocal_rank_fusion(lists, k=config["rrf_k"], top_k=100) if system == "hybrid" else lists[0]
         hits = pd.DataFrame([hit.as_dict() for hit in result])
         hits["query_id"] = word
     else:
         raise ValueError("Mode must be saved or live")
-    hits = hits.merge(data[["sentence_id", "text", "label_value"]], left_on="doc_id", right_on="sentence_id", validate="one_to_one")
+    hits = hits.merge(
+        data[["word", "sentence_id", "text", "label_value"]],
+        left_on=["query_id", "doc_id"],
+        right_on=["word", "sentence_id"],
+        validate="one_to_one",
+    )
     hits["prediction"] = (hits["rank"] <= cutoff).astype(int)
     selected = hits.sort_values("rank").head(top_k)
     return {"mode": "saved_rankings" if mode == "saved" else "live_model_inference",

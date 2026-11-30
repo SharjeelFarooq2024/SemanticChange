@@ -110,3 +110,29 @@ def test_tune_operating_point(tmp_path: Path):
     assert len(tuned_binary) == 4
     assert tuned_binary["label"].tolist() == [1, 1, 0, 0]
 
+
+def test_subgroup_evaluation_computes_official_f1_and_handles_repeated_doc_ids(tmp_path: Path):
+    qrels_csv = tmp_path / "qrels.csv"
+    binary_csv = tmp_path / "binary.csv"
+    pd.DataFrame([
+        {"query_id": "w1", "doc_id": "shared", "relevance": 1},
+        {"query_id": "w1", "doc_id": "u1", "relevance": 0},
+        {"query_id": "w2", "doc_id": "shared", "relevance": 0},
+        {"query_id": "w2", "doc_id": "u2", "relevance": 1},
+    ]).to_csv(qrels_csv, index=False)
+    pd.DataFrame([
+        {"query_id": "w1", "doc_id": "shared", "label": 1},
+        {"query_id": "w1", "doc_id": "u1", "label": 0},
+        {"query_id": "w2", "doc_id": "shared", "label": 0},
+        {"query_id": "w2", "doc_id": "u2", "label": 1},
+    ]).to_csv(binary_csv, index=False)
+    meta = pd.DataFrame([
+        {"doc_id": "shared", "word": "w1", "period_label": "1900", "year": "1900"},
+        {"doc_id": "u1", "word": "w1", "period_label": "1900", "year": "1900"},
+        {"doc_id": "shared", "word": "w2", "period_label": "2000", "year": "2000"},
+        {"doc_id": "u2", "word": "w2", "period_label": "2000", "year": "2000"},
+    ])
+    df = subgroup_evaluation(binary_csv, qrels_csv, meta, group_by="period_label")
+    assert set(df["instances"]) == {2}
+    assert df["official_f1"].tolist() == [1.0, 1.0]
+

@@ -231,3 +231,103 @@ def test_auto_prediction_falls_back_when_dense_representations_are_missing(monke
     name, factory = predict._build_model_factory("auto", pd.DataFrame(), pd.DataFrame())
     assert name == "baseline_svm"
     assert isinstance(factory(42), predict.BaselineSVMWrapper)
+
+
+def test_dense_feature_store_rejects_stale_cache_on_changed_text(tmp_path):
+    from scripts.stage3_definition_matching import DenseFeatureStore
+
+    raw_dir = tmp_path / "data/raw/dev/SV"
+    raw_dir.mkdir(parents=True)
+    cache_path = tmp_path / "xlmr_base.npz"
+    (raw_dir / "usages.jsonl").write_text(
+        json.dumps({"word": "kvinna", "sentence_id": "id_1", "text": "Original mening med kvinna.", "start": 19, "end": 25}) + "\n",
+        encoding="utf-8",
+    )
+    np.savez_compressed(
+        cache_path,
+        documents=np.array([[1.0, 0.0]], dtype=np.float32),
+        classifier_contexts=np.array([[0.0, 1.0]], dtype=np.float32),
+        queries=np.array([[1.0, 0.0]], dtype=np.float32),
+        doc_ids=np.array(["id_1"]),
+        query_words=np.array(["kvinna"]),
+    )
+
+    store = DenseFeatureStore(encoder="xlmr", mode="docs", root=tmp_path, cache_path=cache_path)
+    exact_df = pd.DataFrame([{"word": "kvinna", "sentence_id": "id_1", "text": "Original mening med kvinna."}])
+    stale_id_df = pd.DataFrame([{"word": "kvinna", "sentence_id": "id_1", "text": "Helt ny text med samma id."}])
+    assert store.has_all_cached(exact_df) is True
+    assert store.has_all_cached(stale_id_df) is False
+
+    seen = []
+
+    def fake_encode(missing_rows):
+        seen.extend(missing_rows)
+        for _, row_dict, key in missing_rows:
+            store._live_cache[key] = (np.array([0.0, 1.0], dtype=np.float32), None)
+
+    store._encode_unseen = fake_encode
+    feats = store.transform_df(stale_id_df)
+    assert len(seen) == 1
+    assert feats.shape == (1, 5)
+    # Orthogonal [0,1] vs query [1,0] -> cosine 0.0 (not 1.0 from stale cached [1,0])
+    assert feats[0, -1] == pytest.approx(0.0)
+
+
+def test_predict_script_flags_overlapping_evaluation_set(tmp_path, capsys):
+    from scripts.predict import run_prediction
+
+    train_dir = tmp_path / "train"
+    eval_dir = tmp_path / "eval_overlap"
+    train_dir.mkdir()
+    eval_dir.mkdir()
+
+    train_usages, train_labels = [], []
+    for i in range(40):
+        w = "dumpa" if i < 20 else "kvinna"
+        lbl = 1 if (i % 2 == 0) else 0
+        txt = f"{w} positiva ord {i}" if lbl == 1 else f"{w} negativa ord {i}"
+        sid = f"id_{i}"
+        train_usages.append({"word": w, "sentence_id": sid, "text": txt, "pos": "NN", "period_label": "2022-2023"})
+        train_labels.append({"word": w, "sentence_id": sid, "label": lbl})
+
+    (train_dir / "usages.jsonl").write_text("\n".join(json.dumps(r) for r in train_usages), encoding="utf-8")
+    (train_dir / "subtask2.jsonl").write_text("\n".join(json.dumps(r) for r in train_labels), encoding="utf-8")
+    (eval_dir / "usages.jsonl").write_text("\n".join(json.dumps(r) for r in train_usages[:4]), encoding="utf-8")
+    (eval_dir / "subtask2.jsonl").write_text("\n".join(json.dumps(r) for r in train_labels[:4]), encoding="utf-8")
+
+    run_prediction(data_dir=eval_dir, output_path=tmp_path / "out.jsonl", train_dir=train_dir, model_type="baseline_svm")
+    captured = capsys.readouterr().out
+    assert "NOT strictly held-out" in captured
+
+
+def test_heldout_and_part1_per_word_f1_match_official_macro_f1():
+    from Assignment_2.scripts.heldout_evaluation import official_f1 as a2_heldout_official_f1
+    from Assignment_3.scripts.run_part1_experiments import per_word_f1_vector
+
+    words = np.array(["a", "a", "a", "a", "b", "b"])
+    widx = np.array([0, 0, 0, 0, 1, 1])
+    y_true = np.array([0, 0, 0, 1, 0, 1])
+    y_pred = np.array([0, 0, 0, 0, 0, 1])
+
+    expected = eh.official_f1(words, y_true, y_pred)
+    assert a2_heldout_official_f1(widx, y_true, y_pred, 2) == pytest.approx(expected, abs=1e-12)
+    assert float(per_word_f1_vector(widx, y_true, y_pred, 2).mean()) == pytest.approx(expected, abs=1e-12)
+
+
+def test_array_feature_indexing_rejects_out_of_bounds_and_near_dup_handles_large_buckets():
+    from scripts.stage3_definition_matching import DenseDefinitionModel
+
+    mat = np.zeros((4, 3), dtype=np.float32)
+    bad_neg = pd.DataFrame({"word": ["w1"], "label": [0]}, index=[-1])
+    with pytest.raises(ValueError, match="out of bounds"):
+        DenseDefinitionModel(mat).fit(bad_neg)
+    bad_str = pd.DataFrame({"word": ["w1"], "label": [0]}, index=["row_0"])
+    with pytest.raises(ValueError, match="integer row indices"):
+        DenseDefinitionModel(mat).fit(bad_str)
+
+    # All tokens occur >= 300 times: high-frequency bucket fallback still links near-duplicates.
+    filler = ["det är en av de"] * 305
+    variant_a = "det är en av de som"
+    variant_b = "det är en av de"
+    groups = eh.near_dup_groups(filler + [variant_a, variant_b], threshold=0.80)
+    assert groups[-1] == groups[-2]

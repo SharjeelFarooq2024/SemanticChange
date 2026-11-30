@@ -16,7 +16,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import psutil
+
+try:
+    import psutil
+except ImportError:  # pragma: no cover - optional telemetry dependency
+    psutil = None
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "Assignment_3/configs/complete_experiments.json"
@@ -82,6 +86,28 @@ class Measurements:
 
     @contextmanager
     def measure(self, stage, **metadata):
+        if psutil is None:
+            cpu_start = time.process_time()
+            start = time.perf_counter()
+            status = "failed"
+            try:
+                yield
+                status = "ok"
+            finally:
+                row = {
+                    "stage": stage, "status": status, **metadata,
+                    "wall_seconds": time.perf_counter() - start,
+                    "cpu_seconds": time.process_time() - cpu_start,
+                    "rss_baseline_mb": None, "sampled_peak_rss_mb": None,
+                    "sampled_peak_increase_mb": None,
+                    "sample_interval_seconds": self.interval,
+                    "monetary_cost": None, "energy_kwh": None,
+                }
+                self.records.append(row)
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                with self.path.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(row) + "\n")
+            return
         process = psutil.Process()
         samples = [process.memory_info().rss]
         stop = threading.Event()
@@ -120,9 +146,10 @@ def resolve_model(profile, allow_download=False):
     cache_name = "models--" + name.replace("/", "--")
     candidates = [ROOT / "Assignment_2/artifacts/model_cache" / cache_name / "snapshots" / revision,
                   Path.home() / ".cache/huggingface/hub" / cache_name / "snapshots" / revision,
-                  ROOT / "Assignment_3/model_cache" / cache_name / "snapshots" / revision]
+                  ROOT / "Assignment_3/model_cache" / cache_name / "snapshots" / revision,
+                  ROOT / "data/processed/eda/embeddings" / cache_name / "snapshots" / revision]
     for candidate in candidates:
-        if (candidate / "model.safetensors").exists():
+        if (candidate / "model.safetensors").is_file() and (candidate / "config.json").is_file():
             return candidate
     if not allow_download:
         raise FileNotFoundError(f"Missing pinned model {name}@{revision}. Run prepare_representations.py --allow-download.")
@@ -136,10 +163,15 @@ def hardware():
     import torch
     packages = {}
     for name in ["numpy", "pandas", "scikit-learn", "scipy", "torch", "transformers", "rank-bm25", "psutil", "joblib"]:
-        packages[name] = importlib.metadata.version(name)
+        try:
+            packages[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            packages[name] = None
     return {"platform": platform.platform(), "processor": platform.processor(), "logical_cpus": os.cpu_count(),
-            "physical_cpus": psutil.cpu_count(logical=False), "ram_total_gb": psutil.virtual_memory().total/2**30,
-            "ram_available_gb": psutil.virtual_memory().available/2**30, "python": sys.version,
+            "physical_cpus": psutil.cpu_count(logical=False) if psutil else None,
+            "ram_total_gb": psutil.virtual_memory().total/2**30 if psutil else None,
+            "ram_available_gb": psutil.virtual_memory().available/2**30 if psutil else None,
+            "python": sys.version,
             "cuda_available": torch.cuda.is_available(), "packages": packages}
 
 
@@ -178,7 +210,7 @@ def prepare(config, output, log, measurements, allow_download=False, force=False
             # A packaged representation cache can be valid while neural weights
             # are absent. Explicit downloads must also enable the live demo.
             resolve_model(profile, allow_download=True)
-        contexts = [build_usage_context(row) for _, row in data.iterrows()] if key == "xlmr_base" else []
+        contexts = [build_usage_context(row) for row in data.to_dict("records")] if key == "xlmr_base" else []
         doc_texts = [profile["passage_prefix"]+t for t in data.text]
         query_texts = [profile["query_prefix"]+t for t in definitions.definition]
         identity = {"model": profile, "max_length": config["max_length"], "pooling": "mean",

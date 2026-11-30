@@ -93,10 +93,12 @@ are normalized to include `word`, `sentence_id`, `text`, `pos`,
 
 ### 4.2 Subtask 2 label join
 
-`join_subtask2_labels` joins usage records to labels on `sentence_id`.
-Labels are accepted only when they normalize to integer `0` or `1`; booleans
-are converted to integers and malformed labels are discarded. Duplicate label
-IDs are counted and the first valid row is retained.
+`join_subtask2_labels` joins usage records to labels on the compound key
+`["word", "sentence_id"]` when `"word"` is present in both tables (falling back
+to `"sentence_id"` when `"word"` is absent). Labels are accepted only when they
+normalize to integer `0` or `1`; booleans are converted to integers and
+malformed labels are discarded. Duplicate label IDs are counted and the first
+valid row is retained.
 
 The function returns the matched data and diagnostics containing:
 
