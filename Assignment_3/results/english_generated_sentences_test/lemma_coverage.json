@@ -1,0 +1,11722 @@
+{
+  "Albanian": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Alexandrian": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "Algol": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "All-Father": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Americanize": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "Anglo-Roman": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Apus": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Armstrong": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Augean": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Big Apple": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Darwinize": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Eliotic": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "French": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "Frenchman": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Gaertner": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Hellenism": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "Hoffmann": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Houstonian": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "India paper": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Jack": {
+    "rows": 300,
+    "senses": 26,
+    "trained_head": false
+  },
+  "Jacksonian": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Jock": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Lambeth": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "Liberian": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Martini": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Mocha": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Moloch": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Monacan": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Moorish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Napoleon": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "Newcastle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "Oscar": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Pam": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Peterborough": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Ptolemaic": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "Reuben": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Richardsonian": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Scot": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "Scotian": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "Silurian": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Springfield": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "Tudor": {
+    "rows": 270,
+    "senses": 1,
+    "trained_head": false
+  },
+  "aback": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "abandonment": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "abased": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "abhorrent": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ability": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "abjure": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ablute": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "abnegate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "abridge": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "abruptly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "absolutism": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "absorb": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "abstractedly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "abstractor": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "abuse": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "abusive": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "abut": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "abutment": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "academically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "acaroid": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accede": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "accelerated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "acceleration": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "accented": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "accentuate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "accentuated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "accept": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "acceptedly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accordingly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "accordion": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accreditation": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accrue": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "accrued": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accurate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "accusatively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "accustomed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "acquaintance": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "acquire": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "acquired": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "acquiring": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "actively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "acuteness": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "adapt": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "administer": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "administered": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "administrate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "admonish": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "adobe": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "adorably": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "adust": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "advanced": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "advancement": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "advancer": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "advancing": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "adversarial": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "advocate": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "afeared": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "affuse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "agglutinating": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "aggrandize": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "aggravated": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "aggregation": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "agitated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "agitating": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "agonize": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "agonized": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "agora": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "agreeably": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "agricultural": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "agriculturally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "aguish": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "airily": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ajar": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "alarmed": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "albumenized": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "alewife": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "algebraic": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "alienate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "alive": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "all-overish": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "alleged": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "allot": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "almoner": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "alow": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "alt-relief": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "altar": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "alveolus": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "amenable": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "amoroso": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "amortizable": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "amount": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "analyst": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "analytical": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "ancestral": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "anchor": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "anecdotal": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "angled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "anguished": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "angular": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "angularity": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "angularly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "animalcule": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "animalize": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "animated": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "antagonize": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "antagonizing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "anthropological": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "anxiety": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "anyways": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "anywise": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "appreciating": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "approximate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "armed": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "armoured": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "arrogated": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "artistic": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "association": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "attack": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "attractively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "au naturel": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "authentically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "authenticate": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "authoritatively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "auto": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "automatically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "automatism": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "autonomous": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "aviator": {
+    "rows": 180,
+    "senses": 1,
+    "trained_head": false
+  },
+  "baba": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "back": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "backdated": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bail": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "balance": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "balanced": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ball": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "balled": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bang": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bankable": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "banked": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "banker": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "banking": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bar": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "bareback": {
+    "rows": 60,
+    "senses": 1,
+    "trained_head": false
+  },
+  "baron": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bat": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bear": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "beat": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "beaten-up": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "believe": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "belike": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "belly-up": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "belted": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "best": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bike": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bimbo": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bind": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "bionic": {
+    "rows": 60,
+    "senses": 1,
+    "trained_head": false
+  },
+  "black book": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "black heart": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "black jack": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "blackball": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "blaze": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "blimp": {
+    "rows": 120,
+    "senses": 5,
+    "trained_head": false
+  },
+  "blind": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "blood": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "blood-like": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bloodless": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "blow": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "blowout": {
+    "rows": 270,
+    "senses": 6,
+    "trained_head": false
+  },
+  "blue": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "boast": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "boat": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "bobble": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "bod": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bold": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "bone": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "bone-picker": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bony": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "boogaloo": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "booger": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "boogie": {
+    "rows": 180,
+    "senses": 4,
+    "trained_head": false
+  },
+  "book": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "boost": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "boss": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bot": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "bottle": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "bottle-feed": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "bottler": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bottom": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "bottom-up": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bound": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "box": {
+    "rows": 300,
+    "senses": 34,
+    "trained_head": false
+  },
+  "boxer": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bra": {
+    "rows": 210,
+    "senses": 6,
+    "trained_head": false
+  },
+  "brace": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "brain-box": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "breadfruit": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "break": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "breakout": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bridge": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "brittle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "browse": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bruise": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "bruised": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bruiser": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "brush": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "bub": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "buck": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "bucket-shop": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "buff": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bug": {
+    "rows": 270,
+    "senses": 8,
+    "trained_head": false
+  },
+  "bugle": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "bum": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "bumming": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "bummy": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "bumper": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "bundle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "bunting": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "buss": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "bust": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "busted": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "busy": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "butch": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "butea": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "butt": {
+    "rows": 300,
+    "senses": 26,
+    "trained_head": false
+  },
+  "buttered": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "buttery": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "buttoned": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "buttoned-up": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "buttony": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "buttressed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "butty": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cabbage": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "cabbaged": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "call box": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "call boy": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "camouflaged": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "canal": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "canary": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "canker": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cap": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "capital": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "capitalized": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "capitally": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "capitulum": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "carbonated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "carbonized": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "carcajou": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "carriaged": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "casual": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cat": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "catamaran": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "catch": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "catching": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "catching up": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "catchy": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "caw": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "celebrant": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "centaury": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "centesimo": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "central": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "centralize": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "centrally": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "centrifugally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "centripetal": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "centrosome": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "chair": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "chalk": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "channelled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "char": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "character": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "characterize": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "charge": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "cheery": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "cheese": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "chicken fixings": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "chivalry": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "chock": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "cholera": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "chuck": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "chuff": {
+    "rows": 150,
+    "senses": 1,
+    "trained_head": false
+  },
+  "chunk": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "churchy": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "cite": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "class system": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "classically": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "classificatory": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "classify": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "classless": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "clean-up": {
+    "rows": 210,
+    "senses": 5,
+    "trained_head": false
+  },
+  "cleanse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "click": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "clip": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cloakroom": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "close": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "cluck": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cock": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "cocked": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "cocking": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "cod": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "coddle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "collapse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "collect": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "colorific": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "colour bar": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "colourably": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "column": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "comfort zone": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "commiserate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "commissary": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "committal": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "committed": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "commixture": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "commodiousness": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "communicable": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "companion": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "con": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "consumed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "control": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "controlled": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "controversially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "convergence": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "coolly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "cop": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "cordially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "core": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "cost": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "costumed": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cover": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "cracker": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "cream": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "creep": {
+    "rows": 270,
+    "senses": 5,
+    "trained_head": false
+  },
+  "cretinous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "crick": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "crimp": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "crimpage": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "crimped": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "crinkle": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "crinkling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "crock": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "crown": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "crowning": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "crucial": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "cubicle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "cue": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "cultivate": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "cultivated": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "curve": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "curved": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "curvet": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "cycle": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dag": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "damp": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dang": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "date": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "dating": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "deal": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "debauch": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "debenture": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dedicated": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "deejay": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "deep": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "defame": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "defeat": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "defensible": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "defensively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "demo": {
+    "rows": 150,
+    "senses": 6,
+    "trained_head": false
+  },
+  "democracy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "demonstrate": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "demonstration": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "demonstratively": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "depersonalization": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "descending": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "determination": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "detritus": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "devil": {
+    "rows": 300,
+    "senses": 24,
+    "trained_head": false
+  },
+  "devil fish": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "devil's bird": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "devil's claw": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "devilishly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "diabolism": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "dialect": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "dialytic": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "dig": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "digitally": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "diligence": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "dilly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ding": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "dinghy": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dip": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "disagree": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "disallowance": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "discernment": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "disciple": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "discolorous": {
+    "rows": 240,
+    "senses": 1,
+    "trained_head": false
+  },
+  "discontent": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "discouragement": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "discourse": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "discredit": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "discriminate": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "discriminating": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "discursively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dish": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "distressed": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "do": {
+    "rows": 270,
+    "senses": 5,
+    "trained_head": false
+  },
+  "dog": {
+    "rows": 300,
+    "senses": 24,
+    "trained_head": false
+  },
+  "dogger": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "dogging": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "doggy": {
+    "rows": 210,
+    "senses": 4,
+    "trained_head": false
+  },
+  "dogman": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "dogvane": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "done-over": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dopey": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "doss": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dot": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "dough": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "dour": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "douse": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "downbeat": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "downcast": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "downiness": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "downsize": {
+    "rows": 30,
+    "senses": 4,
+    "trained_head": false
+  },
+  "downy": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "draw": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "dream": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "dreamy": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "dressing": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "drony": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "drove": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "dub": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dud": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "duff": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "duffer": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "duffing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "dump": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "dun": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "dungeon": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "dunt": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "duplicitous": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "dysfunctional": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ear": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "earing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "earn": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "earth-shaking": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ease": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "easternly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "economically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "educate": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "effect": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "effectual": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "effete": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "electric light": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "electromagnetic": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "electronically": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "elegant": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "eliminative": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "elongation": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "embarrassing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "embedded": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "emotionally": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "empiricism": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "empty": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "en train": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "endoscopic": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "energize": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "energized": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "energizing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "energy": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "enormous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "enthrone": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "entrain": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "entrainment": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "entrée": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "environmental": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "equally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "equate": {
+    "rows": 240,
+    "senses": 1,
+    "trained_head": false
+  },
+  "essential": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "etiolated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "eventuate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "evicted": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "eviction": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "evolve": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "evolving": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "exactly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "examine": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "example": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "excite": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "exciting": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "excursion": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "exhaust": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "exist": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "existential": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "exit": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "explicitly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "exploding": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "exploratory": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "explosion": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "express": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "external": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "extreme": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "eye": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "facilely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "facility": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "factional": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "factive": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fade": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "fag": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "fagging": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fair": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "fairly and squarely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "faithfully": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "faithfulness": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fake": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "faked": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "false": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "familiarly": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "far gone": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fastly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fatal": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "father": {
+    "rows": 300,
+    "senses": 19,
+    "trained_head": false
+  },
+  "favour": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "feck": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fecker": {
+    "rows": 30,
+    "senses": 1,
+    "trained_head": false
+  },
+  "fed": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "feeder": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "feelingly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "felled": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "felling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "feminity": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ferry": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "fester": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "festive": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fetch": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "fetish": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "fever": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "field post": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fieldwork": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "fierily": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "fiery": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "filler": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "filmy": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fine": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "fine-tuned": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fined": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "finger": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "fingered": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fingering": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "finish": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "fire screen": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fireship": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fit": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fitting": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fixed": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fixture": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "flake": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "flame": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "flank": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "flaunt": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "flip": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "floating": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "focal": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "focus": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "fog": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "follicular": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "follicularly": {
+    "rows": 180,
+    "senses": 1,
+    "trained_head": false
+  },
+  "fondle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "footed": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "footer": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "footling": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "force": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "forced": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "forcible": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fossilized": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fractional": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "framed": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "franchise": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "free-floating": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "free-rider": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "free-run": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "free-wheel": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "freely": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "freeman": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "fret": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "frog": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "froggy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "front": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "frosted": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "fruit": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fuck": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "fucked-up": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fud": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "full": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "full-blooded": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "full-blown": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fulled": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fullness": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "fully": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "fulminator": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "function": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "functionally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "funded": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "fundholding": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "funk": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "funked": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "funky": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "funnily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fusty": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "fuzzy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gad": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gaily": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "gam": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "gamble": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gambler": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "game": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "game plan": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gang": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "ganging": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gangling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gangrened": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gangrenous": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "garden": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "garderobe": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gash": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gasless": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gasser": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gassy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gendered": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "generalize": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "generously": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "genetic": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "genetically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "genial": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "geometer": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "germinate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ghostly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gig": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gill": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "gilling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gilravage": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gin": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "ginger": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gingered": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "glance": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "glandular": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "glitter": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "globule": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "glorious": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "glory": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gloss": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "glow": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "go": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "goad": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "goal line": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gob": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "gobble": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "gobo": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "going": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "golden-eyed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "goldenly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "good-woolled": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "goody-goody": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "goon": {
+    "rows": 120,
+    "senses": 3,
+    "trained_head": false
+  },
+  "govern": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "governante": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gown": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "grab": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "gracing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "graciously": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "grade": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "graft": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "grafter": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "graph": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "grass": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "grassed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "grassy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "greasy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "greatly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "greatness": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "green": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "green belt": {
+    "rows": 120,
+    "senses": 3,
+    "trained_head": false
+  },
+  "greenback": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "greening": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "greyhound": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "gripe": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "groove": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gross": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "grounded": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "group": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "grouped": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "grout": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "grub": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "guard": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "guess": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "guided": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "gurgle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "guy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "hackle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hackled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hackling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hadda": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hag": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "haggard": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hairline": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hake": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "half": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "handicapper": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "handily": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "handle": {
+    "rows": 300,
+    "senses": 27,
+    "trained_head": false
+  },
+  "handless": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "handsomely": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "hanging": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hap": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "happen": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "hard": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "hard-headed": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hard-set": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hardly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hardness": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "hash": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "hassle": {
+    "rows": 150,
+    "senses": 1,
+    "trained_head": false
+  },
+  "hassocky": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hastily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hatch": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "hatched": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hatchet man": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "haveless": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "haver": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hazard": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "hazardous": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "haze": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "hazed": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hazelly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hazily": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "headgear": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "headily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "headpiece": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "headrail": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "heart": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hearted": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "heartily": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "heartless": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "heartlessly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "heck": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "heeling": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "heft": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hell": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "heroically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hiccup": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "high-minded": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "high-pitched": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "high-power": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "high-powered": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "high-speed": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "high-stepping": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "highly": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "hike": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hip": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "hipped": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hipster": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hog": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "hogger": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hogwash": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hold": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "home": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "home-keeping": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "homer": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "hone": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "honestly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hood": {
+    "rows": 240,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hook": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hooker": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "horizontal": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "hound": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "housekeeper": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "huff": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "hum": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "humanly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "humbug": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hump": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hunt": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hustle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "hydro-electric": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "hydroplane": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "hypertonic": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ice-cold": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "iceberg": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "iceman": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "icily": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "idealistic": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ideally": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "identic": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "identically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ideological": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "idiosyncrasy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "idle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "illustrate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "imagine": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "imbecility": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "immane": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "immaterially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "immobilize": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "immunity": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "imperatively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "imperious": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "imperiously": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "imperviously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "importunately": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "importunely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "impressionistic": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "improve": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "improver": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "improvided": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "improvisate": {
+    "rows": 270,
+    "senses": 1,
+    "trained_head": false
+  },
+  "improvised": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "in petto": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "in statu pupillari": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "inboard": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "inclusum": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "indicate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "indirect": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "individualize": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "individually": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "induction": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "industriously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "inert": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "infect": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "infiltrate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "inner": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "inspan": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "institutionalized": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "instructing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "instruction": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "integrated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "intelligence": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "intelligencer": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "interdict": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "internally": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "investing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "involve": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "iron-bound": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "iron-plated": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ironic": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ironical": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ironically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ironize": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "isomorphic": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "isomorphism": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "isotonic": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "isotopic": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "jack": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "jacked": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "jacked-up": {
+    "rows": 180,
+    "senses": 4,
+    "trained_head": false
+  },
+  "jackeroo": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "jazz": {
+    "rows": 120,
+    "senses": 8,
+    "trained_head": false
+  },
+  "jell": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "jerked": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "jet": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "jetted": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "jobber": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "jobbing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "judicially": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "jump": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "jungle": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "junket": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "junkyard dog": {
+    "rows": 90,
+    "senses": 1,
+    "trained_head": false
+  },
+  "justly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "kelly": {
+    "rows": 150,
+    "senses": 4,
+    "trained_head": false
+  },
+  "key": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "keyless": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "kicking": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "kid": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "kill": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "kinescope": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "kingly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "kip": {
+    "rows": 180,
+    "senses": 4,
+    "trained_head": false
+  },
+  "kit": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "knowing": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "knowingly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "label": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "labelled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "labile": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "laborious": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "labour": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "labyrinthine": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lace": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "lacerate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "laid": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lame": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "land": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "landed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "landmark": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "languid": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "languish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lap": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "largely": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "lark": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "last": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "late": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "laughingly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lave": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lay": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "lea": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "lead": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "leading": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "leafed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lean": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lease": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "leave": {
+    "rows": 300,
+    "senses": 27,
+    "trained_head": false
+  },
+  "leaved": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "leaven": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "leery": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "left winger": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "left-handed": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "leftwards": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "legally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "legibly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lessen": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "let": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "levee": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "liberally": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "licentious": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lift": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "lighten": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "lightsome": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "likewise": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "liking": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "limb": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "line": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "linear": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "link": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "linkman": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "liquidate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lit": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "live": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "liveable": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lived": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "livelong": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "livid": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "lividly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "load": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "loaded": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "loam": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lobby": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "locally": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "location": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "lock": {
+    "rows": 300,
+    "senses": 22,
+    "trained_head": false
+  },
+  "lockman": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "loco": {
+    "rows": 240,
+    "senses": 4,
+    "trained_head": false
+  },
+  "locus": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "locusta": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "locution": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "lodge": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "log": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "lone": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "long": {
+    "rows": 300,
+    "senses": 33,
+    "trained_head": false
+  },
+  "long and short": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "long ball": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "long leg": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "longer": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "look-see": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "loom": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "loop": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "loosen": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "lordship": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "lose": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "louring": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "love": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "low": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "lowered": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lowly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "lowness": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "lucky": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "lucre": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ludicrous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lumber": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "lumpish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "lurid": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "lusty": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "macadamize": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "machine-gun": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mad": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "madame": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "madden": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "madly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mag": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "magic eye": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "magistracy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "magma": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "magnanimous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "magnify": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mahal": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "maigre": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "mailing": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mainline": {
+    "rows": 180,
+    "senses": 5,
+    "trained_head": false
+  },
+  "mainspring": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "malignity": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "malleolar": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "malversation": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "manage": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "managed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "management": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "managing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mandative": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "manly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mantling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "manufactory": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "manufacture": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "marabou": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "margin": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "margined": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mark": {
+    "rows": 300,
+    "senses": 30,
+    "trained_head": false
+  },
+  "marl": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mass": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "massy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "master": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "matchmaker": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "materially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "math": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mathematically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "matronly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "matted": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "maw": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "mean": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "meanly": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "measly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "measuredly": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mechanics": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mediocrity": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mentor": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "merger": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "meridian": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "merit": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "merrily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "messenger": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "metameric": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "metamerism": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "microphone": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "microscopically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "middle": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "middy": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mien": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "might": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "mike": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mill": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "milled": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "millimetric": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mineral": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "minion": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "minister": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "minnie": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mint": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "mint drop": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "miquelet": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "misconduct": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "miss": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "mistaken": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mither": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mitigate": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "mitred": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "mixed": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "mizzle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mob": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "mobbie": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "mobile": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "mobility": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "mobilize": {
+    "rows": 240,
+    "senses": 6,
+    "trained_head": false
+  },
+  "mocker": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mod": {
+    "rows": 150,
+    "senses": 1,
+    "trained_head": false
+  },
+  "moderator": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "modestly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "modification": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "modify": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "moil": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mojo": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "molar": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "mole": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "mole-like": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "molluscous": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "molly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "molto": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "momentarily": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "momently": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "momentum": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "money": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "moneyed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "monocyclic": {
+    "rows": 210,
+    "senses": 4,
+    "trained_head": false
+  },
+  "monolithic": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "monophyllous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "monosyllabic": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "monotonously": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "moot": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mop": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "mope": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mora": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "moral": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "mort": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "morula": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "moss": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "mostlings": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mostly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mot": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mother": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mouflon": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mould": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "moving": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mow": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "muck": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "mucoid": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mud": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "mug": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "mugger": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mugging": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "muggy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "mull": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "mullet": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mulligan": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mumping": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mungo": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mural": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "muriated": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "muriform": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "murk": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "murky": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "muscle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "muscular": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "mush": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "musk": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "mute": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "muted": {
+    "rows": 210,
+    "senses": 1,
+    "trained_head": false
+  },
+  "mux": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "mystical": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "mystify": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mythological": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "mythologize": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nab": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nag": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "nagging": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "nah": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "name-drop": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "naow": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nap": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nappy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "narrowly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nasally": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nasty": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "navette": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "near": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "neatly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nebulous": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "necessarily": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "neck": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "neddy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "negatively": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "netted": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "netting": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "newly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nibble": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "niche": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "niffle": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "nightgown": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nihilism": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nihility": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nit": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "no": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "nobble": {
+    "rows": 240,
+    "senses": 5,
+    "trained_head": false
+  },
+  "nodal": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "noddy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nog": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "non-concur": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nonconformity": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "noodle": {
+    "rows": 150,
+    "senses": 4,
+    "trained_head": false
+  },
+  "noodly": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "normally": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "note": {
+    "rows": 300,
+    "senses": 24,
+    "trained_head": false
+  },
+  "notice": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "notify": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "nozzle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "nub": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "nucleated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "numerousness": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "numismatic": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "nun": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "nuncio": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "nut": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "o'clock": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "obi": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "objurgate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "oblate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "obliterate": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "obscure": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "occlusion": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "oddly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "odds": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "odic": {
+    "rows": 240,
+    "senses": 1,
+    "trained_head": false
+  },
+  "off-saddle": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "office": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "official": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "officious": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "offload": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "oil bath": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "oilily": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "old man's beard": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "olio": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "one-horse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "one-man": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "onion skin": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "oozing": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "op": {
+    "rows": 120,
+    "senses": 4,
+    "trained_head": false
+  },
+  "openly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "operate": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "operated": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "oppressive": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "option": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "oratorial": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ordeal": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ordinarily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "originally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "orthogenetic": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "osteoplastic": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "otiose": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "oughta": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ouster": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "outfit": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "outgeneral": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "outgrow": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "outrageously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "outrange": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "outspan": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "overbrim": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "overdue": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "overland": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "overlap": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "overlook": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "overplay": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "overpower": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "overtake": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "own": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "pad": {
+    "rows": 300,
+    "senses": 23,
+    "trained_head": false
+  },
+  "paddling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "paid-up": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "painful": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "painless": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "painting": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "palace": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "palaver": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pale": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "palindromic": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "palled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "palmate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "palmated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pampean": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pan": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "panga": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "panhandle": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pant": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pap": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "para": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "parade": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "paragraph": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "parallel": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "parchment": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pardon": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "parity": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "parky": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "parrot": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "particularity": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "particularly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "partition": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "partner": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "partridge pea": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pash": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "passionately": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "passé": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pathologically": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "patriarchal": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "patter": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "patterned": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "payload": {
+    "rows": 120,
+    "senses": 4,
+    "trained_head": false
+  },
+  "peaceably": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "peaked": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "peaky": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pearled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pearten": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pebble": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "peck": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "pecked": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "peculiarly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "peddle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "peddling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pedicle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pedicular": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pee": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "peek": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pelt": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "pelter": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pen": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "pendent": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pennated": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pennon": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pepper tree": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "peradventure": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "peremptorily": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "perfection": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "perforation": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "perk": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "perpetrate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "persecute": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "persevere": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "persistent": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "personate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "personify": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pester": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pestiferous": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pestilential": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pestle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "petition": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "petrified": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "phase": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "phenomenally": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "philosophize": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "philosophy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "phlebotomize": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "phone": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "photoelectric": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "photogenic": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "phrase": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pic": {
+    "rows": 210,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pick": {
+    "rows": 300,
+    "senses": 24,
+    "trained_head": false
+  },
+  "picker": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "pickle": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pickling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pie": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pierced": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pigeonhole": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pike": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "pile": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "piled": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pill": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "pillared": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pin": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "pinfold": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pinion": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pinioned": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pink": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "pious": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pip": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "pipe": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "pipeweed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pique": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "piste": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pitched": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pitchy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pivot": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "placeholder": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "placement": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "placer": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "plain": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "plainly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "plane": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "planked": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plant": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "plantain": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "plasma": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "plastered": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plat": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "plate": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "platted": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "play-off": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "player": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "pleasance": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plebs": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pleural": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pliant": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plim": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "plonk": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "plough": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "ploughed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plouter": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plucked": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "pluff": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plump": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "plumper": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "plumply": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "plunk": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "pluralistic": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "poached": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pockmarked": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "pod": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "poignant": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "poikilitic": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pointer": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "poissarde": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "poke": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "polarity": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "pole": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "polled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "polo": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "polymorphic": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "polyphonous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pomaceous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pontifically": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "poon": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "poop": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "poor-mouth": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "poorly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pop": {
+    "rows": 300,
+    "senses": 28,
+    "trained_head": false
+  },
+  "poppet": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "popple": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "poppy": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "populous": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "port": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "portal": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "ported": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "portend": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "portentous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "porter": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "posit": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "positively": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "posted": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "poster": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "postpone": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "postulate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pot": {
+    "rows": 300,
+    "senses": 28,
+    "trained_head": false
+  },
+  "pounce": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "pouncing": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pound": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "pour": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "powder": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "power": {
+    "rows": 300,
+    "senses": 24,
+    "trained_head": false
+  },
+  "powwow": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pragmatically": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "prank": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "prat": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pre-empt": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "preach": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "precede": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "precipitantly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "precipitately": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "precipitously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "preclude": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "precocious": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "predate": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "predicate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "pregnant": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "pregnantly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "preoccupation": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "prepare": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "presbytery": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "prescriptive": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "presenter": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "presentment": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "presentness": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "press": {
+    "rows": 300,
+    "senses": 28,
+    "trained_head": false
+  },
+  "press-board": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pressed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pretty": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "priestly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "priggish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "primarily": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "prime": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "primely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "primer": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "primitively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "principally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "principled": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "printed": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "privilege": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "pro": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "process": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "prod": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "proficiency": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "profile": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "prog": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "progenitor": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "programme": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "progression": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "projected": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "projection": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "prolific": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "prolix": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "prolong": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "prom": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "promptitude": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pronto": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "prop": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "propense": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "properly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "property": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "prophetic": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "proposition": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "propriety": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "prosodically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "prospectively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "protected": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "prothesis": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "prothetic": {
+    "rows": 270,
+    "senses": 1,
+    "trained_head": false
+  },
+  "proveditor": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "proverbially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "proximately": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pry": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "psych": {
+    "rows": 120,
+    "senses": 6,
+    "trained_head": false
+  },
+  "psychologize": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "psychomotor": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "pud": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "puddle": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "puddled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "puffed": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pug": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "puggy": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "puke": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "pulk": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pulled": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "puller": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pulse": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "punchy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "puncture": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "punt": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "punter": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pup": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "pupillary": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "puppyish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "purgation": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "purge": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "purify": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "purl": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "purr": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "pursuance": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "puss": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "pussy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "pussyfoot": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "put": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "putrescence": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "putrid": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "putt": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "putter": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "puttering": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "putting": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "puzzle": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "quack": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quackle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quacky": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quad": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quadrate": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "qualifier": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quantitatively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quarried": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "queen bee": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "queer": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quell": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quench": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "question": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "quickly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quid": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "quieten": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quill": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "quilling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quilt": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "quint": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "quiver": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "quizzing": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quizzy": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "quoin": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rabbet": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rabbit": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rabble": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "racemose": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "racked": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rackety": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "racking": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "racy": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "rad": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "raddle": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "raddled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "radiantly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "radiogenic": {
+    "rows": 120,
+    "senses": 1,
+    "trained_head": false
+  },
+  "radiologically": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "raft": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rafter": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "raftering": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rag": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "rage": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "raggy": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rail": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "rain": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "rainbow": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "rainy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "raised": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rake": {
+    "rows": 300,
+    "senses": 28,
+    "trained_head": false
+  },
+  "raker": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "raking": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rakish": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "rallying": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ramp": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "rancorous": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "randan": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rangy": {
+    "rows": 210,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rape": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "rare": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rarely": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rascality": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rash": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rasping": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rat": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rate": {
+    "rows": 300,
+    "senses": 19,
+    "trained_head": false
+  },
+  "rated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ration": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rattan": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rattle": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "rave": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "ravin": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ray": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "re-educate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "re-embody": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "re-enable": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "re-enact": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "re-enforce": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "re-establish": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "re-raise": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "re-sign": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reader": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "readily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reading": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "reading machine": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ream": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "reap": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "reasonably": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reave": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rebate": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rebated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "recap": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "receipt": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "recently": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reciprocally": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "reciprocating": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reckon": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "reclaim": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "recoal": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "recoil": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "recollective": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "recommendatory": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "recoup": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "recoverable": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "recreate": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "recreating": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rectified": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "recurrence": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "red": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "red ash": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "red book": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "red dog": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "red gum": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "red lead": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "red-coated": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "red-eyed": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "red-legged": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "red-light": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "redd": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "redeem": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "redouble": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "redress": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "redrill": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reduced": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "reducible": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "ree": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "reek": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "reel": {
+    "rows": 300,
+    "senses": 33,
+    "trained_head": false
+  },
+  "reeling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reest": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "reeve": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "referee": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "referred": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "refine": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "reflected": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "reflectively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reflexively": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "refocus": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reformado": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "refound": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "refractoriness": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "refreeze": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "refrigerated": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "refrigeration": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "refuel": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "refute": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "regal": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "regardful": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "regent": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "regimentally": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "register": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "regress": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "regression": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "regressive": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "regret": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "regrettably": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reground": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "regularly": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "reigning": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "relate": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "relativistic": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "relaxation": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "relaxed": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "reline": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "relinquish": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "relishing": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "relive": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "relocate": {
+    "rows": 270,
+    "senses": 4,
+    "trained_head": false
+  },
+  "remain": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "remedy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "remorselessly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "remount": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "rend": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "renege": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "renew": {
+    "rows": 300,
+    "senses": 17,
+    "trained_head": false
+  },
+  "rented": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rep": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "repeater": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "repeating": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "repel": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "replay": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "repledge": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reposition": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "repost": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "reposting": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "representationalism": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "repress": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "reproduce": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "reprove": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "republicanism": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rescore": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rescue": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "research": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "reseat": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "reseed": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "reservation": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "reserve": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "reservoir": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "reset": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "residual": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "residue": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "resign": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "resignation": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "resiliate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "resistively": {
+    "rows": 180,
+    "senses": 1,
+    "trained_head": false
+  },
+  "resolve": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "respect": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "respectively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "respiration": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "responsibly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "restart": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "restaurateur": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "restitution": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "restrain": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "restricted": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "retail": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "retake": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "retch": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "retouched": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "retrace": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "retractor": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "retrench": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "retrenched": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "retrograde": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "retrogress": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "retwist": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "revalue": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "revenge": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "revet": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "review": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "revive": {
+    "rows": 300,
+    "senses": 22,
+    "trained_head": false
+  },
+  "revoice": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "revolving": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rhapsodical": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rhetor": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rial": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "rib": {
+    "rows": 300,
+    "senses": 27,
+    "trained_head": false
+  },
+  "richly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ridge": {
+    "rows": 300,
+    "senses": 18,
+    "trained_head": false
+  },
+  "rifler": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rift": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rig": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "rigged": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "rigger": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "rigging": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "right side": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "righteously": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rim": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rind": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "ringed": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "ringing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ringle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ringlet": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rinse": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "riotous": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "riotously": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rip": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "ripely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ripped": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ripple": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rippled": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rippling": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rising": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "ritualistic": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "river horse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "roach": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "roar": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "roarer": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "robot": {
+    "rows": 240,
+    "senses": 7,
+    "trained_head": false
+  },
+  "rock": {
+    "rows": 300,
+    "senses": 22,
+    "trained_head": false
+  },
+  "rock-and-roll": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rocket": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rocky": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rod": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "rodeo": {
+    "rows": 270,
+    "senses": 5,
+    "trained_head": false
+  },
+  "roe": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "roger": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "roil": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "role": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rolled": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rook": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "rooky": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "roost": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rootage": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rooter": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "rooting": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "rootle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rope": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "roquet": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rosed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rosewood": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "roster": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rot": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rottenly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "roughly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "roughness": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "roughshod": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rounce": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "round-armed": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "round-winged": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "roundly": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "rouse": {
+    "rows": 300,
+    "senses": 20,
+    "trained_head": false
+  },
+  "roust": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "route march": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "router": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "routinely": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "routing": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "rove": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "roving": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "row": {
+    "rows": 300,
+    "senses": 35,
+    "trained_head": false
+  },
+  "rowdy": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rowelled": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rowing": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "royally": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rub": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "rubber": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "rubble": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "ruck": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "ruckle": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rudely": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "ruefully": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "ruff": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "ruffianly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "ruffle": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "ruffled": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "ruined": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rum": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rumal": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rummage": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "rummy": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rump": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "run-up": {
+    "rows": 240,
+    "senses": 6,
+    "trained_head": false
+  },
+  "runnel": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "rupture": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "rushing": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "rushy": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "rusty": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "ruth": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sack": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "sacrificial": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "safeguard": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "safely": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "safety chain": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sally": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "saloon": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "salt": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "sambo": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sampler": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sap": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "scaly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "scenically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scented": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "schmear": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "schnorr": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "school board": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "schoolmaster": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "science": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "scintillate": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "scirrhous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sconce": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scoop": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "scope": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "scour": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "scout": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "scram": {
+    "rows": 120,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scrape": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "scrappy": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "screed": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "screened": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "screening": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "screeve": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "screw": {
+    "rows": 300,
+    "senses": 22,
+    "trained_head": false
+  },
+  "screwed": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "screwed-up": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "scribe": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "scrieve": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "scrimply": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scrimpy": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scringe": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "scrip": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "script": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "scritch": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "scrub": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "scrubby": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sea purse": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "second": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "second-guess": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "secure": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "securely": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "see": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "seed": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "seed box": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "seeded": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "seedy": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "seethe": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "selective": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "self-bred": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "self-conscious": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "self-consciously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "self-directed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "self-sufficiency": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "selfhood": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sell": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "semantically": {
+    "rows": 150,
+    "senses": 1,
+    "trained_head": false
+  },
+  "sensationally": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sense": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "senseless": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "sensibly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sensitively": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sensitize": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "serially": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "serpent": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "servitude": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "set": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "set-up": {
+    "rows": 240,
+    "senses": 5,
+    "trained_head": false
+  },
+  "settled": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "setwall": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "severely": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sex": {
+    "rows": 180,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sexed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sextuple": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "shaft": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "shag": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "shape": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "share": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "she-man": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "shear": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "shearing": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sheath": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "sheep": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "sheeted": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "shell": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "shepherd": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "shine": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "shining": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "ship": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "shock": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "shoot": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "shoot-out": {
+    "rows": 60,
+    "senses": 2,
+    "trained_head": false
+  },
+  "shop": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "show-glass": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "show-me": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "show-woman": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "shroud": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "shuttle": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sideline": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "siderite": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sidesman": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sidewinder": {
+    "rows": 270,
+    "senses": 3,
+    "trained_head": false
+  },
+  "signalize": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "sile": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "silence": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "silo": {
+    "rows": 180,
+    "senses": 2,
+    "trained_head": false
+  },
+  "similarly": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "simplicity": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "simply": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "single": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "skeet": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "skelp": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "skilful": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "skive": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sky": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "sky rocket": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "skyish": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "skyscraper": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "slant": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "slash-and-burn": {
+    "rows": 90,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slate": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slick": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "slicked": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slight": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slip": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "slippy": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slop": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "slough": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "slummocky": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "slummy": {
+    "rows": 90,
+    "senses": 1,
+    "trained_head": false
+  },
+  "smack": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "small": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "smartly": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "smooth": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "snarl": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sniff": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "snipe": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "socialize": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "socially": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sock": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sod": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "soft": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "soft-spoken": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "soften": {
+    "rows": 300,
+    "senses": 19,
+    "trained_head": false
+  },
+  "softly": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "soil": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "solicitor": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "solitary": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "son": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "sonorous": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "sonsy": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "soothe": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sooty": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sorely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sorrily": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "soul": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "sound": {
+    "rows": 300,
+    "senses": 15,
+    "trained_head": false
+  },
+  "souse": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sow": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "space": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "span": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "spar": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "specially": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "specious": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "spectacle": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "spencer": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "spherulitic": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "spider": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "spike": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "spiky": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "spinal": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "spiritless": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "spiritous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "spirituous": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "splenic": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "spontaneous": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "sporadic": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sporting": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "sporty": {
+    "rows": 240,
+    "senses": 4,
+    "trained_head": false
+  },
+  "spotted": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "spotting": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "sprig": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "springer": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "springily": {
+    "rows": 240,
+    "senses": 1,
+    "trained_head": false
+  },
+  "springing": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "springless": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sprinkle": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "sprout": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "sprouter": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sprue": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "spruik": {
+    "rows": 150,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sprung": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "sprunt": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "squeeze": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "stab": {
+    "rows": 210,
+    "senses": 3,
+    "trained_head": false
+  },
+  "stage": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "stagnant": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "stake": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "standard": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "staple": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "star stone": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "starkly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "starred": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "starrily": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "starry": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "start": {
+    "rows": 300,
+    "senses": 22,
+    "trained_head": false
+  },
+  "starting": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "startling": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "stated": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "stateless": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "statically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "statued": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "statutable": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "stave": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "stay": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "step": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "stepped": {
+    "rows": 240,
+    "senses": 1,
+    "trained_head": false
+  },
+  "steward": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "stickler": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "sticky": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "sting": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "stinted": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "stipulate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "stock": {
+    "rows": 300,
+    "senses": 26,
+    "trained_head": false
+  },
+  "stoop": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "stoppage": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "store": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "story": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "stoutly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "stow": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "straddle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "straggling": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "straighten": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "strand": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "strap": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "stratification": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "strengthen": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "stretch": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "stretched": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "strictly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "string": {
+    "rows": 300,
+    "senses": 21,
+    "trained_head": false
+  },
+  "strip": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "stripe": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "stroke": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "strong-armed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "struggle": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "strum": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "strumpet": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "stub": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "studiously": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "stump": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "stunt": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "stupidly": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "sub": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "subcapsular": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "subdivide": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "subjectively": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "subjectless": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sublimed": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sublimely": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "submarine": {
+    "rows": 150,
+    "senses": 5,
+    "trained_head": false
+  },
+  "subnucleus": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "subparietal": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "subserviency": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "subset": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "subside": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "substandard": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "substantially": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "substantiate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "substantively": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "substitute": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "substitutional": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "substitutive": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "substructure": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "subtilely": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "subtly": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "subversion": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "subvert": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "succeed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "successive": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sufficiency": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "suicidally": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sulk": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sulky": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "summering": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "summerize": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sunk": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "sunken": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "sunnily": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sunny": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "sunshade": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "sunshiny": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "super": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "supercritical": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "superincumbent": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "superintelligent": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "superiorly": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "supernaturally": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "superstitiously": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "supervene": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "supplicate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "supporting": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "suppress": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "suppression": {
+    "rows": 300,
+    "senses": 13,
+    "trained_head": false
+  },
+  "suppressive": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "supremacy": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "surmount": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "suspicion": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "swag": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "swamp": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "swash": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "sweal": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "sweeping": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "swell": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "swing": {
+    "rows": 300,
+    "senses": 14,
+    "trained_head": false
+  },
+  "tablewise": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tack": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "tackle": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tail": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "tailor-made": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "take": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "taking": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "talk": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "tanga": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "tank": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "tanker": {
+    "rows": 150,
+    "senses": 3,
+    "trained_head": false
+  },
+  "tautological": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "tea": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "tear": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "teaser": {
+    "rows": 180,
+    "senses": 3,
+    "trained_head": false
+  },
+  "technically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "teemful": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "telegraph": {
+    "rows": 300,
+    "senses": 11,
+    "trained_head": false
+  },
+  "teleology": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "telescopic": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "telescopically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "terrier": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "terrifically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "thataway": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "thoughtfully": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "thrombus": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "throne": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "through-bearing": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "throughly": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "throw-off": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "thumb": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "tick": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "ticket": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "tiddly": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tie": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tiger": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "time-honoured": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "timed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "timely": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "timetable": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "tip": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "tirl": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tit": {
+    "rows": 300,
+    "senses": 9,
+    "trained_head": false
+  },
+  "titter": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "toad": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "toast": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "toby": {
+    "rows": 240,
+    "senses": 3,
+    "trained_head": false
+  },
+  "toilet": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "tomentose": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tomentum": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "touchy": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "trace": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trade": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "trade wind": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trading": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "traditionally": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trafficable": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "tragically": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "trail": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "trance": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "transfer": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "translocate": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "trap": {
+    "rows": 300,
+    "senses": 12,
+    "trained_head": false
+  },
+  "tread": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "tremble": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "trews": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trial": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "trier": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trigger": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "trimmer": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "trolloping": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "tropically": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "trousers": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "truck": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "trust": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "truthfully": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "try": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  },
+  "tuna": {
+    "rows": 240,
+    "senses": 2,
+    "trained_head": false
+  },
+  "turnaround": {
+    "rows": 90,
+    "senses": 3,
+    "trained_head": false
+  },
+  "twine": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "twitch": {
+    "rows": 300,
+    "senses": 16,
+    "trained_head": false
+  },
+  "twitter": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "twitty": {
+    "rows": 270,
+    "senses": 2,
+    "trained_head": false
+  },
+  "umbrella": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "unbounded": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "uncle": {
+    "rows": 300,
+    "senses": 8,
+    "trained_head": false
+  },
+  "unconfined": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "unctuous": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "unfilmed": {
+    "rows": 300,
+    "senses": 1,
+    "trained_head": false
+  },
+  "union": {
+    "rows": 300,
+    "senses": 25,
+    "trained_head": false
+  },
+  "universalize": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "universally": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "unjointed": {
+    "rows": 300,
+    "senses": 3,
+    "trained_head": false
+  },
+  "unlaboured": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "unlaid": {
+    "rows": 300,
+    "senses": 6,
+    "trained_head": false
+  },
+  "unlicensed": {
+    "rows": 300,
+    "senses": 7,
+    "trained_head": false
+  },
+  "unlimber": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "unlined": {
+    "rows": 300,
+    "senses": 2,
+    "trained_head": false
+  },
+  "unlock": {
+    "rows": 300,
+    "senses": 10,
+    "trained_head": false
+  },
+  "unlockable": {
+    "rows": 210,
+    "senses": 2,
+    "trained_head": false
+  },
+  "unlucky": {
+    "rows": 300,
+    "senses": 5,
+    "trained_head": false
+  },
+  "unman": {
+    "rows": 300,
+    "senses": 4,
+    "trained_head": false
+  }
+}

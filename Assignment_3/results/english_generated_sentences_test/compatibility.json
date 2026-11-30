@@ -1,0 +1,89 @@
+{
+  "status": "incompatible_with_saved_checkpoint",
+  "dataset": "Assignment_3/english_generated_sentences",
+  "files": 2346,
+  "parsed_rows": 672120,
+  "unique_lemmas": 2344,
+  "dataset_bytes": 145090257,
+  "fields_present_rows": {
+    "end": 672120,
+    "lemma": 672120,
+    "pos": 672120,
+    "sense_id": 672120,
+    "start": 672120,
+    "text": 672120,
+    "year": 672120
+  },
+  "word_specific_head_coverage": {
+    "trained_words": [
+      "dumpa",
+      "exportera",
+      "fru",
+      "fröken",
+      "förort",
+      "herre",
+      "kvinna",
+      "motiv",
+      "skär",
+      "suga"
+    ],
+    "supported_input_lemmas": [],
+    "supported_input_rows": 0,
+    "unsupported_input_rows": 672120
+  },
+  "labels": {
+    "field": "sense_id",
+    "unique_lemma_sense_pairs": 11707,
+    "sense_count_per_lemma_min": 1,
+    "sense_count_per_lemma_max": 35,
+    "binary_label_rows": 0,
+    "label_value_counts": {},
+    "binary_target_sense_definition_supplied": false
+  },
+  "input_quality_issues": {
+    "invalid_target_offsets": 467
+  },
+  "issue_examples": {
+    "invalid_target_offsets": [
+      {
+        "file": "english_generated_sentences/10_senses/break.jsonl",
+        "line": 205,
+        "start": -1,
+        "end": -1,
+        "text_length": 148
+      },
+      {
+        "file": "english_generated_sentences/10_senses/garden.jsonl",
+        "line": 261,
+        "start": -1,
+        "end": -1,
+        "text_length": 47
+      },
+      {
+        "file": "english_generated_sentences/10_senses/happen.jsonl",
+        "line": 156,
+        "start": -1,
+        "end": -1,
+        "text_length": 213
+      }
+    ]
+  },
+  "checkpoint": "Assignment_3/best_xlmr/artifacts/model.joblib",
+  "checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e",
+  "checkpoint_integrity_verified": true,
+  "inference_attempt": {
+    "rows_submitted": 1,
+    "input_field_mapping": "lemma -> word; file path and line number -> sentence_id; target offsets unchanged",
+    "status": "rejected_by_checkpoint",
+    "error": "Words absent from checkpoint training: ['administer']"
+  },
+  "predictions_generated": 0,
+  "f1": null,
+  "reasons": [
+    "The frozen classifier can predict only words with fitted word-specific heads; no English input lemma matches a saved head.",
+    "The input sense IDs have no supplied mapping to the binary target-sense labels used by the checkpoint."
+  ],
+  "model_retrained": false,
+  "model_modified": false,
+  "interpretation": "Compatibility check only. No English F1 measured. Null F1 is not zero F1. The previous Swedish development CV score is unchanged."
+}

@@ -4,6 +4,8 @@ The main model is **XLM-R target-layer features + per-word polynomial SVM**, wit
 
 **Start here: [best_xlmr/README.md](best_xlmr/README.md)** for the exact configuration, pinned installation instructions, a one-command reproduction, full-data training, checkpoint verification and prediction on new inputs. The implementation and reference predictions are in [best_xlmr/](best_xlmr/).
 
+**All three evaluations using the original model:** [original_xlmr_all_tasks/README.md](original_xlmr_all_tasks/README.md) adds sense clustering and temporal change around the unchanged original encoder/classifier. Swedish development results are **66.9438% B-cubed F1 (1a)**, **0.422876 Spearman (1b)** and the preserved **76.3276% binary CV F1 (2)**. Run `python -B Assignment_3/original_xlmr_all_tasks/run.py evaluate`.
+
 [Ablation coverage and results](best_xlmr/ABLATIONS.md) maps the four original retrieval requirements to existing evidence and reports ten new matched controls for the final XLM-R classifier over three seeds. The full model's three-seed mean is **74.6037% (SD 1.4943 percentage points)**; 76.3276% is the reference-seed CV result.
 
 ```powershell

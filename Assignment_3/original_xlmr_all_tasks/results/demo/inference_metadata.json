@@ -1,0 +1,18 @@
+{
+  "input_rows": 4,
+  "tasks_requested": [
+    "1",
+    "2"
+  ],
+  "evaluation_performed": false,
+  "original_feature_transform": "none",
+  "subtask2": {
+    "checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e",
+    "training_context_overlap_rows": 4,
+    "held_out_score_measured": false
+  },
+  "original_package": {
+    "files_checked": 127,
+    "changed_files": 0
+  }
+}

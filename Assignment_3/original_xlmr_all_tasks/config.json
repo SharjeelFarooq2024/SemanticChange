@@ -1,0 +1,25 @@
+{
+  "name": "original_xlmr_all_tasks",
+  "original_package": "../best_xlmr",
+  "subtask1": {
+    "features": "Unmodified original frozen target embeddings; no PCA or learned metric",
+    "linkage": "average",
+    "distance": "cosine",
+    "cluster_selection": "maximum unlabeled silhouette",
+    "max_clusters": 40,
+    "minimum_silhouette": 0.05
+  },
+  "subtask1b": {
+    "measure": "Jensen-Shannon distance, base 2",
+    "period_pairs": "Adjacent observed periods, jointly aligned sense clusters",
+    "official_minimum_usages_per_period": 10
+  },
+  "subtask2": {
+    "checkpoint": "../best_xlmr/artifacts/model.joblib",
+    "checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e",
+    "evaluation": "Replay original five held-out fold checkpoints; preserve exact original predictions",
+    "expected_reference_f1": 0.7632764947919356
+  },
+  "retraining": false,
+  "new_pretrained_models": false
+}

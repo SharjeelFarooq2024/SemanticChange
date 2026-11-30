@@ -1,0 +1,1632 @@
+{
+  "dumpa": {
+    "clusters": 2,
+    "silhouette": 0.3710724413394928,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.3710724413394928
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.313570111989975
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.27032527327537537
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.20134758949279785
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.2211257666349411
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.19928070902824402
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.24781562387943268
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.24272434413433075
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.2299676239490509
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.2230396419763565
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.2611878514289856
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.26596394181251526
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.26573917269706726
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.2530156075954437
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.24469196796417236
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.2386522740125656
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.23306666314601898
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.21794438362121582
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.23706206679344177
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.23774340748786926
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.23426952958106995
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.22912666201591492
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.2367631047964096
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.23457588255405426
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.2318558245897293
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.23058195412158966
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.23249810934066772
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.22094029188156128
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.2223040610551834
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.2150549292564392
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.20292234420776367
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.21136045455932617
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.21074920892715454
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.21998651325702667
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.21618153154850006
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.20732209086418152
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.20473501086235046
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.2044173926115036
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.20561358332633972
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "exportera": {
+    "clusters": 2,
+    "silhouette": 0.424040824174881,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.424040824174881
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.23074612021446228
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.19120578467845917
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.21298955380916595
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.1936807781457901
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.1733892858028412
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.22042180597782135
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.20227958261966705
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.17410916090011597
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.19334529340267181
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.1636698693037033
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.16333910822868347
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.15641258656978607
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.15394003689289093
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.15645481646060944
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.16975164413452148
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.21681463718414307
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.2127823531627655
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.21467894315719604
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.2172578126192093
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.21081747114658356
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.2135411947965622
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.22651676833629608
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.22543638944625854
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.23635001480579376
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.23915652930736542
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.23445436358451843
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.2317991554737091
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.22628815472126007
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.22467860579490662
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.21945632994174957
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.21781417727470398
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.2089427411556244
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.2057468742132187
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.20752188563346863
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.1994190514087677
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.20248094201087952
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.1974676251411438
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.19999577105045319
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "fru": {
+    "clusters": 2,
+    "silhouette": 0.4976648986339569,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.4976648986339569
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.38493770360946655
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.3569067120552063
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.35443729162216187
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.34494075179100037
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.31811150908470154
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.32328563928604126
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.28604528307914734
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.2722979784011841
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.2584434151649475
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.24874423444271088
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.24724863469600677
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.23545747995376587
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.3174406588077545
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.3008628785610199
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.2990129590034485
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.27556025981903076
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.2730952501296997
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.27078568935394287
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.2398272007703781
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.23741640150547028
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.227143794298172
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.2214057594537735
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.2192661017179489
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.2032715231180191
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.19849468767642975
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.19971850514411926
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.19703498482704163
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.1952448934316635
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.18908704817295074
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.1857982873916626
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.1895127147436142
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.18517838418483734
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.18218867480754852
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.1861116737127304
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.15546879172325134
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.1520681232213974
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.14549563825130463
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.14887738227844238
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "fröken": {
+    "clusters": 2,
+    "silhouette": 0.38681820034980774,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.38681820034980774
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.28988343477249146
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.2669438123703003
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.24329106509685516
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.21227163076400757
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.22169187664985657
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.20353512465953827
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.2025011032819748
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.16712310910224915
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.16037793457508087
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.17540280520915985
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.17052288353443146
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.15431572496891022
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.17006361484527588
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.15471592545509338
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.14909414947032928
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.15357282757759094
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.1576869636774063
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.1598820984363556
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.16408422589302063
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.16093750298023224
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.1617632508277893
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.14517034590244293
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.14842230081558228
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.14614170789718628
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.14338473975658417
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.13981688022613525
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.1349651962518692
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.1422410011291504
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.16727294027805328
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.15755295753479004
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.15942241251468658
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.15918363630771637
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.1538166105747223
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.15724298357963562
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.15229029953479767
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.1498578041791916
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.15736350417137146
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.16088001430034637
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "förort": {
+    "clusters": 2,
+    "silhouette": 0.38165614008903503,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.38165614008903503
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.37888050079345703
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.36193251609802246
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.3501822352409363
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.27774378657341003
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.25812724232673645
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.23921139538288116
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.20766869187355042
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.2017204761505127
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.21609224379062653
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.21201016008853912
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.2009216547012329
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.1901898980140686
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.17184194922447205
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.15304923057556152
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.1553564965724945
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.17145343124866486
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.16953112185001373
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.15945543348789215
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.15569855272769928
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.15451036393642426
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.16586513817310333
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.17745305597782135
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.1749836802482605
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.16870328783988953
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.175358384847641
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.18391217291355133
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.18256273865699768
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.19342929124832153
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.1869349628686905
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.18852899968624115
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.18311269581317902
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.18119363486766815
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.19245542585849762
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.18797436356544495
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.18569420278072357
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.18980349600315094
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.1937132030725479
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.19705404341220856
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "herre": {
+    "clusters": 2,
+    "silhouette": 0.44340330362319946,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.44340330362319946
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.4285883903503418
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.42014023661613464
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.3753807842731476
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.28575989603996277
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.2276962846517563
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.26314735412597656
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.2277626395225525
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.22548097372055054
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.22290295362472534
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.22201946377754211
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.2125280499458313
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.25567859411239624
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.25263190269470215
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.24814772605895996
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.2025737315416336
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.19459804892539978
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.18907640874385834
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.17969916760921478
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.17749489843845367
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.17722223699092865
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.224251389503479
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.22765250504016876
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.2273055464029312
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.2222432941198349
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.22695739567279816
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.2225160300731659
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.22009913623332977
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.22256681323051453
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.21551011502742767
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.2610201835632324
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.2555747330188751
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.25389429926872253
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.25342848896980286
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.2517806887626648
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.2396780550479889
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.24556602537631989
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.24252648651599884
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.24632646143436432
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "kvinna": {
+    "clusters": 2,
+    "silhouette": 0.5221896767616272,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.5221896767616272
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.3919472098350525
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.25728631019592285
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.26926520466804504
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.22051945328712463
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.2115524560213089
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.32498154044151306
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.34805530309677124
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.3325277864933014
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.3244312107563019
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.28167465329170227
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.28368520736694336
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.2670189142227173
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.28235718607902527
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.27564454078674316
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.271165132522583
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.2560982406139374
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.24447545409202576
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.24117526412010193
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.22577320039272308
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.2051279991865158
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.20124724507331848
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.19182005524635315
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.16956095397472382
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.16234324872493744
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.15398836135864258
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.1557493805885315
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.15425486862659454
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.1745583564043045
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.16664481163024902
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.18343457579612732
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.18416813015937805
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.1815032958984375
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.17743520438671112
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.18980951607227325
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.18723341822624207
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.17711086571216583
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.1759442836046219
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.17268721759319305
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "motiv": {
+    "clusters": 5,
+    "silhouette": 0.3353601396083832,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.32124921679496765
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.2858389914035797
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.2658170759677887
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.3353601396083832
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.290622353553772
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.28846386075019836
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.2545435428619385
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.2395295798778534
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.264180451631546
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.2481740266084671
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.24021387100219727
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.23922373354434967
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.2661074995994568
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.2640784680843353
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.2626795768737793
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.26086461544036865
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.26013070344924927
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.23501093685626984
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.23115533590316772
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.2171431928873062
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.21638119220733643
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.2086688131093979
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.20376679301261902
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.19816505908966064
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.19594411551952362
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.1946539282798767
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.18914370238780975
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.18840967118740082
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.21145087480545044
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.21085265278816223
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.20612607896327972
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.20282582938671112
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.19579127430915833
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.19563409686088562
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.19527162611484528
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.19158262014389038
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.18881292641162872
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.17243343591690063
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.1767451912164688
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "skär": {
+    "clusters": 2,
+    "silhouette": 0.5521336197853088,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.5521336197853088
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.48021987080574036
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.46623942255973816
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.4651917815208435
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.4526578485965729
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.29050686955451965
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.26005056500434875
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.2915903925895691
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.2453927844762802
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.2142896205186844
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.23532512784004211
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.2219843566417694
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.22169546782970428
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.21919405460357666
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.1930588185787201
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.17905013263225555
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.1943453699350357
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.18473167717456818
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.18475772440433502
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.18534496426582336
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.18111412227153778
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.18459434807300568
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.17824622988700867
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.17069727182388306
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.14614669978618622
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.14585337042808533
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.1510152667760849
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.1426866203546524
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.13418376445770264
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.12913262844085693
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.1373557597398758
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.1456301510334015
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.14641518890857697
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.14479835331439972
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.14816740155220032
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.14025884866714478
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.13691987097263336
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.14433570206165314
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.14796605706214905
+      }
+    ],
+    "gold_labels_used": false
+  },
+  "suga": {
+    "clusters": 5,
+    "silhouette": 0.4299468994140625,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.427560418844223
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.41507241129875183
+      },
+      {
+        "clusters": 4,
+        "silhouette": 0.41654378175735474
+      },
+      {
+        "clusters": 5,
+        "silhouette": 0.4299468994140625
+      },
+      {
+        "clusters": 6,
+        "silhouette": 0.3899170160293579
+      },
+      {
+        "clusters": 7,
+        "silhouette": 0.4109155237674713
+      },
+      {
+        "clusters": 8,
+        "silhouette": 0.39366620779037476
+      },
+      {
+        "clusters": 9,
+        "silhouette": 0.3820408582687378
+      },
+      {
+        "clusters": 10,
+        "silhouette": 0.38422974944114685
+      },
+      {
+        "clusters": 11,
+        "silhouette": 0.33381378650665283
+      },
+      {
+        "clusters": 12,
+        "silhouette": 0.3273998498916626
+      },
+      {
+        "clusters": 13,
+        "silhouette": 0.3142002522945404
+      },
+      {
+        "clusters": 14,
+        "silhouette": 0.3109711706638336
+      },
+      {
+        "clusters": 15,
+        "silhouette": 0.30858686566352844
+      },
+      {
+        "clusters": 16,
+        "silhouette": 0.3115617632865906
+      },
+      {
+        "clusters": 17,
+        "silhouette": 0.30913129448890686
+      },
+      {
+        "clusters": 18,
+        "silhouette": 0.3073849380016327
+      },
+      {
+        "clusters": 19,
+        "silhouette": 0.3102061152458191
+      },
+      {
+        "clusters": 20,
+        "silhouette": 0.24841539561748505
+      },
+      {
+        "clusters": 21,
+        "silhouette": 0.2385200709104538
+      },
+      {
+        "clusters": 22,
+        "silhouette": 0.24226699769496918
+      },
+      {
+        "clusters": 23,
+        "silhouette": 0.2463003396987915
+      },
+      {
+        "clusters": 24,
+        "silhouette": 0.24260401725769043
+      },
+      {
+        "clusters": 25,
+        "silhouette": 0.24514158070087433
+      },
+      {
+        "clusters": 26,
+        "silhouette": 0.24118834733963013
+      },
+      {
+        "clusters": 27,
+        "silhouette": 0.2403000146150589
+      },
+      {
+        "clusters": 28,
+        "silhouette": 0.2437959909439087
+      },
+      {
+        "clusters": 29,
+        "silhouette": 0.23967835307121277
+      },
+      {
+        "clusters": 30,
+        "silhouette": 0.23504924774169922
+      },
+      {
+        "clusters": 31,
+        "silhouette": 0.23541292548179626
+      },
+      {
+        "clusters": 32,
+        "silhouette": 0.2101186066865921
+      },
+      {
+        "clusters": 33,
+        "silhouette": 0.20911884307861328
+      },
+      {
+        "clusters": 34,
+        "silhouette": 0.20823507010936737
+      },
+      {
+        "clusters": 35,
+        "silhouette": 0.20524851977825165
+      },
+      {
+        "clusters": 36,
+        "silhouette": 0.20116977393627167
+      },
+      {
+        "clusters": 37,
+        "silhouette": 0.20208045840263367
+      },
+      {
+        "clusters": 38,
+        "silhouette": 0.1953403502702713
+      },
+      {
+        "clusters": 39,
+        "silhouette": 0.19266483187675476
+      },
+      {
+        "clusters": 40,
+        "silhouette": 0.18984976410865784
+      }
+    ],
+    "gold_labels_used": false
+  }
+}

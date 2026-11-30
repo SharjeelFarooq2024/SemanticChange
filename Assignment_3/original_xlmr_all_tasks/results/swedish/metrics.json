@@ -1,0 +1,51 @@
+{
+  "pipeline": "original_xlmr_all_tasks",
+  "dataset": "C:\\Users\\Sharj\\Downloads\\5th\\Projects\\RL_Project\\SemanticChange\\data\\raw\\dev\\SV",
+  "language": "SV",
+  "rows": 1983,
+  "words": 10,
+  "encoder": "FacebookAI/xlm-roberta-base",
+  "original_feature_transform": "none",
+  "new_training_performed": false,
+  "general_xlmr_model_used": false,
+  "subtask1a": {
+    "precision": 0.6617353080892143,
+    "recall": 0.733031017747055,
+    "fcubed": 0.6694384712011272,
+    "scope": "Label-free transductive clustering of all reference usages; development evaluation"
+  },
+  "subtask1b": {
+    "spearman": 0.42287637187948574,
+    "eligible_adjacent_period_pairs": 60,
+    "minimum_instances_per_period": 10,
+    "scope": "Official adjacent-period Jensen-Shannon distance ranking"
+  },
+  "subtask2": {
+    "official_f1": 0.7632764947919355,
+    "scope": "Original five outer folds, training-only three-fold inner calibration; not hidden test",
+    "folds_replayed": 5,
+    "rows_replayed": 1983,
+    "original_prediction_disagreements": 0,
+    "group_overlap": 0
+  },
+  "verification": {
+    "original_package": {
+      "files_checked": 127,
+      "changed_files": 0
+    },
+    "cluster_replay_rows": 1983,
+    "gold_label_changes_do_not_affect_clustering": true,
+    "checkpoint_sha256": "08a46eb6c815823862182ee967f60ce405df10723306851aa22f2d035999615e",
+    "official_scorer_sha256": "d18547b57373bba0e1d22c8b2ceb40fb79e9ec5e4a799e177887591673962717",
+    "targeted_tests_passed": 8,
+    "all_task_inference_demo_rows": 4,
+    "inference_demo_binary_predictions_match_original": true
+  },
+  "limitations": [
+    "There is no combined score across the three evaluations.",
+    "Clustering is added processing, not a sense model learned by the original SVM.",
+    "Subtask 2 still requires a trained head for each target word; no unseen-word/language claim.",
+    "Silhouette clusters may follow topic or syntax rather than meaning.",
+    "The original architecture and data were inspected in development; no untouched final-test claim."
+  ]
+}

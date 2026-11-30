@@ -1,0 +1,17 @@
+{
+  "kvinna": {
+    "clusters": 2,
+    "silhouette": 0.3009840250015259,
+    "selection_curve": [
+      {
+        "clusters": 2,
+        "silhouette": 0.3009840250015259
+      },
+      {
+        "clusters": 3,
+        "silhouette": 0.2746093273162842
+      }
+    ],
+    "gold_labels_used": false
+  }
+}
