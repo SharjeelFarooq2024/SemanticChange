@@ -4,6 +4,16 @@ Swedish usage classification and semantic change experiments for SemEval-2027 Ta
 
 **Current main model: XLM-R only, official development CV F1 76.3276%.** Complete source, pinned environment, exact reproduction, training and inference instructions: [Assignment_3/best_xlmr/README.md](Assignment_3/best_xlmr/README.md). Assignment 3's default inference uses this model. Earlier results below are historical experiments.
 
+### Interactive Web Workbench (`SemEval-SV Workbench`)
+
+Launch the responsive research dashboard, diachronic corpus/error explorer, retrieval demo, and live offline XLM-R inference studio:
+
+```powershell
+.\.venv\Scripts\python.exe -B ui/server.py --open-browser
+```
+
+Serves at `http://127.0.0.1:8765/` with zero external CDN or extra Python framework dependencies (`ui/server.py`, `ui/data_service.py`, `ui/static/`).
+
 ## Separate-fix evaluation — 28 November 2026
 
 The best observed **official F1 is 0.725168 (72.52%)**, using inner-selected target-token/sentence features, minority weighting, an SVM blend and per-word thresholds. The matched document-only baseline is **0.680829 (68.08%)**, a gain of **4.43 percentage points**. The paired 10-word bootstrap interval for this gain is **[+1.22, +7.30] percentage points**; this remains a development-data comparison, with no hidden-test or new LOPO/LOLO result.

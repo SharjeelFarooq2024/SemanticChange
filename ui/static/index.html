@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemEval-SV Workbench · Diachronic Semantic Change</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <button id="mobile-nav-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+        <div class="brand-mark" aria-hidden="true">SV</div>
+        <div>
+          <h1 class="brand-title">SemEval-SV Workbench</h1>
+          <p class="brand-subtitle">SemEval-2027 Task 3 · XLM-R Target-Layer Word SVM</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="health-pill" class="status-pill" aria-live="polite">Connecting…</span>
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle color theme">
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="nav-rail" class="nav-rail" aria-label="Primary sections">
+      <nav class="nav-list" role="tablist" aria-orientation="vertical">
+        <button class="nav-item active" data-tab="overview" role="tab" aria-selected="true" type="button">
+          <span class="nav-index">01</span>
+          <span>
+            <strong>Overview</strong>
+            <small>Progression &amp; KPIs</small>
+          </span>
+        </button>
+        <button class="nav-item" data-tab="ablations" role="tab" aria-selected="false" type="button">
+          <span class="nav-index">02</span>
+          <span>
+            <strong>Ablations &amp; Stats</strong>
+            <small>Controls, CIs &amp; Errors</small>
+          </span>
+        </button>
+        <button class="nav-item" data-tab="corpus" role="tab" aria-selected="false" type="button">
+          <span class="nav-index">03</span>
+          <span>
+            <strong>Corpus Explorer</strong>
+            <small>Timelines &amp; Concordances</small>
+          </span>
+        </button>
+        <button class="nav-item" data-tab="inference" role="tab" aria-selected="false" type="button">
+          <span class="nav-index">04</span>
+          <span>
+            <strong>Live XLM-R Studio</strong>
+            <small>Custom Text &amp; Span Scoring</small>
+          </span>
+        </button>
+        <button class="nav-item" data-tab="retrieval" role="tab" aria-selected="false" type="button">
+          <span class="nav-index">05</span>
+          <span>
+            <strong>IR Explorer</strong>
+            <small>BM25, Dense &amp; RRF Demos</small>
+          </span>
+        </button>
+      </nav>
+
+      <section class="scope-box" aria-label="Evaluation scope notice">
+        <h2>Protocol Scope</h2>
+        <p id="rail-scope-note">
+          Metrics reflect 5-fold grouped development CV with zero cross-fold near-duplicate leakage.
+        </p>
+        <div class="scope-meta" id="rail-scope-meta">Loading telemetry…</div>
+      </section>
+    </aside>
+
+    <main id="main-content" class="main-pane" tabindex="-1">
+      <div id="global-alert" class="alert-banner hidden" role="alert"></div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div class="section-head">
+          <div>
+            <h2>System Performance &amp; Architecture Overview</h2>
+            <p class="section-desc">
+              Comparing historical baselines, information retrieval fusion, archived hybrid runs, and the selected target-subword XLM-R classifier.
+            </p>
+          </div>
+          <div class="badge-group" id="verification-badges"></div>
+        </div>
+
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Phase-by-Phase Official F1 Progression</h3>
+                <p>Within-word two-class macro-F1 across development CV evaluations</p>
+              </div>
+              <span class="card-tag">Official Metric</span>
+            </div>
+            <div id="progression-chart" class="chart-host"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>5-Fold Grouped Outer CV Consistency</h3>
+                <p>Seed 42 reference folds &amp; shrunk OOF thresholds</p>
+              </div>
+              <span class="card-tag">1,972 Near-Dup Groups</span>
+            </div>
+            <div id="folds-table-host" class="table-scroll"></div>
+          </article>
+        </div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Per-Lemma Official F1 Breakdown</h3>
+                <p>Click any Swedish lemma to inspect its 1880–2023 semantic trajectory</p>
+              </div>
+              <span class="card-tag">10 Target Words</span>
+            </div>
+            <div id="word-f1-chart" class="chart-host"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Diachronic Corpus Volume &amp; Sense Share</h3>
+                <p>Usage distribution across 10 historical &amp; modern Swedish intervals</p>
+              </div>
+              <span class="card-tag">1880–2023</span>
+            </div>
+            <div id="period-chart" class="chart-host"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3>Target Lemma Summary &amp; Calibrated Cutoffs</h3>
+              <p>Click a row to jump directly into its timeline &amp; error examples in Corpus Explorer</p>
+            </div>
+          </div>
+          <div id="words-summary-table" class="table-scroll"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: ABLATIONS & DIAGNOSTICS -->
+      <section id="tab-ablations" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Matched Ablations, Uncertainty &amp; Error Taxonomy</h2>
+            <p class="section-desc">
+              3-seed matched component removals (seeds 42, 100, 2026) and historical retrieval / error benchmarks.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Ablation Delta vs. Full XLM-R Model</h3>
+                <p>Mean F1 change &amp; 95% paired word bootstrap intervals (0/10 pass Holm p &lt; 0.05)</p>
+              </div>
+              <span class="card-tag">11 Variants</span>
+            </div>
+            <div id="ablation-forest-chart" class="chart-host"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>RRF Error Taxonomy &amp; Assignment 2 IR Metrics</h3>
+                <p>Grouped-text fusion transition breakdown and dense vs. lexical ranking metrics</p>
+              </div>
+              <span class="card-tag">IR Benchmarks</span>
+            </div>
+            <div id="error-taxonomy-host" class="stack-gap"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3>Complete 3-Seed Ablation Matrix</h3>
+              <p>Matched outer/inner CV evaluations holding features, near-duplicate groups, and official metric fixed</p>
+            </div>
+          </div>
+          <div id="ablations-table-host" class="table-scroll"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3>Classical &amp; Pretrained Baselines (Assignment 1 &amp; 2)</h3>
+              <p>TF-IDF, EDA feature pipelines, and Assignment 2 retrieval ranking benchmarks</p>
+            </div>
+          </div>
+          <div id="retrieval-comparison-host" class="table-scroll"></div>
+        </article>
+      </section>
+
+      <!-- TAB 3: CORPUS EXPLORER -->
+      <section id="tab-corpus" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Diachronic Corpus &amp; Error Explorer</h2>
+            <p class="section-desc">
+              Inspect exact annotated occurrences (`text[start:end]`), OOF prediction probabilities, word-specific thresholds, and historical vs. modern senses.
+            </p>
+          </div>
+        </div>
+
+        <article class="card word-spotlight" id="word-spotlight">
+          <div class="spotlight-top">
+            <div>
+              <span class="eyebrow">Active Target Lemma</span>
+              <div class="spotlight-title-row">
+                <h3 id="spotlight-word">—</h3>
+                <select id="corpus-word-select" class="input-control" aria-label="Choose target lemma"></select>
+              </div>
+              <p id="spotlight-definition" class="definition-quote"></p>
+            </div>
+            <div id="spotlight-metrics" class="mini-kpi-row"></div>
+          </div>
+          <div class="split-grid tight-top">
+            <div>
+              <h4 class="subcard-title">Temporal Sense Shift (Gold vs. Predicted Target Share)</h4>
+              <div id="word-timeline-chart" class="chart-host"></div>
+            </div>
+            <div>
+              <h4 class="subcard-title">Subtask 1 Sense Labels: Historical vs. Modern</h4>
+              <div id="word-senses-host" class="sense-split"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="filter-bar">
+            <label class="field">
+              <span>Period</span>
+              <select id="filter-period" class="input-control"></select>
+            </label>
+            <label class="field">
+              <span>Outcome</span>
+              <select id="filter-outcome" class="input-control">
+                <option value="all">All Outcomes</option>
+                <option value="errors">All Errors (FP + FN)</option>
+                <option value="fp">False Positives (FP)</option>
+                <option value="fn">False Negatives (FN)</option>
+                <option value="tp">True Positives (TP)</option>
+                <option value="tn">True Negatives (TN)</option>
+                <option value="correct">All Correct (TP + TN)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Outer Fold</span>
+              <select id="filter-fold" class="input-control">
+                <option value="all">All Folds</option>
+                <option value="0">Fold 0</option>
+                <option value="1">Fold 1</option>
+                <option value="2">Fold 2</option>
+                <option value="3">Fold 3</option>
+                <option value="4">Fold 4</option>
+              </select>
+            </label>
+            <label class="field field-grow">
+              <span>Search text or sentence ID</span>
+              <input id="filter-query" class="input-control" type="search" placeholder="Search Swedish context or sentence ID… (press /)" />
+            </label>
+            <div class="filter-summary" id="corpus-filter-stats" aria-live="polite"></div>
+          </div>
+
+          <div id="concordance-list" class="concordance-list"></div>
+
+          <div class="pagination-bar">
+            <button id="page-prev" class="btn btn-secondary btn-sm" type="button">Previous</button>
+            <span id="page-info" class="mono-text"></span>
+            <button id="page-next" class="btn btn-secondary btn-sm" type="button">Next</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 4: LIVE XLM-R INFERENCE STUDIO -->
+      <section id="tab-inference" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Live Offline XLM-R Target-Span Inference</h2>
+            <p class="section-desc">
+              Runs frozen layers [9–12] + [5–8] target-subword pooling (`1,536` dims) and the trained per-word polynomial SVM offline.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Input Usage &amp; Character Span Picker</h3>
+                <p>Select a preset or write any Swedish sentence, then click a token below to set exact `text[start:end]` offsets</p>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <label class="field">
+                <span>Load Preset Example</span>
+                <select id="infer-preset" class="input-control"></select>
+              </label>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Trained Target Lemma</span>
+                  <select id="infer-word" class="input-control"></select>
+                </label>
+                <div class="field">
+                  <span>Target Span Coordinates</span>
+                  <div class="offset-inputs">
+                    <input id="infer-start" class="input-control mono-text" type="number" min="0" aria-label="Start character offset" />
+                    <span class="offset-sep">to</span>
+                    <input id="infer-end" class="input-control mono-text" type="number" min="1" aria-label="End character offset" />
+                    <button id="infer-auto-btn" class="btn btn-ghost btn-sm" type="button">Auto-detect</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="infer-word-def" class="definition-quote compact"></div>
+
+              <label class="field">
+                <span>Swedish Context Sentence</span>
+                <textarea id="infer-text" class="input-control textarea-control" rows="4" placeholder="Enter Swedish text containing the target occurrence…"></textarea>
+              </label>
+
+              <div>
+                <div class="field-label-row">
+                  <span class="small-label">Click any token chip to mark `text[start:end]`:</span>
+                  <span id="infer-span-badge" class="mono-pill">Selected: —</span>
+                </div>
+                <div id="token-picker" class="token-picker" role="group" aria-label="Token offset selector"></div>
+              </div>
+
+              <div>
+                <span class="small-label">Annotated Target Preview:</span>
+                <div id="infer-preview" class="kwic-preview"></div>
+              </div>
+
+              <div class="action-row">
+                <button id="run-predict-btn" class="btn btn-primary" type="button">Run Live XLM-R Classification</button>
+                <span class="hint-text">First run warms weights into memory (~1–2s); subsequent calls run in &lt;0.35s.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Model Output &amp; Calibration Readout</h3>
+                <p>SVM score compared against trained per-word shrunk threshold</p>
+              </div>
+            </div>
+            <div id="predict-result-host" class="result-panel" aria-live="polite">
+              <div class="empty-state">
+                Submit a usage to inspect its predicted label, SVM score gauge, target subword alignment, and training-overlap audit.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 5: IR RETRIEVAL EXPLORER -->
+      <section id="tab-retrieval" class="tab-panel" role="tabpanel" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Assignment 2 &amp; 3 Retrieval Explorer</h2>
+            <p class="section-desc">
+              Inspect saved or live BM25, Dense, and Reciprocal Rank Fusion rankings given historical or custom target definitions.
+            </p>
+          </div>
+        </div>
+
+        <article class="card">
+          <form id="retrieval-form" class="filter-bar">
+            <label class="field">
+              <span>Target Lemma</span>
+              <select id="ret-word" class="input-control"></select>
+            </label>
+            <label class="field">
+              <span>System</span>
+              <select id="ret-system" class="input-control">
+                <option value="hybrid">Hybrid (RRF BM25 + Dense E5)</option>
+                <option value="bm25">BM25 Lexical Retrieval</option>
+                <option value="dense">Dense E5-small Cosine</option>
+                <option value="dense_xlmr">Dense XLM-R Cosine</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Mode</span>
+              <select id="ret-mode" class="input-control">
+                <option value="saved">Saved Rankings (Instant)</option>
+                <option value="live">Live Query Scoring</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Top K</span>
+              <input id="ret-topk" class="input-control mono-text" type="number" min="1" max="25" value="8" />
+            </label>
+            <label class="field field-grow">
+              <span>Query Definition (Live mode supports custom Swedish queries)</span>
+              <input id="ret-def" class="input-control" type="text" placeholder="Leave blank for dataset default definition…" />
+            </label>
+            <div class="field field-btn">
+              <span>&nbsp;</span>
+              <button id="run-ret-btn" class="btn btn-primary" type="submit">Query Rankings</button>
+            </div>
+          </form>
+
+          <div id="retrieval-results-host" class="concordance-list" aria-live="polite">
+            <div class="empty-state">Choose a lemma and retrieval system above to inspect ranked usages vs. trained rank cutoff K.</div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -9,8 +9,8 @@ import joblib
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "Assignment_3"))
+sys.path.insert(0, str(ROOT))
 
 
 DEFAULT_CHECKPOINT = ROOT / "Assignment_3/best_xlmr/artifacts/model.joblib"
