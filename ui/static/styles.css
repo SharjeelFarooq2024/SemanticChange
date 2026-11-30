@@ -1038,6 +1038,81 @@ mark.kwic-mark {
   gap: 14px;
 }
 
+/* ── Language Toggle Button ─────────────────────────────── */
+.btn-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+.btn-lang:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-lang[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-lang[aria-pressed="true"] #lang-label::before {
+  content: "✓ ";
+}
+.lang-flag { font-size: 1rem; line-height: 1; }
+
+/* ── Word-gloss inline chips (shown in EN mode) ─────────── */
+.word-gloss {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+  line-height: 1.55;
+}
+/* Hide gloss chips in SV mode; show in EN mode */
+body:not(.lang-en) .word-gloss { display: none; }
+
+/* ── EN-mode banner on concordance cards ────────────────── */
+.en-gloss-bar {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border);
+  padding: 6px 10px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+}
+body:not(.lang-en) .en-gloss-bar { display: none; }
+
+/* ── EN info panel in corpus spotlight ──────────────────── */
+.en-word-panel {
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+.en-word-panel strong { color: var(--accent); }
+.en-word-panel .muted-text { color: var(--ink-secondary); }
+body:not(.lang-en) .en-word-panel { display: none; }
+
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .split-grid {

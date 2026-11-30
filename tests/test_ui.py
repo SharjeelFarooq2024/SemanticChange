@@ -34,17 +34,27 @@ def test_static_assets_and_path_traversal_protection(service):
     status, ctype, raw = dispatch_get(service, "/")
     assert status == 200
     assert "text/html" in ctype
-    assert "SemEval-SV Workbench" in raw.decode("utf-8")
+    html_text = raw.decode("utf-8")
+    assert "SemEval-SV Workbench" in html_text
+    assert 'id="lang-toggle"' in html_text
+    assert 'id="en-word-panel"' in html_text
 
     status_css, ctype_css, raw_css = dispatch_get(service, "/static/styles.css")
     assert status_css == 200
     assert "text/css" in ctype_css
-    assert ".tab-panel[hidden]" in raw_css.decode("utf-8")
+    css_text = raw_css.decode("utf-8")
+    assert ".tab-panel[hidden]" in css_text
+    assert ".btn-lang" in css_text
+    assert ".en-gloss-bar" in css_text
 
     status_js, ctype_js, raw_js = dispatch_get(service, "/static/app.js")
     assert status_js == 200
     assert "javascript" in ctype_js
-    assert "tokenizeWithOffsets" in raw_js.decode("utf-8")
+    js_text = raw_js.decode("utf-8")
+    assert "tokenizeWithOffsets" in js_text
+    assert "applyLangMode" in js_text
+    for word in ("dumpa", "exportera", "fru", "fröken", "förort", "herre", "kvinna", "motiv", "skär", "suga"):
+        assert word in js_text
 
     for bad_path in ("/../README.md", "/static/../../requirements.txt", "/does-not-exist.txt"):
         status_bad, _, body = dispatch_get(service, bad_path)

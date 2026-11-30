@@ -24,6 +24,10 @@
 
       <div class="topbar-actions">
         <span id="health-pill" class="status-pill" aria-live="polite">Connecting…</span>
+        <button id="lang-toggle" class="btn btn-lang btn-sm" type="button" aria-label="Toggle display language between Swedish and English" aria-pressed="false">
+          <span class="lang-flag" aria-hidden="true">🇸🇪</span>
+          <span id="lang-label">SV → EN</span>
+        </button>
         <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle color theme">
           <span id="theme-label">Dark mode</span>
         </button>
@@ -232,6 +236,8 @@
                 <select id="corpus-word-select" class="input-control" aria-label="Choose target lemma"></select>
               </div>
               <p id="spotlight-definition" class="definition-quote"></p>
+              <!-- English translation panel (visible in EN mode only) -->
+              <div id="en-word-panel" class="en-word-panel" aria-label="English translation info"></div>
             </div>
             <div id="spotlight-metrics" class="mini-kpi-row"></div>
           </div>

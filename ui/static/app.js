@@ -158,6 +158,207 @@ function initTheme() {
   });
 }
 
+// ═══════════════════════════════════════════════════════════════════════
+// LANGUAGE TOGGLE  — EN / SV
+// Swedish words are kept as-is in all data; this layer adds English
+// glosses and UI annotations so non-Swedish readers can follow along.
+// ═══════════════════════════════════════════════════════════════════════
+
+/** English meanings & translated target definitions for every Swedish lemma */
+const WORD_GLOSSES = {
+  dumpa: {
+    en: "dump / drop / ditch",
+    ipa: "ˈdɵmpa",
+    defEn: "Let something fall; put or lower down (also shifted colloquially to 'dump a partner' or 'dump prices/waste').",
+    note: "Originally 'to let something drop'; expanded to colloquial 'dump' senses.",
+  },
+  exportera: {
+    en: "to export",
+    ipa: "ɛksporˈteːra",
+    defEn: "Take/send a product out of one country (to another country).",
+    note: "Commercial export of goods; sense has remained largely stable.",
+  },
+  fru: {
+    en: "wife / Mrs.",
+    ipa: "fruː",
+    defEn: "Wife, spouse (regardless of social class).",
+    note: "Shifted from upper-class title 'Lady/Mrs.' toward general 'wife'.",
+  },
+  fröken: {
+    en: "Miss / female teacher or clerk",
+    ipa: "ˈfrøːkɛn",
+    defEn: "Married or unmarried working woman, especially in a school, shop, post office, or bank.",
+    note: "Historical noble title 'Miss' → occupational title → faded in modern formal use.",
+  },
+  förort: {
+    en: "suburb / outer district",
+    ipa: "ˈfɶrɔrt",
+    defEn: "An immigrant-dense urban district located outside the inner city; implicitly associated with Sweden's Million Programme housing.",
+    note: "Neutral geographic 'suburb' → socio-political modern sense.",
+  },
+  herre: {
+    en: "lord / gentleman / master",
+    ipa: "ˈhɛrɛ",
+    defEn: "Male upper-class person emphasizing privileges and high social status; distinguished/powerful man, magnate, aristocrat.",
+    note: "Aristocratic 'lord/master' → polite 'gentleman' or general 'sir'.",
+  },
+  kvinna: {
+    en: "woman",
+    ipa: "ˈkvɪna",
+    defEn: "General designation for the female sex or all women in a country / society (often singular definite 'kvinnan').",
+    note: "Core sense stable; contextual register and discourse frequency evolved.",
+  },
+  motiv: {
+    en: "motif / motive",
+    ipa: "moˈtiːv",
+    defEn: "Subject for artistic depiction in visual art and fiction.",
+    note: "Artistic 'motif' vs. legal/psychological 'motive'.",
+  },
+  skär: {
+    en: "bright / pure / pink / reef",
+    ipa: "ʃæːr",
+    defEn: "Clear, bright, sheer; pure, light and lovely; radiant white, fair-skinned.",
+    note: "Highly polysemous: archaic 'pure/fair', colour 'pink', verb 'cuts', coastal 'reef'.",
+  },
+  suga: {
+    en: "to suck / draw in",
+    ipa: "ˈsɵːɡa",
+    defEn: "Draw liquid or gas into the mouth via suction or deep inhalation; or dissolve/consume a solid in the mouth.",
+    note: "Physical 'suck/absorb' → modern slang 'that sucks'.",
+  },
+};
+
+/** Sense label explanations for Subtask 2 binary target-sense matching */
+const SENSE_EN = {
+  "0": "Gold Label 0 = Does NOT express the target sense",
+  "1": "Gold Label 1 = Expresses the target sense",
+};
+
+const OUTCOME_FILTER_LABELS = {
+  sv: {
+    all: "All Outcomes",
+    errors: "All Errors (FP + FN)",
+    fp: "False Positives (FP)",
+    fn: "False Negatives (FN)",
+    tp: "True Positives (TP)",
+    tn: "True Negatives (TN)",
+    correct: "All Correct (TP + TN)",
+  },
+  en: {
+    all: "All Outcomes",
+    errors: "All Errors (Misclassified Target Sense)",
+    fp: "False Positives — Predicted Target Sense (1), Gold is Other (0)",
+    fn: "False Negatives — Predicted Other (0), Gold is Target Sense (1)",
+    tp: "True Positives — Correctly Matched Target Sense (1)",
+    tn: "True Negatives — Correctly Rejected Other Sense (0)",
+    correct: "All Correct Predictions (TP + TN)",
+  },
+};
+
+function formatWordOption(word) {
+  const g = WORD_GLOSSES[word];
+  return _langEN && g ? `${word} — ${g.en}` : word;
+}
+
+let _langEN = false;
+
+/** Returns true when EN-gloss mode is active */
+function isLangEN() { return _langEN; }
+
+function refreshTranslatedControls() {
+  ["corpus-word-select", "infer-word", "ret-word"].forEach((id) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    Array.from(sel.options).forEach((opt) => {
+      if (opt.value && opt.value !== "all" && WORD_GLOSSES[opt.value]) {
+        opt.textContent = formatWordOption(opt.value);
+      }
+    });
+  });
+
+  const outcomeSel = document.getElementById("filter-outcome");
+  if (outcomeSel) {
+    const map = _langEN ? OUTCOME_FILTER_LABELS.en : OUTCOME_FILTER_LABELS.sv;
+    Array.from(outcomeSel.options).forEach((opt) => {
+      if (map[opt.value]) opt.textContent = map[opt.value];
+    });
+  }
+
+  refreshEnWordPanel();
+  if (document.getElementById("infer-word")?.value) {
+    refreshInferenceStudioUI();
+  }
+}
+
+/** Main toggle — applies/removes EN mode across all live DOM nodes */
+function applyLangMode(en) {
+  _langEN = en;
+  document.body.classList.toggle("lang-en", en);
+  const btn = document.getElementById("lang-toggle");
+  if (btn) {
+    btn.setAttribute("aria-pressed", en ? "true" : "false");
+    const lbl = document.getElementById("lang-label");
+    if (lbl) lbl.textContent = en ? "EN Glosses On" : "SV → EN";
+    const flag = btn.querySelector(".lang-flag");
+    if (flag) flag.textContent = en ? "🇬🇧" : "🇸🇪";
+  }
+  try { localStorage.setItem("semeval-sv-lang", en ? "en" : "sv"); } catch { /* ok */ }
+  refreshTranslatedControls();
+}
+
+function initLang() {
+  let saved = false;
+  try {
+    saved = localStorage.getItem("semeval-sv-lang") === "en";
+  } catch { /* ok */ }
+  applyLangMode(saved);
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    applyLangMode(!_langEN);
+  });
+}
+
+/** Render (or update) the EN info panel inside the corpus word spotlight */
+function refreshEnWordPanel() {
+  const panel = document.getElementById("en-word-panel");
+  if (!panel) return;
+  const word = state.selectedWord;
+  const g = WORD_GLOSSES[word];
+  if (!g) { panel.textContent = ""; return; }
+  panel.replaceChildren(
+    el("strong", { text: `English Gloss for "${word}": ${g.en}` }),
+    document.createTextNode(`  `),
+    el("span", { class: "muted-text", text: `[/${g.ipa}/]` }),
+    el("br"),
+    el("span", { text: `Target definition (EN): ${g.defEn}` }),
+    el("br"),
+    el("span", { class: "muted-text", text: `Semantic change note: ${g.note}` }),
+  );
+}
+
+/**
+ * Returns an inline gloss chip for a Swedish word (shown only in EN mode).
+ * Safe to include in any el() children list — hidden via CSS in SV mode.
+ */
+function glossChip(word) {
+  const g = WORD_GLOSSES[word];
+  if (!g) return null;
+  return el("span", { class: "word-gloss", title: g.defEn, text: `EN: ${g.en}` });
+}
+
+/**
+ * Builds an EN gloss bar for a concordance or retrieval card.
+ */
+function buildEnGlossBar(word, label) {
+  const g = WORD_GLOSSES[word];
+  if (!g) return null;
+  const senseTip = SENSE_EN[String(label)] || (label !== undefined ? `Label: ${label}` : "");
+  return el("div", { class: "en-gloss-bar" }, [
+    el("span", { text: `EN: "${word}" = ${g.en}` }),
+    el("span", { text: `  ·  Target sense: ${g.defEn}` }),
+    senseTip ? el("span", { text: `  ·  ${senseTip}` }) : null,
+  ]);
+}
+
 function switchTab(tabId, updateHash = true) {
   const valid = new Set(["overview", "ablations", "corpus", "inference", "retrieval"]);
   const target = valid.has(tabId) ? tabId : "overview";
@@ -354,8 +555,10 @@ function renderWordF1Chart(words) {
     const rect = svgEl("rect", { x: ml, y, width: val * innerW, height: barH, rx: 4, fill });
     rect.style.cursor = "pointer";
     rect.addEventListener("pointermove", (e) => {
+      const g = WORD_GLOSSES[item.word];
+      const heading = _langEN && g ? `${item.word} ("${g.en}", ${item.pos})` : `${item.word} (${item.pos})`;
       showTooltip(e, [
-        `${item.word} (${item.pos})`,
+        heading,
         `Official F1: ${fmtPct(val)}`,
         `Usages: ${item.usage_count} (${item.positive_count} positive)`,
         `Errors: ${item.fp_count} FP, ${item.fn_count} FN · Click to explore`,
@@ -474,7 +677,7 @@ function renderWordsSummaryTable(words) {
         onClick: () => jumpToWord(item.word),
       },
       [
-        el("td", {}, el("strong", { text: item.word })),
+        el("td", {}, [el("strong", { text: item.word }), glossChip(item.word)]),
         el("td", { class: "num", text: fmtPct(item.official_f1) }),
         el("td", { class: "num", text: item.usage_count }),
         el("td", { class: "num", text: fmtPct(item.positive_rate, 1) }),
@@ -508,7 +711,7 @@ function populateSelectors(data) {
   const corpusWordSel = document.getElementById("corpus-word-select");
   corpusWordSel.replaceChildren(
     el("option", { value: "all", text: "All Words (1,983)" }),
-    ...words.map((w) => el("option", { value: w, text: w })),
+    ...words.map((w) => el("option", { value: w, text: formatWordOption(w) })),
   );
   corpusWordSel.value = state.selectedWord;
 
@@ -519,15 +722,16 @@ function populateSelectors(data) {
   );
 
   const inferWordSel = document.getElementById("infer-word");
-  inferWordSel.replaceChildren(...words.map((w) => el("option", { value: w, text: w })));
+  inferWordSel.replaceChildren(...words.map((w) => el("option", { value: w, text: formatWordOption(w) })));
 
   const retWordSel = document.getElementById("ret-word");
-  retWordSel.replaceChildren(...words.map((w) => el("option", { value: w, text: w })));
+  retWordSel.replaceChildren(...words.map((w) => el("option", { value: w, text: formatWordOption(w) })));
 
   const presetSel = document.getElementById("infer-preset");
   presetSel.replaceChildren(
     ...data.presets.map((p, idx) => el("option", { value: idx, text: p.title })),
   );
+  refreshTranslatedControls();
   if (data.presets.length > 0) applyPreset(0);
 }
 
@@ -752,8 +956,13 @@ async function ensureWordLoaded(word) {
 }
 
 function renderWordSpotlight(d) {
-  document.getElementById("spotlight-word").textContent = d.word;
+  const spotWord = document.getElementById("spotlight-word");
+  spotWord.replaceChildren(
+    document.createTextNode(d.word),
+    glossChip(d.word),
+  );
   document.getElementById("spotlight-definition").textContent = d.definition;
+  refreshEnWordPanel();
 
   const c = d.confusion;
   document.getElementById("spotlight-metrics").replaceChildren(
@@ -888,6 +1097,7 @@ async function loadUsages() {
             el("div", { class: "usage-head" }, [
               el("div", { class: "usage-meta" }, [
                 el("strong", { text: item.word }),
+                glossChip(item.word),
                 el("span", { class: "mono-text", text: item.sentence_id }),
                 el("span", { class: "badge", text: `${item.period_label} (${item.year || "—"})` }),
                 el("span", { class: "badge", text: `Fold ${item.outer_fold} · Group ${item.near_dup}` }),
@@ -907,6 +1117,7 @@ async function loadUsages() {
               ]),
             ]),
             txtNode,
+            buildEnGlossBar(item.word, item.label),
           ]);
         }),
       );
@@ -973,9 +1184,18 @@ function refreshInferenceStudioUI() {
   if (Number.isNaN(end)) end = 0;
 
   const wInfo = state.overview?.words?.find((w) => w.word === word);
-  document.getElementById("infer-word-def").textContent = wInfo
-    ? `${wInfo.word}: ${wInfo.definition} (trained cutoff ${fmtNum(wInfo.threshold, 4)})`
-    : "";
+  const gInfo = WORD_GLOSSES[word];
+  const defHost = document.getElementById("infer-word-def");
+  if (wInfo) {
+    defHost.replaceChildren(
+      document.createTextNode(`${wInfo.word}: ${wInfo.definition} (trained cutoff ${fmtNum(wInfo.threshold, 4)})`),
+      _langEN && gInfo
+        ? el("div", { class: "hint-text", style: "margin-top:4px", text: `EN ("${gInfo.en}"): ${gInfo.defEn}` })
+        : null,
+    );
+  } else {
+    defHost.textContent = "";
+  }
 
   const preview = document.getElementById("infer-preview");
   preview.replaceChildren();
@@ -1094,8 +1314,12 @@ async function runRetrieval(event) {
       }),
     });
     const header = el("div", { class: "definition-quote" }, [
-      el("strong", { text: `${res.system.toUpperCase()} (${res.mode}) · Word "${res.word}" · Rank Cutoff K <= ${res.cutoff}` }),
+      el("div", {}, [
+        el("strong", { text: `${res.system.toUpperCase()} (${res.mode}) · Word "${res.word}" · Rank Cutoff K <= ${res.cutoff}` }),
+        glossChip(res.word),
+      ]),
       el("div", { class: "hint-text", style: "margin-top:4px", text: `Query: ${res.definition}` }),
+      buildEnGlossBar(res.word),
     ]);
     const hits = res.hits.map((hit) =>
       el("div", { class: `usage-card ${hit.label_value === 1 ? "outcome-tp" : ""}` }, [
@@ -1111,6 +1335,7 @@ async function runRetrieval(event) {
           ]),
         ]),
         el("div", { class: "usage-text", text: hit.text }),
+        buildEnGlossBar(res.word, hit.label_value),
       ]),
     );
     host.replaceChildren(header, ...hits);
@@ -1214,6 +1439,7 @@ function bindEvents() {
 
 async function init() {
   initTheme();
+  initLang();
   bindEvents();
   try {
     const [health, overview] = await Promise.all([apiFetch("/api/health"), apiFetch("/api/overview")]);
