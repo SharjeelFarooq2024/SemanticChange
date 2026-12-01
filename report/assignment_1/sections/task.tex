@@ -1,4 +1,76 @@
-\subsection{Task understanding}
-The project targets SemEval-2027 Task 3: Semantic Change Across Multiple Time Periods. The current official development release is Swedish-only, and the objective is to build a reusable foundation for diachronic sense induction and temporal semantic-change analysis before implementing downstream baselines.
+Words change meaning: Swedish \word{fru} was once a title for upper-class married women and is now
+simply the ordinary word for \emph{wife}; \word{herre} once denoted a man of rank and privilege and today
+mostly means \emph{gentleman} or appears in the plural \word{herrar} (\emph{men's}, as in sport).
+Lexical semantic change (LSC) detection studies such shifts computationally
+\citep{tahmasebi2021survey}. Earlier shared tasks compared \emph{two} time periods and asked for a single
+change score per word \citep{schlechtweg-etal-2020-semeval}. SemEval-2027 Task~3
+\citep{semeval2027task3} moves to \emph{ten} periods and to the level of individual senses: systems must
+say \emph{which} senses a word has and \emph{how} their distribution evolves.
 
-The core supervised signal for the later system is not a standard single-label classification task. Instead, the project must handle unsupervised sense induction for Subtask 1 and binary hypothesis-driven usage detection for Subtask 2.
+\subsection{Black-box view: what is observed and what must be predicted}
+For each target word $w$ the task provides a set of dated usages
+$U_w=\{u_1,\dots,u_n\}$. A usage is a tuple $u=(s,\,w,\,[a,b),\,y,\,t)$ with a sentence $s$, the
+character offsets $[a,b)$ of the target occurrence, a part-of-speech tag, the publication year $y$, and the
+period label $t\in\{t_1,\dots,t_{10}\}$. Every usage was annotated by at least three annotators; the full
+benchmark contains about 120k annotations for Swedish, English, Italian, Spanish, Dutch and Russian
+\citep{semeval2027task3}. \Cref{tab:task} summarises the subtasks.
+
+\begin{table}[ht]
+\centering\small
+\caption{Formulation of the SemEval-2027 Task~3 subtasks \citep{semeval2027task3}.}
+\label{tab:task}
+\begin{tabular}{@{}p{2.6cm}p{3.0cm}p{3.4cm}p{2.0cm}p{3.6cm}@{}}
+\toprule
+Subtask & Input & Output & Type & Official metric \\
+\midrule
+1a Diachronic sense assignment & all usages of $w$ (no sense inventory) & one or more cluster IDs per usage & clustering (overlapping) & BCubed F1 per word, macro-averaged per language \\
+1b Sense dynamics & same as 1a & change score per word $\Rightarrow$ ranking of words & ranking & Spearman $\rho$ with gold ranking (gold from JSD between consecutive periods) \\
+2 Hypothesis-driven detection & usage $+$ a target-sense definition $d_w$ & $\hat{z}\in\{0,1\}$: does $u$ express $d_w$? & binary classification & F1 per word, averaged over words \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Subtask~1 is thus \emph{unsupervised} at the level of each word: cluster identities are arbitrary and
+only the grouping matters. Subtask~2 is a \emph{supervised-style} binary decision conditioned on a natural
+language definition, close in spirit to Word-in-Context classification
+\citep{pilehvar-camacho-collados-2019-wic}. Subtask~1b turns the induced senses into a word-level ranking.
+
+\paragraph{Scope of this report.} The organisers have released the Swedish development split (10 target
+words); test words for the six languages are not yet available. All analyses therefore use the Swedish
+development data. We address Subtask~1a and Subtask~2 with full baselines and give an exploratory
+Subtask~1b analysis. Because only ten words exist, every result here is an estimate on a very small
+sample of words, and we report uncertainty accordingly.
+
+\subsection{White-box view: what could determine the target}
+\begin{itemize}
+\item \textbf{Relevant cues.} The sense of a usage is determined by its \emph{context}: argument
+  structure (\word{dumpa} \emph{avfall} `dump waste' vs.\ \word{dumpa} \emph{en pojkvän} `dump a boyfriend'),
+  collocates (\word{sin fru}, \word{hans fru} `his wife'), morphology (\word{herrar} vs.\ \word{herre}), and
+  topic or register. Diachronic models must additionally relate these cues across periods.
+\item \textbf{Confounds.} Period is entangled with \emph{orthography} (the 1906 Swedish spelling reform:
+  \word{hvad}$\to$\word{vad}, \word{öfver}$\to$\word{över}), with \emph{digitisation quality} (OCR errors in
+  historical newspapers), with \emph{genre and source}, and with \emph{sampling}: four of the ten words are
+  only sampled after 2006 and one only before 1916 (\cref{sec:eda}). Any of these can create apparent
+  ``change'' that is not semantic.
+\item \textbf{Shortcuts.} The share of usages matching the Subtask~2 definition ranges from 5.8\% to
+  94.6\% across words (\cref{sec:dataset}); a classifier can score well on pooled metrics by recognising the
+  \emph{word} instead of the \emph{sense}. In clustering, skewed sense distributions make ``put everything
+  in one cluster'' a strong strategy under BCubed.
+\item \textbf{Annotation structure.} Usages may carry several senses (13.2\% do), sense inventories differ
+  per word (3--12 senses), and the Subtask~2 label is a projection of one Subtask~1 sense
+  (\cref{sec:dataset}).
+\end{itemize}
+
+\subsection{What makes the task difficult}
+(1) No sense inventory is given for Subtask~1, so the number of senses must be inferred per word.
+(2) Senses are fine-grained and highly imbalanced; rare senses (often the ones that \emph{emerge} or
+\emph{disappear}) carry the change signal but have very few examples. (3) Historical text differs from
+modern text in spelling, OCR noise and length, so representations may encode \emph{era} rather than
+\emph{meaning}. (4) Evaluation is per word with only tens of positive examples per word, which makes
+scores volatile. (5) Pretrained encoders are trained mostly on modern text.
+
+\paragraph{Contributions.} (i) A black-box and white-box task analysis; (ii) a selective EDA of six
+feature groups written as observation, interpretation and modelling implication; (iii) classical and
+frozen-encoder baselines for Subtasks~1a and~2; (iv) a re-implementation of the official metrics, with
+trivial baselines and bootstrap confidence intervals, which changes the conclusions that pooled metrics
+would suggest; and (v) an error analysis and a concrete plan for the final system.

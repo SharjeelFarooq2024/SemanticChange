@@ -1,36 +1,111 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
 \usepackage{graphicx}
-\usepackage{hyperref}
 \usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{enumitem}
 \usepackage{float}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
 
-\title{Semantic Change Across Multiple Time Periods: Assignment 1 Foundation}
-\author{Research project}
-\date{\today}
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% Observation -> Interpretation -> Modeling implication blocks (Section 4)
+\newcommand{\obs}[1]{\par\noindent\textbf{Observation.} #1}
+\newcommand{\interp}[1]{\par\noindent\textbf{Interpretation.} #1}
+\newcommand{\impl}[1]{\par\noindent\textbf{Modeling implication.} #1\par\medskip}
+\newcommand{\word}[1]{\textit{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{\textbf{Tracking Word Senses Across Ten Time Periods:\\
+Task Analysis, Selective EDA and Baselines for SemEval-2027 Task~3 (Swedish)}}
+
+\author{
+  Mohammad Asef\\ \small CMS ID: 534545
+  \and
+  Taimoor Ashraf\\ \small CMS ID: 521616
+  \and
+  Affan Ahmad\\ \small CMS ID: \todo{ID}
+  \and
+  Muhammad Sharjeel Farooq\\ \small CMS ID: 520464
+}
+\date{Assignment 1 --- Shared Task / Challenge Project\\ October 2026}
 
 \begin{document}
 \maketitle
 
-\section{Task Definition}
+\begin{abstract}
+\noindent
+SemEval-2027 Task~3 asks systems to follow the senses of a word across ten time periods,
+either by inducing senses without an inventory (Subtask~1) or by deciding whether a usage
+expresses a given definition (Subtask~2). We analyse the officially released Swedish development
+set (1{,}983 usages of 10 target words, 1880--2023), run a selective, question-driven EDA, and
+evaluate classical (TF-IDF, interpretable features) and pretrained (frozen XLM-R) baselines with the
+\emph{official} metrics: extended BCubed F1 for sense induction and F1 averaged over target words for
+hypothesis-driven detection. Three findings shape our next steps. (i) The data has a 90-year gap
+between 1915 and 2006, and orthography and digitisation noise sharply separate the two eras
+(71.4\% vs.\ 0.7\% of usages contain pre-reform spellings), so era is a strong confound for any change
+signal; frozen-encoder clusters indeed follow era more than sense. (ii) A trivial \emph{all-in-one-cluster}
+baseline (BCubed F1 $=0.756$) beats both clustering baselines ($0.538$ and $0.508$), because sense
+distributions are highly skewed. (iii) The model that ranks first on pooled macro-F1 in Subtask~2
+($0.816$) falls to $0.376$ on the official per-word F1, below every other non-trivial model except
+Complement Naive Bayes, because much of its pooled score comes from learning each word's base rate rather than the
+definition. We document these effects, their causes, and the
+methodological corrections planned for the final system.
+\end{abstract}
+
+\section{Introduction and Task Definition}\label{sec:intro}
 \input{sections/task}
 
-\section{Dataset}
-\input{sections/dataset}
-
-\section{Exploratory Data Analysis}
-\input{sections/eda}
-
-\section{Related Work}
+\section{Related Work}\label{sec:related}
 \input{sections/related_work}
 
+\section{Dataset}\label{sec:dataset}
+\input{sections/dataset}
+
+\section{Exploratory Data Analysis}\label{sec:eda}
+\input{sections/eda}
+
+\section{Feature Engineering}\label{sec:features}
+\input{sections/features}
+
+\section{Baseline Models}\label{sec:baselines}
 \input{sections/baselines}
 
-\section{Next Steps}
+\section{Evaluation Setup}\label{sec:evaluation}
+\input{sections/evaluation}
+
+\section{Results}\label{sec:results}
+\input{sections/results}
+
+\section{Error Analysis}\label{sec:errors}
+\input{sections/error_analysis}
+
+\section{Discussion}\label{sec:discussion}
+\input{sections/discussion}
+
+\section{Next Steps}\label{sec:next}
 \input{sections/next_steps}
 
-\bibliographystyle{plain}
+\section*{Reproducibility Statement}
+All numbers in this report are produced by scripts in the project repository. Baselines are trained by
+\texttt{src/baselines/*.py} (seed 42, configuration in \texttt{configs/baselines.yaml}); all official-metric
+scores, bootstrap intervals, dataset statistics and figures are recomputed from the saved predictions by
+\texttt{python -m src.report\_analysis}, which writes \texttt{results/report\_analysis.json} and the EDA PDF
+(\texttt{outputs/eda/eda\_report.pdf}). Raw data in \texttt{data/raw/} is never modified.
+
+\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}

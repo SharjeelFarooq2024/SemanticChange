@@ -1,0 +1,41 @@
+\paragraph{What the baselines tell us about the task.}
+Both subtasks have a strong \emph{trivial} solution under naive evaluation, and in both cases the official
+metric is designed to expose it, though in opposite ways. In Subtask~1a, skewed sense distributions make
+``one sense per word'' a strong answer, and BCubed rewards it (0.756). A clustering system is useful only
+when it beats this baseline, which our fixed-$k$ systems do not. In Subtask~2, the word prior makes
+``recognise the word'' a strong answer under pooled metrics. Per-word F1 removes that advantage, and the
+model ranking reverses. Our first contribution is therefore methodological: \emph{the evaluation choice,
+not the model choice, determined which baseline looked best}.
+
+\paragraph{Classical vs.\ pretrained.}
+Under the official Subtask~2 metric, frozen XLM-R + LR (0.482) is as good as the best classical model
+(ablated LR, 0.483) and better than the classical model that exploits word identity. Its advantage is
+concentrated on words whose sense depends on context rather than on collocates (\word{kvinna},
+\word{motiv}, \word{suga}). In Subtask~1a it is not better than TF-IDF (0.508 vs.\ 0.538), and its clusters
+are dominated by era (\cref{tab:era}). Both observations fit one explanation. A mean-pooled sentence
+vector carries useful contextual information for a supervised classifier, which can learn to ignore era.
+Unsupervised clustering cannot ignore it, so the largest source of variance, era, dominates the clusters.
+
+\paragraph{Exploratory vs.\ predictive evidence.}
+The EDA shows genuine change in the gold data: the disappearance of the upper-class sense of \word{herre}
+and of the professional-woman sense of \word{fröken}, and the convergence of \word{fru} on `wife'
+(\cref{fig:senses,fig:labelrate}). None of our systems \emph{recovers} these changes from raw text. Where
+induced clusters shift over time, \cref{tab:era} indicates that the shift mostly reflects era-specific
+surface form. We therefore make no claim of detected semantic change based on the baselines.
+
+\paragraph{Threats to validity.}
+\begin{itemize}
+\item \textbf{Ten words.} Every word-level average rests on ten values; Spearman $\rho$ over ten words is
+  barely interpretable, and per-word F1 for words with 2--5 test positives is unstable.
+\item \textbf{Split.} The Subtask~2 split is random within words; the official test uses unseen words and the
+  definition must then be used. Our scores are thus optimistic for word transfer.
+\item \textbf{Metric re-implementation.} BCubed and the 1b aggregation were re-implemented from the task
+  description and \citet{amigo2009bcubed}; small deviations from the official scorer are possible.
+\item \textbf{Target localisation.} Both the \texttt{target\_position} feature and the XLM-R window use string
+  search instead of the provided offsets, which fails for 23.0\% of usages.
+\item \textbf{Ablation coverage.} Target masking in the ablated model expands the lemma with suffix rules;
+  suppletive or irregular forms (e.g.\ strong-verb past tenses) may remain unmasked, so a small amount of
+  word identity may leak into the ablated model.
+\item \textbf{Corpus effects.} Historical and modern usages likely come from different sources and genres;
+  we cannot separate genre from era with the released metadata.
+\end{itemize}

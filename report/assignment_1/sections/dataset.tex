@@ -1,4 +1,74 @@
-\subsection{Dataset overview}
-The current development data contains Swedish usages sampled across multiple historical periods. The official dataset is not multilingual at this stage, and the synthetic English dataset is treated as auxiliary material rather than a substitute for the official evaluation set.
+\subsection{Files and splits}
+The Swedish development release contains four aligned files: \texttt{usages.jsonl} (text, target lemma,
+POS, character offsets, year, period), \texttt{subtask1.jsonl} (a \emph{list} of gold sense IDs per usage),
+\texttt{subtask2.jsonl} (a binary label per usage) and \texttt{definitions.jsonl} (one Swedish definition per
+word, the hypothesis for Subtask~2). All files join one-to-one on \texttt{sentence\_id}: 1{,}983 usages,
+0 unmatched records, 0 malformed labels. There is no official train/test split for development data; for
+supervised baselines we use a stratified 80/20 split (1{,}586/397 usages, seed~42), discussed critically
+in \cref{sec:evaluation}. The 40 Swedish test words and the other five languages are not yet released.
 
-This assignment focuses on dataset validation, schema checking, target-span quality inspection, temporal coverage analysis, and contextual embedding exploration.
+\subsection{Basic statistics and quality checks}
+\Cref{tab:dataset} lists the dataset-level checks required by the assignment; \cref{tab:words} gives the
+per-word view. All values are computed by \texttt{src/report\_analysis.py}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Dataset-level statistics and quality checks (Swedish development set).}
+\label{tab:dataset}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check & Value \\
+\midrule
+Usages / target words / periods & 1{,}983 / 10 / 10 \\
+Years covered & 1880--2023, with \textbf{no data between 1915 and 2006} \\
+Usages per era & 768 (1880--1915, 5 periods) / 1{,}215 (2006--2023, 5 periods) \\
+POS of targets & noun 1{,}462 \;/\; verb 423 \;/\; adjective 98 \\
+Subtask~2 labels & 0: 1{,}278 (64.4\%) \;/\; 1: 705 (35.6\%) \\
+Usages with $>1$ gold sense (Subtask~1) & 262 (13.2\%); at most 3 senses on one usage \\
+Missing values / empty texts & 0 / 0 \\
+Duplicate sentence IDs / duplicate texts of the same word & 0 / 5 \\
+Length in whitespace tokens: mean, median, min--max & 31.3, 27, 16--100 \\
+Very short ($<10$ tokens) / very long ($>80$ tokens) & 0 / 24 \\
+Target surface form identical to lemma & 46.4\% of usages \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Per-word statistics. \emph{Periods}: number of the ten periods in which the word is sampled;
+\emph{Senses}: distinct gold sense IDs; \emph{Multi}: share of usages with more than one gold sense;
+\emph{Dom.}: share of the most frequent sense; \emph{H}: sense entropy in bits; \emph{Pos.}: share of
+Subtask~2 label~1.}
+\label{tab:words}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Word (POS) & Usages & Periods & Senses & Multi & Dom. & $H$ & Pos. \\
+\midrule
+\word{dumpa} (V, `dump')            & 145 & 5 (modern) & 6  & 29.0\% & 0.72 & 1.30 & 31.0\% \\
+\word{exportera} (V, `export')      & 149 & 5 (modern) & 3  & 0.0\%  & 0.95 & 0.33 & 94.6\% \\
+\word{fru} (N, `wife; Mrs.')        & 274 & 10         & 5  & 28.8\% & 0.75 & 1.09 & 89.4\% \\
+\word{fröken} (N, `Miss; teacher')  & 174 & 10         & 4  & 4.0\%  & 0.81 & 0.87 & 5.8\% \\
+\word{förort} (N, `suburb')         & 150 & 5 (modern) & 3  & 52.7\% & 0.46 & 1.47 & 49.3\% \\
+\word{herre} (N, `lord; gentleman') & 283 & 10         & 8  & 14.8\% & 0.76 & 1.38 & 7.1\% \\
+\word{kvinna} (N, `woman')          & 290 & 10         & 5  & 2.1\%  & 0.77 & 0.88 & 22.8\% \\
+\word{motiv} (N, `motive; motif')   & 291 & 10         & 5  & 0.7\%  & 0.78 & 0.97 & 18.2\% \\
+\word{skär} (Adj, `pure; pink')   & 98  & 5 (historical) & 6 & 3.1\% & 0.53 & 1.81 & 27.6\% \\
+\word{suga} (V, `suck')             & 129 & 5 (modern) & 12 & 1.6\%  & 0.32 & 2.79 & 18.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How Subtask~2 relates to Subtask~1.}
+For every word, \emph{all} label-1 usages carry one specific gold sense ID and \emph{no} label-0 usage
+carries it (e.g.\ sense~5 for \word{fru}, sense~3 for \word{herre}). The Subtask~2 label is therefore
+exactly ``does the usage have sense $s^\ast_w$?'', where $s^\ast_w$ is the sense described by the
+definition. This has two consequences: Subtask~2 positives inherit the multi-sense annotation of
+Subtask~1, and a good sense-induction system could solve Subtask~2 by matching one induced cluster to the
+definition.
+
+\paragraph{Quality notes.} No usage is empty and lengths are within a plausible range, so no filtering
+is needed. The five duplicated texts are kept, since they are separate usages in the gold data, but they
+must not straddle a train/test split. Only 46.4\% of target spans equal the lemma; the rest are
+inflected (\word{kvinnor}, \word{herrarna}, \word{dumpade}), which matters for any method that locates the
+target by string matching instead of the provided offsets (\cref{sec:baselines}).

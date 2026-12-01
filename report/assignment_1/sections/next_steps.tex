@@ -1,43 +1,30 @@
-\subsection{Completed: Baseline Phase}
-
-Baseline~A (Classical ML) and Baseline~B (Frozen Pretrained Encoder) have been implemented
-and validated.  Seven classical models were trained for Subtask~2, and per-word TF-IDF
-KMeans clustering was performed for Subtask~1 across all 10~target words.  All preprocessing
-is modular, config-driven (\ texttt{configs/baselines.yaml}), and reused from the EDA pipeline
-without any raw-data modification.  Feature importances (LR coefficients, RF Gini scores)
-were inspected and connected back to EDA findings as required.
-
-Frozen XLM-R (mean-pooled, $\pm80$-character context window) is implemented under
-\texttt{src/baselines/pretrained\_subtask2.py} and \texttt{pretrained\_subtask1.py}
-and will be evaluated once model weights are fully cached locally.
-
-\subsection{Next Steps}
-
-The following phases are planned in order of dependency:
+The findings above translate into a concrete, ordered plan for the advanced system. Each item names the
+finding that motivates it.
 
 \begin{enumerate}
-  \item \textbf{Baseline~B evaluation.}
-    Run \texttt{python -m src.baselines.pretrained\_subtask2} and
-    \texttt{python -m src.baselines.pretrained\_subtask1} once the XLM-R weights
-    cache is complete.  Run \texttt{python -m src.baselines.evaluate} to regenerate
-    the comparison table with Baseline~B rows populated.
-
-  \item \textbf{Automatic cluster-count selection.}
-    Replace the fixed $k=3$ in Subtask~1 with silhouette-score-based
-    $k$-selection per target word, and report sensitivity to $k$.
-
-  \item \textbf{Fine-tuned encoder baseline.}
-    Fine-tune \texttt{xlm-roberta-base} on the training split for Subtask~2
-    using a standard sequence classification head.  Compare to frozen
-    Baseline~B to isolate the gain from parameter adaptation.
-
-  \item \textbf{Cross-lingual generalisation.}
-    Once additional language tracks are released, apply the same pipeline
-    to non-Swedish languages to assess cross-lingual transferability of
-    the feature design and model configurations.
-
-  \item \textbf{Threshold calibration and probability estimation.}
-    Calibrate classification thresholds using the development-set validation
-    split (Platt scaling or isotonic regression) to improve minority-class
-    recall for Subtask~2.
+\item \textbf{Evaluation first.} Validate our BCubed, per-word F1 and Spearman implementations against the
+  official Codabench scorer as soon as it is released. Integrate them into the baseline pipeline so that
+  every run writes official scores to \texttt{results/}. (\Cref{sec:evaluation}.)
+\item \textbf{Word-held-out protocol for Subtask~2.} Replace the random split with leave-one-word-out /
+  \texttt{GroupKFold} grouped by lemma. This reproduces the unseen-word condition of the test set and removes
+  the word-prior shortcut by construction. (G3, \cref{tab:s2}.)
+\item \textbf{Use the definition.} Turn Subtask~2 into a usage--definition matching problem: encode the
+  usage with the target marked and the definition text, and score their compatibility with a cross- or
+  bi-encoder (XL-LEXEME-style, \citealp{cassotti-etal-2023-xl}), first frozen, then fine-tuned with
+  word-grouped cross-validation. (\Cref{sec:features}, error categories 2--4.)
+\item \textbf{Target-token representations from gold offsets.} Replace sentence-window mean pooling with the
+  contextual embedding of the target's subword tokens located via $[a,b)$. Lemmatise with Stanza where other
+  occurrences must be found. (G6, \cref{sec:errors}.)
+\item \textbf{Label-free choice of the number of senses.} Remove the gold-based $k$ selection. Choose $k\in\{1,\dots,8\}$
+  per word by silhouette \citep{rousseeuw1987silhouettes} with a cutoff for $k=1$, or use clustering without
+  a fixed $k$ (agglomerative with a distance threshold, affinity propagation, HDBSCAN). Tune the single global
+  threshold by word-grouped cross-validation on the development words. A good system must beat
+  all-in-one on BCubed. (G2, \cref{tab:s1}.)
+\item \textbf{Era de-confounding.} Normalise pre-1906 spelling, and monitor NMI(cluster, era) against
+  NMI(sense, era) as a standard diagnostic; consider soft assignments (GMM with a probability threshold) for
+  multi-sense usages. (G5, \cref{tab:era}.)
+\item \textbf{Subtask~1b.} Compute change from the improved clusters, with smoothing or minimum-count
+  safeguards for small periods, and report $\rho$ with bootstrap intervals over words. (G1, G2.)
+\item \textbf{Other languages.} Run the same pipeline on the English, Italian, Spanish, Dutch and Russian data
+  when released, checking language-specific traps (pre-1918 Russian orthography, Dutch and Swedish compounds).
 \end{enumerate}

@@ -1,0 +1,90 @@
+We analyse errors along the confounds identified in the EDA (era, word prior, morphology) and then inspect
+individual misclassified usages. The examples below are taken verbatim from the held-out portion (OCR errors
+included) and are cut to the relevant part of the sentence.
+
+\subsection{Do clusters follow era instead of sense?}
+For the five words sampled in both eras we compare, on single-sense usages, the normalised mutual
+information (NMI) of the induced clusters with the era and with the gold sense (\cref{tab:era}).
+
+\begin{table}[ht]
+\centering\small
+\caption{NMI between induced clusters and era vs.\ gold sense (single-sense usages of words attested in both
+eras). The last column is the NMI between gold sense and era, i.e.\ how much genuine change there is.}
+\label{tab:era}
+\begin{tabular}{@{}l cc cc c@{}}
+\toprule
+& \multicolumn{2}{c}{TF-IDF $k$-means (A)} & \multicolumn{2}{c}{XLM-R $k$-means (B)} & Gold sense \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Word & NMI(cl., era) & NMI(cl., sense) & NMI(cl., era) & NMI(cl., sense) & vs.\ era \\
+\midrule
+\word{fru}    & .184 & .096 & .558 & .202 & .335 \\
+\word{fröken} & .173 & .065 & .351 & .182 & .184 \\
+\word{herre}  & .067 & .066 & .583 & .224 & .177 \\
+\word{kvinna} & .114 & .039 & .454 & .050 & .034 \\
+\word{motiv}  & .180 & .051 & .560 & .255 & .108 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\obs{For every word, XLM-R clusters share 1.9--9 times more information with the era than with the sense
+(e.g.\ \word{kvinna}: 0.454 vs.\ 0.050), and more with the era than the gold senses themselves do (0.034).
+TF-IDF clusters are weaker on both counts but also lean towards era.}
+\interp{The frozen encoder separates 1880--1915 text from 2006--2023 text. This is consistent with G5
+(orthography, OCR noise) and G4 (length): a mean-pooled sentence vector is dominated by surface form and
+topic, not by the target's sense. Clusters built on such vectors would produce \emph{spurious change}: the
+historical and modern usages of the same sense fall into different clusters, which inflates JSD across the
+1915$\to$2006 boundary. This also explains why the cluster-based change ranking is unrelated to the gold ranking
+(\cref{sec:results}).}
+\impl{Before clustering: normalise spelling, represent the \emph{target token} (from offsets) rather than
+the sentence, and test for era leakage by checking NMI(cluster, era) against NMI(sense, era) as a routine
+diagnostic.}
+
+\subsection{Subtask~2: error categories}
+\paragraph{(1) Word prior instead of sense.} The EDA-feature LR predicts label~0 for every \word{suga} test
+usage (F1 = 0) and label~1 for \emph{every} \word{fru} test usage (53 of 53, of which 50 are gold~1). Its three
+\word{fru} errors are therefore exactly the negatives, here the \emph{title} uses, which do not match the definition `maka, hustru' (wife):
+\begin{quote}\small
+\word{\dots och det är \textbf{fru} Birgitta, om hvilken bär är fråga} (1888--1891, gold 0; all three inspected models predict 1)
+\end{quote}
+Here \word{fru} is an honorific (Saint Birgitta), a sense that has largely disappeared. The prior learned from
+modern data, where 98\% of usages mean `wife', is wrong for exactly the historical usages where change
+happened.
+
+\paragraph{(2) Genericity, not lexical context.} The \word{kvinna} definition targets the \emph{generic}
+use (`women as a group in a country or community'). The models fail on both sides:
+\begin{quote}\small
+\word{\dots en trolig orsak kan vara att \textbf{kvinnor} väljer att skaffa barn när de är lite äldre} (2014--2015, gold 1; all predict 0)\\
+\word{En 40-årig \textbf{kvinna} från Göteborg åtalas för att ha hotat konstnären} (2010--2011, gold 0; XLM-R predicts 1)
+\end{quote}
+Generic versus specific reference is signalled by determiners, number and clause type, not by topical
+words. Bag-of-words and mean-pooled sentence vectors do not capture it.
+
+\paragraph{(3) Literal versus extended meaning.} For \word{suga} the definition is the literal `draw liquid
+into the mouth'. XLM-R and the ablated model correctly accept \word{suger blod} (`sucks blood', gold 1) but
+also accept the extended sense in \word{\dots suger fibern upp oljan} (`the fibre soaks up the oil', gold 0), and
+XLM-R also accepts the metaphor \word{korruptionen \dots\ suger upp de knappa resurserna} (gold 0). The shared collocate
+\word{suga upp} cuts across senses, so lexical overlap misleads.
+
+\paragraph{(4) Fine-grained or emerging senses.} For \word{fröken} the definition is `a working woman,
+especially in a school, shop, post office or bank'. The modern child-language use `the teacher' is a
+\emph{different} gold sense:
+\begin{quote}\small
+\word{\dots och \textbf{fröken} tyckte inte att påläggen verkade så hälsosamma} (2006--2007, gold 0; XLM-R predicts 1)
+\end{quote}
+The model's error is semantically reasonable: a teacher is a working woman in a school. The example shows
+how closely related the senses being distinguished are, and that the emergence of a new, related sense is
+exactly what the task asks systems to separate. Similarly for \word{dumpa}, \word{dumpa muddermassor i
+Kögebukten} (gold 1, `lower down') and \word{dumpa avloppsvatten i Östersjön} (gold 0) differ in a way that
+requires knowledge of the annotation guidelines more than of the context.
+
+\paragraph{(5) Historical noise.} Eight of the nine XLM-R + LR false positives for \word{herre} are
+historical, many of them OCR-damaged (e.g.\ \word{m\&ladt eller förgyldt \dots\ i hufvudet på den \textbf{herre}, mod
+hvilken hon önskar dansa}). Inflected forms are also involved (\word{herrar K.}), whose context window falls
+back to the full sentence (\cref{sec:features}).
+
+\subsection{Per-era performance}
+Averaged per-word F1 restricted to historical test usages vs.\ modern test usages is 0.430 vs.\ 0.416 for
+XLM-R + LR, 0.322 vs.\ 0.321 for the EDA-feature LR, 0.376 vs.\ 0.453 for the ablated LR, and 0.373 vs.\ 0.419
+for TF-IDF + LR. The historical subset contains only six words and few positives, so these differences lie
+within the noise level of \cref{tab:s2}. We do not see evidence of a large historical penalty in Subtask~2,
+but our test set is too small to rule out a moderate one.

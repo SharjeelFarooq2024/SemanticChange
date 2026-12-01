@@ -1,0 +1,69 @@
+\subsection{Official metrics}
+The official Codabench scorer \citep{codabench2027task3} is not yet public. We therefore re-implemented the metrics from the task
+definition \citep{semeval2027task3} and the cited metric literature (\texttt{src/report\_analysis.py}, with unit
+checks: a perfect clustering scores 1, singletons score precision 1). These implementations must be checked
+against the official scorer once it is released.
+
+\paragraph{Subtask~1a: extended BCubed F1.} For a word with usages $e\in U_w$, let $L(e)$ be the set of
+gold senses and $C(e)$ the set of predicted clusters of $e$. Following \citet{amigo2009bcubed}, the
+\emph{multiplicity} precision and recall of a pair $(e,e')$ are
+\begin{equation}
+P(e,e')=\frac{\min\bigl(|C(e)\cap C(e')|,\;|L(e)\cap L(e')|\bigr)}{|C(e)\cap C(e')|},\qquad
+R(e,e')=\frac{\min\bigl(|C(e)\cap C(e')|,\;|L(e)\cap L(e')|\bigr)}{|L(e)\cap L(e')|},
+\end{equation}
+defined when the denominators are non-zero. Item precision averages $P(e,\cdot)$ over all $e'$ that share
+a cluster with $e$ (including $e$ itself); item recall averages $R(e,\cdot)$ over all $e'$ that share a gold
+sense with $e$. Word-level precision and recall are averages over items, and
+\begin{equation}
+F_w=\frac{2\,P_w R_w}{P_w+R_w},\qquad \text{BCubed-F1}=\frac{1}{|W|}\sum_{w\in W}F_w .
+\end{equation}
+\emph{What it rewards and penalises.} Precision falls when a cluster mixes senses; recall falls when one
+sense is split over clusters. Because the score is computed from each \emph{item's} point of view, large
+senses dominate: with a dominant sense covering 75\% of usages, merging everything already gives high
+recall and fairly high precision. This is why the all-in-one baseline is strong on skewed words and why it
+must always be reported. Multi-sense usages are handled natively; we do \emph{not} drop them (unlike the
+ARI/NMI analysis in an earlier repository version). Macro-averaging over words gives each word the same
+weight regardless of its number of usages.
+
+\paragraph{Subtask~1b: change ranking.} For word $w$ and period $t$, let $p_{w,t}$ be the distribution of
+(gold or induced) senses; a usage with $k$ senses contributes $1/k$ to each. The gold change score is based
+on the Jensen--Shannon divergence between consecutive periods,
+\begin{equation}
+\mathrm{JSD}(p\,\|\,q)=\tfrac12\,\mathrm{KL}(p\,\|\,m)+\tfrac12\,\mathrm{KL}(q\,\|\,m),\quad m=\tfrac12(p+q),
+\qquad c_w=\frac{1}{|T_w|-1}\sum_{i=1}^{|T_w|-1}\mathrm{JSD}\bigl(p_{w,t_i}\,\|\,p_{w,t_{i+1}}\bigr),
+\end{equation}
+over the $|T_w|$ periods in which $w$ is attested (base-2 logarithm, so $0\le\mathrm{JSD}\le 1$). Systems are
+scored with Spearman's $\rho$ between predicted and gold rankings. The exact aggregation over period pairs is
+not yet published; the mean is our assumption, and our 1b numbers are exploratory. With ten words, $\rho$ has
+a very wide sampling distribution (with $n=10$, $|\rho|$ must exceed roughly 0.65 to be significant at
+the 5\% level).
+
+\paragraph{Subtask~2: F1 per word, averaged.} For each word, F1 of the positive class,
+$F1_w = 2\,\mathrm{TP}_w/(2\,\mathrm{TP}_w+\mathrm{FP}_w+\mathrm{FN}_w)$, and the score is
+$\frac{1}{|W|}\sum_w F1_w$. Two properties matter. (i) Per-word computation removes the between-word
+base-rate shortcut: predicting ``1'' for all of \word{exportera} gives no credit on \word{fröken}. (ii) Only
+the positive class counts, so a word with few positives can contribute 0 or 1 depending on a handful of
+decisions, and a word with no predicted and no gold positives in an evaluation sample scores 0. The
+metric therefore rewards detecting the \emph{target sense} in every word, including rare ones, and is
+volatile when positives are few.
+
+\subsection{Secondary metrics}
+For comparability with the earlier repository analysis we also report \emph{pooled macro-F1} (mean of the
+F1 of classes 0 and 1 over all test usages). It is \emph{not} the official metric: it pools words, so the
+word prior inflates it, and it rewards the negative class. Balanced accuracy and per-period breakdowns
+are in the repository tables.
+
+\subsection{Evaluation protocol and its limitations}
+\begin{itemize}
+\item \textbf{Subtask~1a} is unsupervised: each method is run on all usages of each word and scored
+  against all gold labels. No labels are used for fitting, and $k$ is fixed, so no tuning leakage occurs.
+\item \textbf{Subtask~2} uses one stratified random 80/20 split (397 test usages). Test usages therefore
+  belong to words that were also seen in training. This measures \emph{within-word} generalisation, while the
+  official test set contains \emph{unseen} words. Results are thus optimistic about word transfer and must be
+  read as development diagnostics. A lemma-grouped protocol (leave-one-word-out) is planned
+  (\cref{sec:next}).
+\item \textbf{Uncertainty.} We give 95\% percentile bootstrap intervals (1{,}000 resamples of the test
+  usages, seed~42; the same resamples for every model).
+\item The test portion contains few positives for some words (\word{fröken} 2 of 27, \word{herre} 4 of 57,
+  \word{skär} 5 of 19), so their per-word F1 values rest on a handful of decisions.
+\end{itemize}

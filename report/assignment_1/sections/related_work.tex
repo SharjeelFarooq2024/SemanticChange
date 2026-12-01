@@ -1,2 +1,59 @@
-\subsection{Related work}
-The eventual report will summarize the relevant literature on lexical semantic change detection, contextualized embeddings for diachronic semantics, word sense induction, clustering contextualized representations, and definition-based sense detection, while explicitly distinguishing official task metrics from auxiliary exploratory analyses.
+We organise the literature by the aspects the assignment asks us to focus on: formulation, data,
+representations, evaluation and limitations. No organiser system paper for the 2027 edition exists yet;
+we therefore read the task description \citep{semeval2027task3} together with the organisers' own recent
+work that the task page lists as background
+\citep{tahmasebi2021survey,periti-tahmasebi-2024-systematic,cassotti-etal-2023-xl,periti2024llmsurvey}.
+
+\paragraph{Task formulation: from two periods and one score to many periods and senses.}
+SemEval-2020 Task~1 \citep{schlechtweg-etal-2020-semeval} defined LSC as \emph{binary change} and
+\emph{graded change ranking} between two corpora (C1, C2) in English, German, Latin and Swedish, evaluated
+with accuracy and Spearman's $\rho$. Gold change was derived from annotated \emph{word usage graphs}: pairs
+of usages were rated for relatedness, graphs were clustered into senses, and change was measured as
+Jensen--Shannon divergence (JSD) between the sense distributions of the two periods. The released DWUG
+resource \citep{schlechtweg-etal-2021-dwug} documents this procedure and shows that sense clusters, not
+only scores, can be made public. SemEval-2027 Task~3 keeps the JSD-based notion of graded change but
+(i) extends it to ten periods and consecutive-period comparisons, (ii) asks systems to output the senses
+themselves (Subtask~1a), and (iii) adds definition-conditioned detection (Subtask~2). \emph{Implication for
+us:} change must be explained through sense distributions, so a system that produces only a word-level
+score is insufficient.
+
+\paragraph{Representations: from type embeddings to contextual usage embeddings.}
+\citet{hamilton-etal-2016-diachronic} trained separate static embeddings per decade and aligned them,
+measuring change as the displacement of a word's single vector. Static vectors conflate senses, which
+makes them unsuitable for a sense-level task. \citet{giulianelli-etal-2020-analysing} instead embedded
+every usage with BERT \citep{devlin-etal-2019-bert}, clustered the usage vectors with $k$-means
+(choosing $k$ by silhouette, \citealp{rousseeuw1987silhouettes}) into \emph{usage types}, and measured change
+through the JSD of cluster distributions over time, which is precisely the Subtask~1a$\to$1b pipeline.
+They also observed that clusters can capture syntactic or topical rather than semantic distinctions, a
+limitation we observe too (\cref{sec:errors}). \citet{periti-etal-2022-done} address many time steps
+incrementally, updating clusters period by period rather than re-clustering from scratch, which is relevant
+for ten periods.
+
+\paragraph{Which embeddings and which comparison functions work.}
+\citet{periti-tahmasebi-2024-systematic} systematically compare contextualised models, layers, and
+form- versus sense-based change measures across languages. Two points matter directly for our design:
+no single model or measure is best for every language, so choices must be validated per language; and, as in
+most of this literature, the contextual embedding of the \emph{target token} (not a mean over the whole
+sentence) is the input to the change measures. Our frozen baseline departs from the latter
+(\cref{sec:baselines}) and we treat this as a known weakness.
+
+\paragraph{Supervised Word-in-Context models.}
+WiC \citep{pilehvar-camacho-collados-2019-wic} frames sense comparison as a binary decision on two usages.
+XL-LEXEME \citep{cassotti-etal-2023-xl}, by some of the 2027 organisers, fine-tunes a cross-lingual
+bi-encoder (on XLM-R, \citealp{conneau-etal-2020-xlmr}) on WiC-style data with the target marked in context,
+and reports strong LSC results across languages. The same model fits Subtask~2 naturally (usage
+vs.\ definition) and gives pairwise similarities for clustering in Subtask~1a. \citet{periti2024llmsurvey}
+survey how contextualised language models, including large ones, are applied to LSC and discuss the open
+challenges in evaluating them; we use the survey as a map of candidate methods for the advanced system.
+
+\paragraph{Evaluation of clusterings.}
+\citet{amigo2009bcubed} compare extrinsic clustering metrics against formal constraints (homogeneity,
+completeness, rag bag, size versus quantity) and show that BCubed is the only family satisfying all of them;
+they also define \emph{extended} BCubed for overlapping clusters, which the task needs because usages can
+have several senses. We use this definition (\cref{sec:evaluation}).
+
+\paragraph{Limitations noted in the literature and relevant here.}
+Benchmarks contain few target words, so rankings are unstable \citep{schlechtweg-etal-2020-semeval};
+historical corpora are noisy and differ in genre from modern ones \citep{tahmasebi2021survey}; and
+clusters of contextual embeddings often follow form, syntax or topic \citep{giulianelli-etal-2020-analysing}.
+These three limitations reappear in our EDA and error analysis.

@@ -1,4 +1,159 @@
-\subsection{Exploratory data analysis}
-The EDA pipeline aggregates dataset quality checks, target-word imbalance, temporal coverage, lexical structure, and contextual embedding evidence. The emphasis is on reproducible analysis that can later support classical ML baselines and pretrained contextual baselines without relying on brittle assumptions.
+The EDA is deliberately selective. Beyond the basic checks of \cref{sec:dataset} we study six feature
+groups, each chosen because it answers a question about the task or about likely model behaviour
+(\cref{tab:eda-groups}). Every finding is stated as \emph{observation} $\rightarrow$ \emph{interpretation}
+$\rightarrow$ \emph{modelling implication}. The figures below are also collected, without captions, in the
+single EDA PDF (\texttt{outputs/eda/eda\_report.pdf}) required by the assignment.
 
-Figures and tables are generated under the project output directory and then combined into a single PDF report.
+\begin{table}[ht]
+\centering\small
+\caption{Selected EDA feature groups and the question each one answers.}
+\label{tab:eda-groups}
+\begin{tabular}{@{}p{0.5cm}p{4.2cm}p{5.0cm}p{5.0cm}@{}}
+\toprule
+\# & Feature group & Measures & Question \\
+\midrule
+G1 & Temporal coverage & usages per word $\times$ period & Can change be observed for every word over all ten periods? \\
+G2 & Sense inventory and dynamics & distinct senses, multi-sense rate, entropy, sense shares per period & How many senses must be induced, how skewed are they, and do they move? \\
+G3 & Label prevalence & share of label~1 per word and period & Can Subtask~2 be solved by knowing the word or the period? \\
+G4 & Length / structure & tokens per usage by era & Do historical and modern usages differ in form? \\
+G5 & Orthography and digitisation & pre-1906 spellings, OCR-noise tokens & Does surface form reveal the era? \\
+G6 & Target position and morphology & relative offset, surface form vs.\ lemma & Are there positional or morphological shortcuts? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{G1 --- Temporal coverage}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{eda_coverage_heatmap}
+\caption{Usages per target word and period. A dash marks a period in which the word was not sampled.}
+\label{fig:coverage}
+\end{figure}
+\obs{Only five words (\word{fru}, \word{fröken}, \word{herre}, \word{kvinna}, \word{motiv}) are sampled
+in all ten periods (\cref{fig:coverage}). \word{dumpa}, \word{exportera}, \word{förort} and \word{suga} occur
+only in 2006--2023 and \word{skär} only in 1880--1915. The ten periods are two blocks of five, separated by
+a 90-year gap (1915$\to$2006). Most cells hold 23--30 usages, but \word{fröken} drops to 4--9 usages in four
+modern periods.}
+\interp{The period layout means that ``consecutive periods'' include one comparison across 90 years, so
+much of the measurable change for long-lived words will be concentrated at that boundary. Words sampled in
+only one era can show only within-era change. Cells with four usages give unreliable sense proportions.}
+\impl{Change scores (Subtask~1b) should be read per word with the number of usages per period in mind,
+and we report results separately for the two eras. Period must never be used as a proxy for sense; any
+split or cross-validation must keep this coverage pattern in mind.}
+
+\subsection*{G2 --- Sense inventory and sense dynamics}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{eda_sense_distribution}
+\caption{Gold sense distribution per period for each word (the three most frequent senses and the rest;
+multi-sense usages contribute $1/k$ to each of their $k$ senses).}
+\label{fig:senses}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{eda_sense_inventory}
+\caption{Number of distinct gold senses (left) and share of usages annotated with more than one sense (right).}
+\label{fig:inventory}
+\end{figure}
+\obs{Words have 3 to 12 senses (\cref{fig:inventory}, \cref{tab:words}), but one sense usually dominates:
+the most frequent sense covers 72--95\% of usages for seven words, while \word{suga} (12 senses, entropy
+2.79 bits), \word{förort} (0.46) and \word{skär} (0.53) are spread out. Multi-sense annotation is concentrated in
+\word{förort} (52.7\%), \word{dumpa} (29.0\%) and \word{fru} (28.8\%). \Cref{fig:senses} shows visible
+movement for several words: for \word{herre}, a single sense takes over almost completely after 2006;
+for \word{fru}, the dominant sense grows from about half of the usages in the 1880s to nearly all of them
+today; for \word{fröken}, a second sense gains ground in the modern periods.}
+\interp{The skew means that a clustering that puts all usages of a word together is ``mostly right''
+for most words, which BCubed rewards (\cref{sec:evaluation}). The number of senses is clearly word-specific,
+so a fixed $k$ is unjustified. The visible shifts for \word{fru}, \word{herre} and \word{fröken} match known
+social and lexical history (titles and class-marked nouns becoming neutral or obsolete), which is the
+phenomenon the task targets. Multi-sense usages are frequent enough that a hard-assignment clusterer
+loses recall on exactly the words where senses overlap.}
+\impl{(i) Report the trivial all-in-one-cluster baseline for every word; (ii) select the number of senses
+per word without using gold labels (silhouette, distance threshold, or graph clustering); (iii) consider soft
+or overlapping assignment (e.g.\ a GMM with a probability threshold) for words with many multi-sense usages;
+(iv) for Subtask~1b, note that JSD estimated from about 25 usages over 6--12 senses is biased upward by
+sampling noise. Indeed, the two words with the highest gold change score in our recomputation
+(\word{suga} 0.174, \word{skär} 0.171) are the two with the highest sense entropy.}
+
+\subsection*{G3 --- Label prevalence by word and period (Subtask~2)}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{eda_label_rate_heatmap}
+\caption{Share of usages labelled~1 (expressing the given definition) per word and period.}
+\label{fig:labelrate}
+\end{figure}
+\obs{The positive rate ranges from 5.8\% (\word{fröken}) to 94.6\% (\word{exportera}). Within words it moves
+with time (\cref{fig:labelrate}): \word{fru} rises from 79.0\% in 1880--1915 to 98.0\% in 2006--2023;
+\word{herre} falls from 14.9\% to 0\%, \word{fröken} from 7.9\% to 0\%, \word{motiv} from 28.3\% to 8.2\% and
+\word{kvinna} from 30.0\% to 16.0\%. Among modern-only words, \word{suga} drops from about 0.3 to 0.04 in the
+last two periods.}
+\interp{Two signals are mixed here. The temporal movement is \emph{genuine semantic change}: the
+upper-class sense of \word{herre} and the professional-woman sense of \word{fröken} disappear, and
+\word{fru} converges on `wife'. But the between-word differences give a \emph{shortcut}: a classifier that
+recognises the word and predicts its majority label achieves high pooled accuracy without reading the
+definition.}
+\impl{Pooled metrics will overstate Subtask~2 performance; the official per-word F1 removes the
+between-word shortcut and must be the primary metric. Word identity should be ablated, and the final
+evaluation should hold out entire words (as the test set will). Words with almost no positives
+(\word{fröken}, \word{herre}) will dominate the variance of the averaged F1.}
+
+\subsection*{G4 --- Length and structure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\linewidth]{eda_length_by_era}
+\caption{Distribution of usage length (whitespace tokens) in the historical and modern eras.}
+\label{fig:length}
+\end{figure}
+\obs{Historical usages are longer (mean 37.8, median 33 tokens) than modern ones (mean 27.2, median 26);
+all 24 usages above 80 tokens are historical, and the shortest usage in both eras has 16 tokens
+(\cref{fig:length}).}
+\interp{Length reflects how sentences were segmented from scanned newspapers and older writing style,
+not meaning. Since several words occur in only one era, length also correlates with word identity.}
+\impl{Length is included in the classical feature set only as a control; a high weight on it would signal
+an era or word shortcut. Encoders with a 512-token limit are not affected, but mean-pooled sentence
+embeddings are diluted more for long historical sentences.}
+
+\subsection*{G5 --- Orthography and digitisation noise}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{eda_orthography_noise}
+\caption{Share of usages per period that contain at least one pre-1906 spelling (\word{hv-}, \word{-fv-},
+word-final \word{-dt}, \word{qv-}, \word{af}) or at least one OCR-noise token (letters mixed with digits, stray symbols).}
+\label{fig:ortho}
+\end{figure}
+\obs{71.4\% of historical usages contain a pre-1906 spelling form (e.g.\ \word{hvad},
+\word{godt}) against 0.7\% of modern usages; 15.8\% of historical usages contain an OCR-noise token (e.g.\
+\word{sorn} for \word{som}, \word{mordeHglarnes4}) against 0.6\% of modern ones (\cref{fig:ortho}). Even
+the 1912--1915 period, after the 1906 reform, still shows old spellings in about two thirds of usages.}
+\interp{Surface form identifies the era almost perfectly. Character n-gram features and subword
+tokenisers will therefore encode era. Clusters may split historical from modern usages of the \emph{same}
+sense, which would appear as spurious ``change''. The reform also took time to spread, so spelling is not a
+clean date marker either.}
+\impl{Normalise historical spelling (rule-based \word{hv}$\to$\word{v}, \word{fv}$\to$\word{v},
+\word{dt}$\to$\word{t}) before feature extraction in the final system, and check whether clusters align
+with era rather than sense (\cref{sec:errors}). Lemmatisation must be robust to old forms.}
+
+\subsection*{G6 --- Target position and morphology}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\linewidth]{eda_target_position}
+\caption{Relative position of the target word (start offset divided by usage length), by Subtask~2 label.}
+\label{fig:position}
+\end{figure}
+\obs{The target is spread over the whole sentence for both labels; the median relative position is 0.45
+for label~0 and 0.52 for label~1 (\cref{fig:position}). Only 46.4\% of target spans equal the lemma, and in 23.0\% of usages the
+lemma string does not occur in the sentence at all (84.1\% for \word{herre}, e.g.\ \word{herrar}).}
+\interp{Position carries little direct semantic information. However, the classical feature
+\texttt{target\_position} is computed by string-searching the lemma, which returns $-1$ whenever the
+inflected form does not contain the lemma (e.g.\ \word{herrar} for \word{herre}). It then encodes
+\emph{morphology}, and inflected forms correlate with particular senses: for \word{herre}, all 52 usages of the
+genitive plural \word{herrarnas} are label~0.}
+\impl{Use the gold offsets $[a,b)$ to locate the target, as the organisers provide them. Treat any
+importance of \texttt{target\_position} as a morphological, not positional, effect
+(\cref{sec:baselines}).}
+
+\paragraph{Lexical-richness features.}
+The repository also computes type--token ratio, average token length, stop-word ratio and punctuation
+density per usage (\texttt{outputs/eda/figures/05\_lexical\_characteristics.png}). Their distributions
+overlap strongly across words. Raw TTR is length-sensitive (\cref{fig:length}), so we keep these only as
+control features in Baseline~A and do not interpret them further.

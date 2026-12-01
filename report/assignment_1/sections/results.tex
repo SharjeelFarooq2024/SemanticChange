@@ -1,0 +1,121 @@
+All numbers in this section are read from \texttt{results/report\_analysis.json}, which is recomputed from the
+saved predictions and cluster assignments of the baseline runs.
+
+\subsection{Subtask~1a: sense induction}
+\begin{table}[ht]
+\centering\small
+\caption{Subtask~1a, extended BCubed precision (P), recall (R) and F1 per word. Systems: TF-IDF $k$-means
+(Baseline~A) and frozen XLM-R $k$-means (Baseline~B), both $k=3$; all-in-one and one-per-usage are trivial
+baselines. Best non-trivial F1 per word in bold. Last row: macro-average over the ten words.}
+\label{tab:s1}
+\begin{tabular}{@{}l ccc ccc c c@{}}
+\toprule
+& \multicolumn{3}{c}{TF-IDF $k$-means (A)} & \multicolumn{3}{c}{XLM-R $k$-means (B)} & All-in-one & One-per-usage \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Word & P & R & F1 & P & R & F1 & F1 & F1 \\
+\midrule
+\word{dumpa}     & .774 & .360 & \textbf{.491} & .776 & .350 & .483 & .849 & .058 \\
+\word{exportera} & .901 & .434 & \textbf{.586} & .899 & .359 & .513 & .946 & .040 \\
+\word{fru}       & .849 & .556 & \textbf{.672} & .874 & .429 & .576 & .896 & .020 \\
+\word{fröken}    & .712 & .561 & \textbf{.627} & .748 & .434 & .549 & .819 & .036 \\
+\word{förort}    & .725 & .330 & .454 & .814 & .342 & \textbf{.481} & .804 & .015 \\
+\word{herre}     & .708 & .618 & \textbf{.660} & .752 & .465 & .574 & .815 & .034 \\
+\word{kvinna}    & .666 & .396 & \textbf{.497} & .672 & .366 & .474 & .787 & .024 \\
+\word{motiv}     & .662 & .599 & \textbf{.629} & .780 & .500 & .609 & .782 & .029 \\
+\word{skär}      & .388 & .596 & .470 & .446 & .530 & \textbf{.485} & .545 & .108 \\
+\word{suga}      & .211 & .505 & .297 & .246 & .518 & \textbf{.334} & .320 & .160 \\
+\midrule
+Macro-average    & .659 & .496 & \textbf{.538} & .701 & .429 & .508 & \textbf{.756} & .052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{res_bcubed_per_word}
+\caption{Subtask~1a BCubed F1 per word for both baselines and both trivial baselines.}
+\label{fig:bcubed}
+\end{figure}
+
+\Cref{tab:s1,fig:bcubed} show the central Subtask~1a result: \textbf{neither baseline beats the
+all-in-one-cluster baseline on any word except \word{suga}}, and on average both lose by more than 20 F1 points (0.538 and 0.508
+vs.\ 0.756). Both systems are slightly \emph{more precise} than all-in-one (0.659 and 0.701 vs.\ 0.646 macro
+precision; not in the table), so their clusters are a little purer than the word as a whole, but recall collapses
+(0.496 and 0.429 vs.\ 0.981) because $k=3$ splits the dominant sense across clusters. XLM-R clusters are purer
+than TF-IDF clusters (precision 0.701 vs.\ 0.659) but fragment senses more (recall 0.429 vs.\ 0.496). The gap to
+all-in-one is smallest for the high-entropy words \word{suga} and \word{skär}, where XLM-R comes within about
+6 F1 points of all-in-one on \word{skär} (0.485 vs.\ 0.545) and slightly exceeds it on \word{suga} (0.334 vs.\ 0.320).
+
+\subsection{Subtask~1b: change ranking (exploratory)}
+Ranking words by the mean consecutive-period JSD of their induced clusters gives Spearman
+$\rho=-0.15$ ($p=0.68$) for TF-IDF clusters and $\rho=0.07$ ($p=0.85$) for XLM-R clusters against the gold
+scores computed in the same way. Neither ranking is related to the gold ranking. This is expected given
+\cref{tab:s1}: if clusters do not track senses, their distribution shifts cannot track sense shifts.
+
+\subsection{Subtask~2: hypothesis-driven detection}
+\begin{table}[ht]
+\centering\small
+\caption{Subtask~2 on the held-out 20\% (397 usages). \emph{Official}: positive-class F1 per word, averaged
+over the ten words, with 95\% bootstrap CI. \emph{Pooled macro-F1}: secondary, non-official. \emph{Rank}
+columns show how the ordering changes between the two metrics.}
+\label{tab:s2}
+\begin{tabular}{@{}llccrcr@{}}
+\toprule
+Baseline & Model & \multicolumn{2}{c}{Official avg.\ per-word F1} & Rank & Pooled macro-F1 & Rank \\
+\cmidrule(lr){3-4}
+& & score & 95\% CI & & & \\
+\midrule
+--  & Majority (always 0)                 & .000 & [.000, .000] & 9 & .392 & 9 \\
+A   & TF-IDF + Complement NB              & .182 & [.121, .241] & 8 & .617 & 8 \\
+A   & TF-IDF + EDA features + LR          & .376 & [.290, .439] & 7 & \textbf{.816} & 1 \\
+A   & TF-IDF + EDA features + RF          & .442 & [.295, .528] & 6 & .791 & 4 \\
+B   & Frozen XLM-R + SVM                  & .446 & [.361, .512] & 5 & .714 & 6 \\
+A   & Word+char TF-IDF + SVM              & .446 & [.351, .510] & 4 & .816 & 2 \\
+A   & TF-IDF + LR                         & .456 & [.327, .534] & 3 & .792 & 3 \\
+B   & Frozen XLM-R + LR                   & .482 & [.388, .549] & 2 & .721 & 5 \\
+A   & Ablated LR (no word identity)       & \textbf{.483} & [.387, .561] & 1 & .713 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{res_subtask2_per_word}
+\caption{Subtask~2 positive-class F1 per word on the held-out portion for three representative models.}
+\label{fig:s2words}
+\end{figure}
+
+\Cref{tab:s2} contains the main Subtask~2 finding. \textbf{The ranking of models reverses between the pooled and
+the official metric.} The EDA-feature LR is best on pooled macro-F1 (0.816) but seventh of nine on the official
+metric (0.376). The ablated LR, which cannot see word identity, is third from last on pooled macro-F1 (0.713)
+but first on the official metric (0.483), tied with frozen XLM-R + LR (0.482). The bootstrap intervals of all
+non-trivial models except Complement NB overlap heavily (roughly 0.29--0.56), so on 397 test usages
+\emph{we cannot statistically separate these seven models}; only the majority and Complement NB baselines are
+clearly worse. Two models share the score .446 to three decimals; their ranks follow the unrounded values.
+\Cref{fig:s2words} shows where the differences come from. All models are near-perfect on \word{exportera}
+(positive rate 94.6\%) and strong on \word{fru}. Scores on \word{fröken} and \word{herre} (2 and 4 test
+positives) are erratic, between 0 and 0.67 depending on one or two decisions. The real differences are on
+\word{kvinna}, \word{motiv} and \word{suga}: frozen XLM-R + LR reaches 0.41, 0.52 and 0.63 there, against 0.25,
+0.15 and 0.00 for the EDA-feature LR. The ablated LR gains on \word{dumpa} (0.42), \word{motiv} (0.48),
+\word{suga} (0.50) and \word{förort} (0.80) but collapses on \word{kvinna} (0.09).
+
+\subsection{Interpretation of Baseline A: coefficients and importances}
+\paragraph{Logistic regression.} The largest positive weights of the TF-IDF LR are \word{fru} ($+4.37$),
+\word{exportera} ($+2.02$), \word{sin fru} ($+1.60$), \word{exporterar} ($+1.57$), \word{hans fru} ($+1.24$) and
+\word{förorten} ($+1.24$). The largest negative weights are \word{fröken} ($-2.12$), \word{herrar} ($-1.46$),
+\word{motivet} ($-1.17$), \word{herrarnas} ($-1.16$) and \word{kvinnan} ($-0.99$). In the EDA-feature LR the
+word indicators dominate: \texttt{word=fru} ($+2.98$), \texttt{word=exportera} ($+2.79$), \texttt{word=förort}
+($+1.09$), \texttt{word=fröken} ($-1.98$), \texttt{word=herre} ($-1.54$), \texttt{word=suga} ($-1.37$).
+These signs reproduce, word by word, the positive rates of \cref{fig:labelrate}: the model has learned the
+\emph{word prior} (G3). Only a few features describe context, e.g.\ \word{sin fru}/\word{hans fru} (possessive
+`his/her wife', exactly the definition `maka, hustru') and \word{motiv från} (`motif from', the art sense).
+
+\paragraph{Random forest.} The three most important features by Gini importance are
+\texttt{word=exportera} (0.025), \texttt{word=herre} (0.020) and \texttt{target\_position} (0.020). Given G6,
+the importance of \texttt{target\_position} reflects morphology. The feature is $-1$ for 84.1\% of
+\word{herre} usages, those with inflected forms such as \word{herrar}/\word{herrarnas}, which are almost
+all label~0. It does not reflect where the word sits in the sentence.
+
+\paragraph{Link back to EDA.} The interpretability analysis confirms the two shortcuts predicted in
+\cref{sec:eda} (word prior, G3; morphology through the position feature, G6). Period indicators do not appear
+among the top features, so era (G5) was not exploited \emph{directly} in Subtask~2.

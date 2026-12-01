@@ -1,0 +1,1339 @@
+{
+  "config": {
+    "seed": 42,
+    "bootstrap_resamples": 1000,
+    "data": "data\\raw\\dev\\SV",
+    "bcubed": "extended BCubed (Amigo et al. 2009), per word, macro-averaged",
+    "subtask2_official": "positive-class F1 per word, averaged over words",
+    "subtask1b": "mean squared JSD (base 2) between consecutive attested periods; exploratory"
+  },
+  "dataset": {
+    "n_usages": 1983,
+    "n_words": 10,
+    "n_periods": 10,
+    "year_min": 1880,
+    "year_max": 2023,
+    "label_counts": {
+      "0": 1278,
+      "1": 705
+    },
+    "label1_rate": 0.3555219364599092,
+    "multi_sense_usages": 262,
+    "multi_sense_rate": 0.13212304589006554,
+    "max_senses_on_one_usage": 3,
+    "pos_counts": {
+      "NN": 1462,
+      "VB": 423,
+      "JJ": 98
+    },
+    "duplicate_sentence_ids": 0,
+    "duplicate_texts": 5,
+    "empty_texts": 0,
+    "very_short_usages_lt10_tokens": 0,
+    "very_long_usages_gt80_tokens": 24,
+    "tokens_overall": {
+      "mean": 31.332829046898638,
+      "50%": 27.0,
+      "min": 16.0,
+      "max": 100.0
+    },
+    "tokens_by_era": {
+      "1880-1915": {
+        "mean": 37.83984375,
+        "50%": 33.0,
+        "min": 16.0,
+        "max": 100.0
+      },
+      "2006-2023": {
+        "mean": 27.219753086419754,
+        "50%": 26.0,
+        "min": 16.0,
+        "max": 69.0
+      }
+    },
+    "usages_by_era": {
+      "2006-2023": 1215,
+      "1880-1915": 768
+    },
+    "target_surface_equals_lemma_rate": 0.46394351991931415,
+    "lemma_string_not_found_rate": 0.22995461422087746,
+    "lemma_string_found_at_wrong_offset_rate": 0.04286434694906707,
+    "lemma_string_not_found_rate_per_word": {
+      "dumpa": 0.0,
+      "exportera": 0.0,
+      "fru": 0.0,
+      "fröken": 0.0632,
+      "förort": 0.0,
+      "herre": 0.841,
+      "kvinna": 0.4655,
+      "motiv": 0.0,
+      "skär": 0.0,
+      "suga": 0.5581
+    },
+    "per_word": {
+      "dumpa": {
+        "usages": 145,
+        "periods_attested": 5,
+        "gold_senses": 6,
+        "multi_sense_usages": 42,
+        "label1_rate": 0.3103,
+        "dominant_sense_share": 0.7207,
+        "sense_entropy_bits": 1.2992
+      },
+      "exportera": {
+        "usages": 149,
+        "periods_attested": 5,
+        "gold_senses": 3,
+        "multi_sense_usages": 0,
+        "label1_rate": 0.9463,
+        "dominant_sense_share": 0.9463,
+        "sense_entropy_bits": 0.3311
+      },
+      "fru": {
+        "usages": 274,
+        "periods_attested": 10,
+        "gold_senses": 5,
+        "multi_sense_usages": 79,
+        "label1_rate": 0.8942,
+        "dominant_sense_share": 0.7543,
+        "sense_entropy_bits": 1.0899
+      },
+      "fröken": {
+        "usages": 174,
+        "periods_attested": 10,
+        "gold_senses": 4,
+        "multi_sense_usages": 7,
+        "label1_rate": 0.0575,
+        "dominant_sense_share": 0.8103,
+        "sense_entropy_bits": 0.8718
+      },
+      "förort": {
+        "usages": 150,
+        "periods_attested": 5,
+        "gold_senses": 3,
+        "multi_sense_usages": 79,
+        "label1_rate": 0.4933,
+        "dominant_sense_share": 0.4611,
+        "sense_entropy_bits": 1.4657
+      },
+      "herre": {
+        "usages": 283,
+        "periods_attested": 10,
+        "gold_senses": 8,
+        "multi_sense_usages": 42,
+        "label1_rate": 0.0707,
+        "dominant_sense_share": 0.7597,
+        "sense_entropy_bits": 1.3826
+      },
+      "kvinna": {
+        "usages": 290,
+        "periods_attested": 10,
+        "gold_senses": 5,
+        "multi_sense_usages": 6,
+        "label1_rate": 0.2276,
+        "dominant_sense_share": 0.7655,
+        "sense_entropy_bits": 0.883
+      },
+      "motiv": {
+        "usages": 291,
+        "periods_attested": 10,
+        "gold_senses": 5,
+        "multi_sense_usages": 2,
+        "label1_rate": 0.1821,
+        "dominant_sense_share": 0.7801,
+        "sense_entropy_bits": 0.9716
+      },
+      "skär": {
+        "usages": 98,
+        "periods_attested": 5,
+        "gold_senses": 6,
+        "multi_sense_usages": 3,
+        "label1_rate": 0.2755,
+        "dominant_sense_share": 0.5306,
+        "sense_entropy_bits": 1.813
+      },
+      "suga": {
+        "usages": 129,
+        "periods_attested": 5,
+        "gold_senses": 12,
+        "multi_sense_usages": 2,
+        "label1_rate": 0.186,
+        "dominant_sense_share": 0.3178,
+        "sense_entropy_bits": 2.7919
+      }
+    },
+    "per_word_era_label1_rate": {
+      "dumpa": {
+        "1880-1915": NaN,
+        "2006-2023": 0.3103
+      },
+      "exportera": {
+        "1880-1915": NaN,
+        "2006-2023": 0.9463
+      },
+      "fru": {
+        "1880-1915": 0.7903,
+        "2006-2023": 0.98
+      },
+      "fröken": {
+        "1880-1915": 0.0787,
+        "2006-2023": 0.0
+      },
+      "förort": {
+        "1880-1915": NaN,
+        "2006-2023": 0.4933
+      },
+      "herre": {
+        "1880-1915": 0.1493,
+        "2006-2023": 0.0
+      },
+      "kvinna": {
+        "1880-1915": 0.3,
+        "2006-2023": 0.16
+      },
+      "motiv": {
+        "1880-1915": 0.2828,
+        "2006-2023": 0.0822
+      },
+      "skär": {
+        "1880-1915": 0.2755,
+        "2006-2023": NaN
+      },
+      "suga": {
+        "1880-1915": NaN,
+        "2006-2023": 0.186
+      }
+    },
+    "subtask2_sense_mapping": {
+      "dumpa": {
+        "target_sense_id": "7",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "exportera": {
+        "target_sense_id": "1",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "fru": {
+        "target_sense_id": "5",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "fröken": {
+        "target_sense_id": "3",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "förort": {
+        "target_sense_id": "3",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "herre": {
+        "target_sense_id": "3",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "kvinna": {
+        "target_sense_id": "4",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "motiv": {
+        "target_sense_id": "3",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "skär": {
+        "target_sense_id": "6",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      },
+      "suga": {
+        "target_sense_id": "12",
+        "share_of_label1_with_that_sense": 1.0,
+        "share_of_label0_with_that_sense": 0.0
+      }
+    },
+    "old_spelling_usage_rate_by_era": {
+      "1880-1915": 0.7135,
+      "2006-2023": 0.0074
+    },
+    "ocr_noise_usage_rate_by_era": {
+      "1880-1915": 0.1576,
+      "2006-2023": 0.0058
+    },
+    "rel_position_by_label": {
+      "0": 0.4517,
+      "1": 0.5211
+    }
+  },
+  "subtask1": {
+    "per_word": [
+      {
+        "word": "dumpa",
+        "system": "all_in_one_cluster",
+        "precision": 0.7648,
+        "recall": 0.9547,
+        "f1": 0.8492
+      },
+      {
+        "word": "dumpa",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0301,
+        "f1": 0.0584
+      },
+      {
+        "word": "dumpa",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.7736,
+        "recall": 0.3598,
+        "f1": 0.4911
+      },
+      {
+        "word": "dumpa",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.7759,
+        "recall": 0.3503,
+        "f1": 0.4827
+      },
+      {
+        "word": "exportera",
+        "system": "all_in_one_cluster",
+        "precision": 0.8978,
+        "recall": 1.0,
+        "f1": 0.9461
+      },
+      {
+        "word": "exportera",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0201,
+        "f1": 0.0395
+      },
+      {
+        "word": "exportera",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.9012,
+        "recall": 0.4344,
+        "f1": 0.5862
+      },
+      {
+        "word": "exportera",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.8993,
+        "recall": 0.3586,
+        "f1": 0.5127
+      },
+      {
+        "word": "fru",
+        "system": "all_in_one_cluster",
+        "precision": 0.8358,
+        "recall": 0.9653,
+        "f1": 0.8959
+      },
+      {
+        "word": "fru",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.01,
+        "f1": 0.0198
+      },
+      {
+        "word": "fru",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.8488,
+        "recall": 0.5565,
+        "f1": 0.6723
+      },
+      {
+        "word": "fru",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.8737,
+        "recall": 0.4291,
+        "f1": 0.5755
+      },
+      {
+        "word": "fröken",
+        "system": "all_in_one_cluster",
+        "precision": 0.6943,
+        "recall": 0.9977,
+        "f1": 0.8188
+      },
+      {
+        "word": "fröken",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0183,
+        "f1": 0.036
+      },
+      {
+        "word": "fröken",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.7115,
+        "recall": 0.561,
+        "f1": 0.6274
+      },
+      {
+        "word": "fröken",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.7482,
+        "recall": 0.4335,
+        "f1": 0.549
+      },
+      {
+        "word": "förort",
+        "system": "all_in_one_cluster",
+        "precision": 0.723,
+        "recall": 0.9062,
+        "f1": 0.8043
+      },
+      {
+        "word": "förort",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0077,
+        "f1": 0.0152
+      },
+      {
+        "word": "förort",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.7253,
+        "recall": 0.3303,
+        "f1": 0.4539
+      },
+      {
+        "word": "förort",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.8138,
+        "recall": 0.3417,
+        "f1": 0.4813
+      },
+      {
+        "word": "herre",
+        "system": "all_in_one_cluster",
+        "precision": 0.6923,
+        "recall": 0.9901,
+        "f1": 0.8149
+      },
+      {
+        "word": "herre",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0171,
+        "f1": 0.0335
+      },
+      {
+        "word": "herre",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.7079,
+        "recall": 0.618,
+        "f1": 0.6599
+      },
+      {
+        "word": "herre",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.7515,
+        "recall": 0.4646,
+        "f1": 0.5742
+      },
+      {
+        "word": "kvinna",
+        "system": "all_in_one_cluster",
+        "precision": 0.6485,
+        "recall": 0.9999,
+        "f1": 0.7867
+      },
+      {
+        "word": "kvinna",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0119,
+        "f1": 0.0235
+      },
+      {
+        "word": "kvinna",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.6656,
+        "recall": 0.3962,
+        "f1": 0.4967
+      },
+      {
+        "word": "kvinna",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.6721,
+        "recall": 0.3664,
+        "f1": 0.4743
+      },
+      {
+        "word": "motiv",
+        "system": "all_in_one_cluster",
+        "precision": 0.6424,
+        "recall": 0.9999,
+        "f1": 0.7823
+      },
+      {
+        "word": "motiv",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0148,
+        "f1": 0.0292
+      },
+      {
+        "word": "motiv",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.6615,
+        "recall": 0.5991,
+        "f1": 0.6288
+      },
+      {
+        "word": "motiv",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.7804,
+        "recall": 0.4995,
+        "f1": 0.6091
+      },
+      {
+        "word": "skär",
+        "system": "all_in_one_cluster",
+        "precision": 0.3748,
+        "recall": 0.9993,
+        "f1": 0.5452
+      },
+      {
+        "word": "skär",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0571,
+        "f1": 0.1081
+      },
+      {
+        "word": "skär",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.3876,
+        "recall": 0.5958,
+        "f1": 0.4696
+      },
+      {
+        "word": "skär",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.4465,
+        "recall": 0.5301,
+        "f1": 0.4847
+      },
+      {
+        "word": "suga",
+        "system": "all_in_one_cluster",
+        "precision": 0.1906,
+        "recall": 0.9984,
+        "f1": 0.32
+      },
+      {
+        "word": "suga",
+        "system": "one_cluster_per_usage",
+        "precision": 1.0,
+        "recall": 0.0869,
+        "f1": 0.1599
+      },
+      {
+        "word": "suga",
+        "system": "classical_tfidf_kmeans_k3",
+        "precision": 0.2108,
+        "recall": 0.5048,
+        "f1": 0.2974
+      },
+      {
+        "word": "suga",
+        "system": "frozen_xlmr_kmeans_k3",
+        "precision": 0.2463,
+        "recall": 0.5184,
+        "f1": 0.3339
+      }
+    ],
+    "macro_avg": {
+      "all_in_one_cluster": {
+        "precision": 0.6464,
+        "recall": 0.9812,
+        "f1": 0.7563
+      },
+      "classical_tfidf_kmeans_k3": {
+        "precision": 0.6594,
+        "recall": 0.4956,
+        "f1": 0.5383
+      },
+      "frozen_xlmr_kmeans_k3": {
+        "precision": 0.7008,
+        "recall": 0.4292,
+        "f1": 0.5078
+      },
+      "one_cluster_per_usage": {
+        "precision": 1.0,
+        "recall": 0.0274,
+        "f1": 0.0523
+      }
+    },
+    "cluster_era_vs_sense_nmi": {
+      "fru": {
+        "classical_tfidf_kmeans_k3": {
+          "nmi_cluster_era": 0.18439894960851153,
+          "nmi_cluster_sense": 0.09602688480364462,
+          "nmi_sense_era": 0.3351045948383694
+        },
+        "frozen_xlmr_kmeans_k3": {
+          "nmi_cluster_era": 0.5583041590863164,
+          "nmi_cluster_sense": 0.20190880177232087,
+          "nmi_sense_era": 0.3351045948383694
+        }
+      },
+      "fröken": {
+        "classical_tfidf_kmeans_k3": {
+          "nmi_cluster_era": 0.17334223551130007,
+          "nmi_cluster_sense": 0.06513689182045763,
+          "nmi_sense_era": 0.1837076303301614
+        },
+        "frozen_xlmr_kmeans_k3": {
+          "nmi_cluster_era": 0.35136011774498527,
+          "nmi_cluster_sense": 0.1818256681782679,
+          "nmi_sense_era": 0.1837076303301614
+        }
+      },
+      "herre": {
+        "classical_tfidf_kmeans_k3": {
+          "nmi_cluster_era": 0.06657378783659869,
+          "nmi_cluster_sense": 0.06574283974310664,
+          "nmi_sense_era": 0.17727024298890906
+        },
+        "frozen_xlmr_kmeans_k3": {
+          "nmi_cluster_era": 0.5832548748990485,
+          "nmi_cluster_sense": 0.2239997010243667,
+          "nmi_sense_era": 0.17727024298890906
+        }
+      },
+      "kvinna": {
+        "classical_tfidf_kmeans_k3": {
+          "nmi_cluster_era": 0.11389328254073051,
+          "nmi_cluster_sense": 0.0385989328018899,
+          "nmi_sense_era": 0.034144341962326206
+        },
+        "frozen_xlmr_kmeans_k3": {
+          "nmi_cluster_era": 0.45397576473577095,
+          "nmi_cluster_sense": 0.05029075859906618,
+          "nmi_sense_era": 0.034144341962326206
+        }
+      },
+      "motiv": {
+        "classical_tfidf_kmeans_k3": {
+          "nmi_cluster_era": 0.17965608864313146,
+          "nmi_cluster_sense": 0.051106397492390376,
+          "nmi_sense_era": 0.10824860993468799
+        },
+        "frozen_xlmr_kmeans_k3": {
+          "nmi_cluster_era": 0.5602914976821111,
+          "nmi_cluster_sense": 0.2546791881239881,
+          "nmi_sense_era": 0.10824860993468799
+        }
+      }
+    },
+    "subtask1b_change_scores": {
+      "gold": {
+        "dumpa": 0.0446,
+        "exportera": 0.0436,
+        "fru": 0.0679,
+        "fröken": 0.0622,
+        "förort": 0.0234,
+        "herre": 0.0653,
+        "kvinna": 0.034,
+        "motiv": 0.0493,
+        "skär": 0.1714,
+        "suga": 0.1735
+      },
+      "classical_tfidf_kmeans_k3": {
+        "dumpa": 0.0298,
+        "exportera": 0.0911,
+        "fru": 0.0539,
+        "fröken": 0.0459,
+        "förort": 0.0028,
+        "herre": 0.0416,
+        "kvinna": 0.0561,
+        "motiv": 0.0432,
+        "skär": 0.0422,
+        "suga": 0.0281
+      },
+      "frozen_xlmr_kmeans_k3": {
+        "dumpa": 0.0247,
+        "exportera": 0.0184,
+        "fru": 0.1041,
+        "fröken": 0.108,
+        "förort": 0.0494,
+        "herre": 0.1114,
+        "kvinna": 0.0986,
+        "motiv": 0.1048,
+        "skär": 0.038,
+        "suga": 0.0224
+      }
+    },
+    "subtask1b_spearman": {
+      "classical_tfidf_kmeans_k3": {
+        "rho": -0.1515151515151515,
+        "p_value": 0.6760651759978539
+      },
+      "frozen_xlmr_kmeans_k3": {
+        "rho": 0.06666666666666665,
+        "p_value": 0.8548130882487427
+      }
+    }
+  },
+  "subtask2": {
+    "models": {
+      "ablated_no_word_id_logistic_regression": {
+        "official_avg_per_word_f1": 0.483290251916758,
+        "official_ci95": [
+          0.386863696737815,
+          0.5606867224073567
+        ],
+        "pooled_macro_f1": 0.7129154614419035,
+        "pooled_macro_f1_ci95": [
+          0.6628160806797371,
+          0.7565606435142526
+        ],
+        "pooled_positive_f1": 0.636986301369863,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.37560916179337234,
+          "2006-2023": 0.4526054192720859
+        }
+      },
+      "eda_features_logistic_regression": {
+        "official_avg_per_word_f1": 0.3759698760716612,
+        "official_ci95": [
+          0.29017784411108366,
+          0.4392593319459446
+        ],
+        "pooled_macro_f1": 0.8162674997107486,
+        "pooled_macro_f1_ci95": [
+          0.7735604065894343,
+          0.855423803738006
+        ],
+        "pooled_positive_f1": 0.751937984496124,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.3217811600164541,
+          "2006-2023": 0.32055320227363243
+        }
+      },
+      "eda_features_random_forest": {
+        "official_avg_per_word_f1": 0.44225732600732603,
+        "official_ci95": [
+          0.29483931431899973,
+          0.5278799747169
+        ],
+        "pooled_macro_f1": 0.7909897713598075,
+        "pooled_macro_f1_ci95": [
+          0.7450701051887354,
+          0.8303573383129457
+        ],
+        "pooled_positive_f1": 0.7083333333333334,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.36060606060606065,
+          "2006-2023": 0.3554933084344849
+        }
+      },
+      "frozen_xlmr_linear_svm": {
+        "official_avg_per_word_f1": 0.4455830858561473,
+        "official_ci95": [
+          0.3614875703278155,
+          0.51204001144839
+        ],
+        "pooled_macro_f1": 0.7144710397720015,
+        "pooled_macro_f1_ci95": [
+          0.6686234263820471,
+          0.7589068825910931
+        ],
+        "pooled_positive_f1": 0.6468646864686468,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.40647360126083526,
+          "2006-2023": 0.370298232618223
+        }
+      },
+      "frozen_xlmr_logistic_regression": {
+        "official_avg_per_word_f1": 0.48189223590289004,
+        "official_ci95": [
+          0.38767888586459465,
+          0.5492965053368462
+        ],
+        "pooled_macro_f1": 0.7211873532697028,
+        "pooled_macro_f1_ci95": [
+          0.6733889844062037,
+          0.7671007504582887
+        ],
+        "pooled_positive_f1": 0.6579804560260586,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.4299648684477546,
+          "2006-2023": 0.41609948655921575
+        }
+      },
+      "majority": {
+        "official_avg_per_word_f1": 0.0,
+        "official_ci95": [
+          0.0,
+          0.0
+        ],
+        "pooled_macro_f1": 0.39203675344563554,
+        "pooled_macro_f1_ci95": [
+          0.37379230393549323,
+          0.40922619047619047
+        ],
+        "pooled_positive_f1": 0.0,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.0,
+          "2006-2023": 0.0
+        }
+      },
+      "tfidf_complement_nb": {
+        "official_avg_per_word_f1": 0.1819637763175394,
+        "official_ci95": [
+          0.12057155950887036,
+          0.24116839928459644
+        ],
+        "pooled_macro_f1": 0.6171441961911801,
+        "pooled_macro_f1_ci95": [
+          0.5664945826767166,
+          0.6680671334132432
+        ],
+        "pooled_positive_f1": 0.4088397790055249,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.06451612903225806,
+          "2006-2023": 0.2108423753813825
+        }
+      },
+      "tfidf_logistic_regression": {
+        "official_avg_per_word_f1": 0.4559549822702418,
+        "official_ci95": [
+          0.32738911590831954,
+          0.5342898552805034
+        ],
+        "pooled_macro_f1": 0.7916729565173636,
+        "pooled_macro_f1_ci95": [
+          0.7500024509157907,
+          0.8316461780721427
+        ],
+        "pooled_positive_f1": 0.7203065134099617,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.3731292517006803,
+          "2006-2023": 0.4186889068245001
+        }
+      },
+      "word_char_tfidf_linear_svm": {
+        "official_avg_per_word_f1": 0.4463265197620151,
+        "official_ci95": [
+          0.351066875993033,
+          0.5102279754475121
+        ],
+        "pooled_macro_f1": 0.8155204460966543,
+        "pooled_macro_f1_ci95": [
+          0.7735500761184481,
+          0.8526982431728672
+        ],
+        "pooled_positive_f1": 0.75,
+        "avg_per_word_f1_by_era": {
+          "1880-1915": 0.3348336061102019,
+          "2006-2023": 0.3891843485571212
+        }
+      }
+    },
+    "test_composition": {
+      "dumpa": {
+        "n_test": 27,
+        "n_pos": 7
+      },
+      "exportera": {
+        "n_test": 33,
+        "n_pos": 29
+      },
+      "fru": {
+        "n_test": 53,
+        "n_pos": 50
+      },
+      "fröken": {
+        "n_test": 27,
+        "n_pos": 2
+      },
+      "förort": {
+        "n_test": 26,
+        "n_pos": 12
+      },
+      "herre": {
+        "n_test": 57,
+        "n_pos": 4
+      },
+      "kvinna": {
+        "n_test": 58,
+        "n_pos": 13
+      },
+      "motiv": {
+        "n_test": 68,
+        "n_pos": 11
+      },
+      "skär": {
+        "n_test": 19,
+        "n_pos": 5
+      },
+      "suga": {
+        "n_test": 29,
+        "n_pos": 8
+      }
+    },
+    "per_word_f1": [
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "dumpa",
+        "f1": 0.4242
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "exportera",
+        "f1": 0.9333
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "fru",
+        "f1": 0.7711
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "fröken",
+        "f1": 0.3333
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "förort",
+        "f1": 0.8
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "kvinna",
+        "f1": 0.0909
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "motiv",
+        "f1": 0.48
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "skär",
+        "f1": 0.5
+      },
+      {
+        "model": "ablated_no_word_id_logistic_regression",
+        "word": "suga",
+        "f1": 0.5
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "dumpa",
+        "f1": 0.2222
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "exportera",
+        "f1": 0.9355
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "fru",
+        "f1": 0.9709
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "förort",
+        "f1": 0.7273
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "kvinna",
+        "f1": 0.25
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "motiv",
+        "f1": 0.1538
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "skär",
+        "f1": 0.5
+      },
+      {
+        "model": "eda_features_logistic_regression",
+        "word": "suga",
+        "f1": 0.0
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "dumpa",
+        "f1": 0.2857
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "exportera",
+        "f1": 0.9333
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "fru",
+        "f1": 0.8958
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "fröken",
+        "f1": 0.6667
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "förort",
+        "f1": 0.6
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "kvinna",
+        "f1": 0.0
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "motiv",
+        "f1": 0.3077
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "skär",
+        "f1": 0.3333
+      },
+      {
+        "model": "eda_features_random_forest",
+        "word": "suga",
+        "f1": 0.4
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "dumpa",
+        "f1": 0.3077
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "exportera",
+        "f1": 0.9492
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "fru",
+        "f1": 0.8723
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "förort",
+        "f1": 0.56
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "kvinna",
+        "f1": 0.4706
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "motiv",
+        "f1": 0.4516
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "skär",
+        "f1": 0.4444
+      },
+      {
+        "model": "frozen_xlmr_linear_svm",
+        "word": "suga",
+        "f1": 0.4
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "dumpa",
+        "f1": 0.3077
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "exportera",
+        "f1": 0.9508
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "fru",
+        "f1": 0.8602
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "förort",
+        "f1": 0.56
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "herre",
+        "f1": 0.1429
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "kvinna",
+        "f1": 0.4118
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "motiv",
+        "f1": 0.5161
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "skär",
+        "f1": 0.4444
+      },
+      {
+        "model": "frozen_xlmr_logistic_regression",
+        "word": "suga",
+        "f1": 0.625
+      },
+      {
+        "model": "majority",
+        "word": "dumpa",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "exportera",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "fru",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "förort",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "kvinna",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "motiv",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "skär",
+        "f1": 0.0
+      },
+      {
+        "model": "majority",
+        "word": "suga",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "dumpa",
+        "f1": 0.2
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "exportera",
+        "f1": 0.766
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "fru",
+        "f1": 0.4776
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "förort",
+        "f1": 0.1538
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "kvinna",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "motiv",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "skär",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_complement_nb",
+        "word": "suga",
+        "f1": 0.2222
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "dumpa",
+        "f1": 0.2857
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "exportera",
+        "f1": 0.9492
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "fru",
+        "f1": 0.9703
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "fröken",
+        "f1": 0.5
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "förort",
+        "f1": 0.7
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "herre",
+        "f1": 0.4
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "kvinna",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "motiv",
+        "f1": 0.4211
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "skär",
+        "f1": 0.0
+      },
+      {
+        "model": "tfidf_logistic_regression",
+        "word": "suga",
+        "f1": 0.3333
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "dumpa",
+        "f1": 0.3077
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "exportera",
+        "f1": 0.9508
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "fru",
+        "f1": 0.9495
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "fröken",
+        "f1": 0.0
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "förort",
+        "f1": 0.7826
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "herre",
+        "f1": 0.0
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "kvinna",
+        "f1": 0.1111
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "motiv",
+        "f1": 0.4
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "skär",
+        "f1": 0.5
+      },
+      {
+        "model": "word_char_tfidf_linear_svm",
+        "word": "suga",
+        "f1": 0.4615
+      }
+    ]
+  }
+}

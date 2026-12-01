@@ -1,0 +1,46 @@
+\Cref{tab:features} lists every feature used by the classical baseline and links it to the EDA question that
+motivated it. Text features are fitted inside \texttt{scikit-learn} pipelines \citep{pedregosa2011sklearn}
+on the training portion only.
+
+\begin{table}[ht]
+\centering\small
+\caption{Feature groups of Baseline~A, their implementation, and the EDA finding that motivates them.}
+\label{tab:features}
+\begin{tabular}{@{}p{3.0cm}p{6.4cm}p{5.6cm}@{}}
+\toprule
+Feature group & Implementation & Motivation (EDA) \\
+\midrule
+Word $n$-grams & TF-IDF, lowercase, uni+bigrams, sublinear tf, $\le$50k features & Context collocates carry sense (\cref{sec:intro}); main semantic signal \\
+Character $n$-grams & TF-IDF on 3--5 character $n$-grams (SVM only) & Captures inflection and compounds; \emph{also} captures old spelling (G5), a known risk \\
+Length / structure & characters, tokens, unique tokens & Control for era-related length differences (G4) \\
+Lexical richness & type--token ratio, mean token length, stop-word, punctuation and digit ratios & Controls; shown to overlap across words (G4, G5) \\
+Target position & character index of the lemma string ($-1$ if not found) & Tests the positional hypothesis (G6); in practice also encodes morphology \\
+Metadata & one-hot word, POS, period & Makes word-prior (G3) and period effects (G1) \emph{explicit and inspectable} \\
+\midrule
+Ablation & drop the word one-hot \emph{and} replace target forms in the text by \texttt{[TARGET]} & Measures how much of the score is word identity (G3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why metadata is included and then ablated.} Adding the word identity as an explicit feature
+does not make the model better at the task; it makes the shortcut \emph{visible}. The coefficients on these
+indicator features (\cref{sec:results}) quantify the base-rate effect seen in G3, and the ablation measures
+its contribution to the score.
+
+\paragraph{Features for Subtask~1a.} Clustering is done per word. Each usage is represented by its
+word-level TF-IDF vector (uni+bigrams, fitted on that word's usages) concatenated with the standardised
+length and lexical-richness features above. No label information is used.
+
+\paragraph{Pretrained representation.} Baseline~B uses \texttt{xlm-roberta-base}
+\citep{conneau-etal-2020-xlmr}, a multilingual encoder whose training data includes Swedish. The text
+passed to the encoder is a window of $\pm80$ characters around the first case-insensitive string match of
+the lemma; if the lemma string is not found, the whole sentence is used. This happens for 23.0\% of
+usages (84.1\% of \word{herre}, 55.8\% of \word{suga}, 46.6\% of \word{kvinna}), and for a further 4.3\% the
+first match is not the annotated target occurrence. The final-layer token states are mean-pooled over the window (maximum 512 subword tokens)
+into a 768-dimensional vector. This is a \emph{sentence-window} representation, not a target-token
+representation.
+
+\paragraph{What is \emph{not} used.} No baseline uses the Subtask~2 \emph{definition}. Because each word has
+a single definition and words appear in both training and test portions, a per-word decision rule can be
+learned from labels alone. This works on the development split but cannot transfer to unseen test words.
+A definition-conditioned model is the main architectural change planned (\cref{sec:next}).
