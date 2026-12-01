@@ -1,0 +1,34 @@
+All paths are relative to the repository root. The main execution order is:
+\begin{enumerate}
+\item Install the pinned environment: \texttt{Assignment\_3/best\_xlmr/requirements.txt}
+  (Python~3.10.11, CPU PyTorch~2.13.0).
+\item Reproduce the main model, including features, five-fold CV, checkpoint replay and the full-data
+  checkpoint:\\
+  \texttt{python -B Assignment\_3/best\_xlmr/run.py reproduce --data-dir data/raw/dev/SV --allow-download}\\
+  Expected output: official F1 \texttt{0.7632764947919356}, reference check \texttt{exact\_match}.
+\item Ablations (three seeds):
+  \texttt{python -B Assignment\_3/best\_xlmr/ablations.py --data-dir data/raw/dev/SV --seeds 42 100 2026}
+\item Subtasks~1a/1b: \texttt{python -B Assignment\_3/original\_xlmr\_all\_tasks/run.py evaluate}
+\item All numbers, tables and figures of this paper:
+  \texttt{python -B Assignment\_3/paper\_analysis/analyze.py} (about 1 minute; no encoder needed).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\small
+\caption{Where each artefact lives.}
+\begin{tabular}{@{}p{4.2cm}p{10.5cm}@{}}
+\toprule
+Artefact & Location \\
+\midrule
+Data & \texttt{data/raw/dev/SV/} (official Swedish development release; not redistributed beyond the task licence) \\
+Split definitions & \texttt{Assignment\_3/best\_xlmr/results/splits.csv}; seeds 100/2026 in \texttt{ablations/predictions/} \\
+Configuration & \texttt{Assignment\_3/best\_xlmr/config.json} (encoder revision and file SHA-256) \\
+Official scorer & \texttt{Assignment\_3/vendor/official/} (unmodified, provenance recorded) \\
+Predictions & \texttt{best\_xlmr/results/predictions.csv}, \texttt{best\_xlmr/ablations/predictions/*.csv} \\
+Checkpoints & \texttt{best\_xlmr/artifacts/} (fold heads and full-data \texttt{model.joblib}); encoder weights are downloaded at the pinned revision, not redistributed \\
+Logs & \texttt{best\_xlmr/results/run.log}, \texttt{paper\_analysis/results/run.log} \\
+Paper analysis outputs & \texttt{Assignment\_3/paper\_analysis/results/*.csv|json} \\
+Demo & \texttt{python -B ui/server.py --open-browser}; CLI \texttt{Assignment\_3/scripts/infer.py}; screenshots in \texttt{Assignment\_3/demo/} \\
+\bottomrule
+\end{tabular}
+\end{table}

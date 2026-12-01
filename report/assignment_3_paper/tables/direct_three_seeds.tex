@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & Seed 42 & Seed 100 & Seed 2026 & Mean $\pm$ SD & Folds won by ours \\
+\midrule
+All positive & 0.236 & 0.236 & 0.236 & 0.236 $\pm$ 0.000 & 15/15 \\
+All negative & 0.361 & 0.361 & 0.361 & 0.361 $\pm$ 0.000 & 15/15 \\
+Per-word majority & 0.456 & 0.453 & 0.454 & 0.454 $\pm$ 0.002 & 15/15 \\
+Per-word prior (random) & 0.505 & 0.494 & 0.492 & 0.497 $\pm$ 0.007 & 15/15 \\
+TF-IDF + LR (shared) & 0.505 & 0.512 & 0.511 & 0.509 $\pm$ 0.004 & 15/15 \\
+TF-IDF + LR (per word) & 0.615 & 0.613 & 0.618 & 0.615 $\pm$ 0.003 & 15/15 \\
+\textbf{XLM-R + poly SVM (ours)} & 0.763 & 0.738 & 0.737 & 0.746 $\pm$ 0.015 & -- \\
+\bottomrule
+\end{tabular}

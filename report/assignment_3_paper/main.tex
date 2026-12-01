@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\word}[1]{\textit{#1}}
+\newcommand{\gloss}[1]{`#1'}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{\textbf{Word-Specific Classifiers over Frozen XLM-R Layers for\\
+Hypothesis-Driven Semantic Change Detection in Swedish}\\[4pt]
+\large SemEval-2027 Task~3 --- Final Project Paper (Assignment~3)}
+
+\author{
+  Mohammad Asef\\ \small CMS ID: 534545
+  \and
+  Taimoor Ashraf\\ \small CMS ID: 521616
+  \and
+  Affan Ahmad\\ \small CMS ID: \todo{ID}
+  \and
+  Muhammad Sharjeel Farooq\\ \small CMS ID: 520464
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+SemEval-2027 Task~3, Subtask~2 asks whether a dated usage of a word expresses a given dictionary
+definition. On the released Swedish development data (1{,}983 usages, 10 words, 1880--2023) we
+study a deliberately simple system: frozen XLM-R target-token representations from two layer groups,
+fed to one polynomial-kernel SVM per target word with training-only threshold calibration. Under
+five-fold cross-validation with near-duplicate grouping and the unmodified official scorer, it reaches
+an official F1 of $0.763$ (95\% bootstrap CI $[0.728, 0.791]$) on the reference seed and
+$0.746\pm0.015$ over three split seeds. It beats every baseline scored on the identical folds, including
+a per-word TF-IDF classifier ($0.615$; $+14.9$ points, CI $[+10.8, +18.5]$), on all ten words.
+Ten matched ablations show that word-specific heads, within-word scaling, target-token pooling and
+calibration each contribute about 2--4 points, although no single ablation survives Holm correction
+over ten words. A pre-registered error analysis of the 223 errors finds that errors concentrate on
+each word's minority label (risk ratio 3.5), on usages annotated with the target \emph{and} another
+sense (2.5) and on pre-1916 text (2.1), but not on OCR noise. Sense confusions dominate the false
+positives. We also show that conclusions depend on the metric: pooled F1 and accuracy reverse several
+rankings. The main threats to validity are that the same development data selected and evaluated the
+architecture, and that word-specific heads cannot label unseen words.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\input{sections/01_introduction}
+
+\section{Related Work}\label{sec:related}
+\input{sections/02_related_work}
+
+\section{Task and Dataset}\label{sec:task}
+\input{sections/03_task_dataset}
+
+\section{Proposed Method}\label{sec:method}
+\input{sections/04_method}
+
+\section{Experimental Setup}\label{sec:setup}
+\input{sections/05_setup}
+
+\section{Results}\label{sec:results}
+\input{sections/06_results}
+
+\section{Ablation and Error Analysis}\label{sec:analysis}
+\input{sections/07_ablation_error}
+
+\section{Comparison with Relevant Work}\label{sec:comparison}
+\input{sections/08_comparison}
+
+\section{Discussion and Limitations}\label{sec:discussion}
+\input{sections/09_discussion}
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+\input{sections/10_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Reproducibility Checklist}\label{app:repro}
+\input{sections/appendix_reproducibility}
+
+\end{document}

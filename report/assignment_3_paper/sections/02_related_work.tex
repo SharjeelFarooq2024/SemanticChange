@@ -1,0 +1,38 @@
+\paragraph{From change scores to senses over many periods.}
+SemEval-2020 Task~1 \citep{schlechtweg-etal-2020-semeval} framed lexical semantic change as binary
+change and graded change ranking between two corpora, in four languages including Swedish. Gold
+change was the Jensen--Shannon divergence (JSD) between sense distributions derived from annotated word
+usage graphs \citep{schlechtweg-etal-2021-dwug}. SemEval-2027 Task~3 \citep{semeval2027task3} keeps the
+JSD view of change but extends it to ten periods, asks for the senses themselves (Subtask~1a), and adds
+definition-conditioned detection (Subtask~2), which is the focus of this paper. Surveys
+\citep{tahmasebi2021survey,periti2024llmsurvey} identify three recurrent difficulties that our analysis
+confirms: few target words, noisy historical text, and representations that track form or topic
+rather than sense.
+
+\paragraph{Contextual usage representations.}
+Static diachronic embeddings \citep{hamilton-etal-2016-diachronic} assign one vector per word and
+period, so they conflate senses. Contextual approaches instead embed each usage with a pretrained
+encoder such as BERT or XLM-R \citep{devlin-etal-2019-bert,conneau-etal-2020-xlmr} and cluster or
+compare these usage vectors \citep{giulianelli-etal-2020-analysing,periti-etal-2022-done}.
+\citet{periti-tahmasebi-2024-systematic} compare models, layers and change measures across languages.
+They find that no configuration is best everywhere, and that the representation of the
+\emph{target token} is the standard input. Probing work shows that lower and middle transformer
+layers encode more lexical and syntactic information and upper layers more contextual semantics
+\citep{tenney-etal-2019-bert}. This motivates our concatenation of a middle (5--8) and an upper (9--12)
+layer group, which we test directly in \cref{sec:ablation}.
+
+\paragraph{Word-in-Context and definition matching.}
+WiC \citep{pilehvar-camacho-collados-2019-wic} casts sense comparison as a binary decision over two
+usages. XL-LEXEME \citep{cassotti-etal-2023-xl} fine-tunes an XLM-R bi-encoder on WiC-style pairs with
+the target marked, and reports strong cross-lingual change detection; it could score usage-definition
+pairs directly. Our Assignment~2 proposal instead treated Subtask~2 as \emph{retrieval}: the definition
+is the query and the usages are documents, ranked with BM25 \citep{robertson2009probabilistic} and
+multilingual-E5 dense retrieval \citep{wang2024multilingual}, fused with reciprocal rank fusion
+\citep{cormack2009reciprocal}. \Cref{sec:comparison} reports why that formulation was abandoned.
+
+\paragraph{Evaluation practice.}
+Extended BCubed \citep{amigo2009bcubed} is the official clustering metric for Subtask~1a. For
+significance testing in NLP, \citet{dror2018hitchhiker} recommend choosing the test according to the
+metric's distribution and the unit of independence. We therefore use bootstrap intervals
+\citep{efron1994introduction} over usages within words, exact sign-flip tests over words, and Holm
+correction \citep{holm1979simple} for families of comparisons.

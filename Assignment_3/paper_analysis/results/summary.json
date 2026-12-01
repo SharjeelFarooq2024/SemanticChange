@@ -1,0 +1,56 @@
+{
+  "target_sense": {
+    "dumpa": {
+      "sense": 7,
+      "agreement": 1.0
+    },
+    "exportera": {
+      "sense": 1,
+      "agreement": 1.0
+    },
+    "fru": {
+      "sense": 5,
+      "agreement": 1.0
+    },
+    "fröken": {
+      "sense": 3,
+      "agreement": 1.0
+    },
+    "förort": {
+      "sense": 3,
+      "agreement": 1.0
+    },
+    "herre": {
+      "sense": 3,
+      "agreement": 1.0
+    },
+    "kvinna": {
+      "sense": 4,
+      "agreement": 1.0
+    },
+    "motiv": {
+      "sense": 3,
+      "agreement": 1.0
+    },
+    "skär": {
+      "sense": 6,
+      "agreement": 1.0
+    },
+    "suga": {
+      "sense": 12,
+      "agreement": 1.0
+    }
+  },
+  "n_errors": 223,
+  "n_fp": 141,
+  "n_fn": 82,
+  "seed_stability": {
+    "always_wrong": 151,
+    "sometimes_wrong": 178,
+    "never_wrong": 1654,
+    "seed42_matches_reference": true
+  },
+  "n_boot": 2000,
+  "seed": 42,
+  "note": "Direct baselines use the final model's exact five outer folds (splits.csv); thresholds 0.5, no tuning."
+}

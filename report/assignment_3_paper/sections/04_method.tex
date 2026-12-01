@@ -1,0 +1,61 @@
+The system has three stages (\cref{fig:pipeline}): label-free feature extraction with a frozen
+encoder, one classifier per target word, and training-only threshold calibration. No encoder weight is
+updated.
+
+\begin{figure}[ht]
+\centering\small
+\setlength{\fboxsep}{4pt}
+\fbox{\parbox{0.95\linewidth}{\centering
+usage $s$ with offsets $[a,b)$ $\;\rightarrow\;$ window $s[a{-}160:b{+}160]$
+$\;\rightarrow\;$ frozen XLM-R (12 layers)
+$\;\rightarrow\;$ mean over target sub-words in layers 9--12 $\oplus$ layers 5--8
+$\;\rightarrow\;$ $\ell_2$-normalise ($\mathbb{R}^{1536}$)
+$\;\rightarrow\;$ word-$w$ head: standardise $\rightarrow$ poly-SVM $\rightarrow$ $\sigma(\cdot)$ score
+$\;\rightarrow\;$ $\hat{z}=[\text{score}\geq\tau_w]$}}
+\caption{Pipeline from one usage to a binary decision. $\oplus$: concatenation; $\tau_w$: calibrated
+threshold for word $w$.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Target-token representation.}
+We cut a window of up to 160 characters on each side of the annotated occurrence $s[a{:}b]$ and encode
+it with frozen \texttt{xlm-roberta-base} \citep{conneau-etal-2020-xlmr} (pinned revision, maximum 512
+sub-words). Let $T$ be the sub-word positions that overlap $[a,b)$ and $\mathbf{h}^{(\ell)}_i$ the hidden
+state of position $i$ in layer $\ell$. We pool two layer groups,
+\begin{equation}
+\mathbf{x}_{\text{up}}=\frac{1}{4|T|}\sum_{\ell=9}^{12}\sum_{i\in T}\mathbf{h}^{(\ell)}_i,\qquad
+\mathbf{x}_{\text{mid}}=\frac{1}{4|T|}\sum_{\ell=5}^{8}\sum_{i\in T}\mathbf{h}^{(\ell)}_i,\qquad
+\mathbf{x}=\frac{[\mathbf{x}_{\text{up}};\mathbf{x}_{\text{mid}}]}{\big\lVert[\mathbf{x}_{\text{up}};\mathbf{x}_{\text{mid}}]\big\rVert_2}\in\mathbb{R}^{1536}.
+\end{equation}
+Pooling only the target sub-words, rather than the whole window, isolates the occurrence whose sense is
+judged. Using two layer groups combines the more lexical middle layers with the more contextual upper
+layers \citep{tenney-etal-2019-bert}. Features use no labels, so they are extracted once for all usages.
+
+\paragraph{Word-specific classifiers.}
+For each word $w$ we fit a \texttt{StandardScaler} and an SVM \citep{cortes1995support} with polynomial
+kernel $k(\mathbf{x},\mathbf{x}')=(\gamma\,\mathbf{x}^\top\mathbf{x}'+1)^2$ ($C=1$,
+$\gamma=$\texttt{scale}) and class weights inversely proportional to class frequency within $w$. The
+score is $p_w(\mathbf{x})=\sigma(f_w(\mathbf{x}))$, where $f_w$ is the SVM decision value. Word-specific
+heads let each word learn its own sense boundary and base rate.
+
+\emph{The model never reads the definition text.} The definition $d_w$ enters only through the labels:
+each head learns which region of representation space corresponds to the target sense from labelled
+usages. This makes the system a supervised sense classifier rather than a definition matcher. Its
+strengths and limits follow from that (\cref{sec:discussion}).
+
+\paragraph{Threshold calibration.}
+Within each outer training split, three inner folds produce out-of-fold scores. A global threshold
+$\tau_g$ is chosen from a grid to maximise \cref{eq:official} on those scores. A local threshold
+$\tau^{\text{loc}}_w$ maximises word $w$'s macro F1, restricted to cutoffs that predict both classes.
+The final threshold shrinks the local one towards the global one:
+\begin{equation}
+\tau_w = \lambda\,\tau_g + (1-\lambda)\,\tau^{\text{loc}}_w,\qquad \lambda=0.5.
+\end{equation}
+The heads are then refitted on the full outer training split and applied with $\tau_w$. Calibration
+never sees outer test rows.
+
+\paragraph{Secondary tasks (RQ4).}
+For Subtasks~1a/1b the same frozen vectors are clustered per word with average-linkage cosine
+agglomerative clustering. The number of clusters is chosen by maximum \emph{unlabelled} silhouette
+\citep{rousseeuw1987silhouettes} (at most 40, minimum silhouette 0.05); gold sense counts are never
+used. Change between adjacent periods is the Jensen--Shannon distance between cluster distributions.

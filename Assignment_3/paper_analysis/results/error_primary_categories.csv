@@ -1,0 +1,6 @@
+primary_category,FN,FP,total,share
+Mixed-sense usage (annotation ambiguity),45,0,45,0.20179372197309417
+Noisy/OCR text,2,10,12,0.053811659192825115
+Short sentence,0,0,0,0.0
+Minority-label miss,32,22,54,0.242152466367713
+Neighbouring-sense confusion / other,3,109,112,0.5022421524663677

@@ -1,0 +1,66 @@
+We distinguish three levels of comparability (\cref{tab:comparability}).
+\textbf{Direct}: same data, same folds, same scorer.
+\textbf{Approximate}: same data and scorer, but different splits or protocol.
+\textbf{Non-comparable}: different data, task or metric; such work informs design choices but not numbers.
+
+\begin{table}[ht]
+\centering\small
+\caption{Systems and published work by comparability. Official F1 unless stated. Approximate rows
+are means $\pm$ SD over five grouped development splits from our earlier experiments.}
+\label{tab:comparability}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llp{4.2cm}rp{4.8cm}@{}}
+\toprule
+Level & System / work & Type & Score & Why this level \\
+\midrule
+Direct & Ours (XLM-R + per-word poly SVM) & pretrained, supervised & 0.746 $\pm$ 0.015 & three-seed mean; 0.763 on seed 42 \\
+Direct & XLM-R + shared poly SVM & pretrained ablation & 0.709 $\pm$ 0.006 & same features, one head \\
+Direct & TF-IDF + LR (per word) & classical & 0.615 $\pm$ 0.003 & re-scored on our folds \\
+Direct & TF-IDF + LR (shared) & classical & 0.509 $\pm$ 0.004 & re-scored on our folds \\
+Direct & Per-word prior / majority & trivial & 0.497 / 0.454 & re-scored on our folds \\
+\midrule
+Approx. & Advanced hybrid (BM25/E5/XLM-R views, per-lemma experts) & earlier best & 0.666 $\pm$ 0.021 & different grouped splits, five seeds \\
+Approx. & Word+char TF-IDF linear SVM & classical & 0.648 $\pm$ 0.040 & different splits \\
+Approx. & Frozen XLM-R features + LR (shared) & pretrained & 0.577 $\pm$ 0.022 & different splits; earlier feature pipeline \\
+Approx. & mE5 dense retrieval, tuned cutoff & retrieval (Asg.~2) & 0.472 $\pm$ 0.013 & different splits \\
+Approx. & BM25 + mE5 RRF hybrid, tuned cutoff & retrieval (Asg.~2 proposal) & 0.450 $\pm$ 0.024 & different splits \\
+Approx. & BM25, tuned cutoff & retrieval & 0.405 $\pm$ 0.010 & different splits \\
+\midrule
+Non-comp. & SemEval-2027 Task~3 leaderboard \citep{semeval2027task3} & shared task & -- & test data and results not yet released \\
+Non-comp. & SemEval-2020 Task~1, Swedish \citep{schlechtweg-etal-2020-semeval} & word-level LSC & -- & word-level change, accuracy/Spearman, other corpora \\
+Non-comp. & XL-LEXEME \citep{cassotti-etal-2023-xl} & fine-tuned WiC bi-encoder & -- & different tasks and data; not run here \\
+Non-comp. & mE5 on MIRACL \citep{wang2024multilingual} & passage retrieval & -- & different languages, queries, supervision \\
+Non-comp. & RRF on TREC \citep{cormack2009reciprocal} & rank fusion & -- & different corpora and relevance judgements \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Against our own baselines.} The direct rows answer RQ1 (\cref{sec:results}). The approximate
+rows show the history behind the method change. On these splits the retrieval systems proposed in
+Assignment~2 score 0.40--0.47. That is below the per-word prior baseline we score on our folds (0.497),
+and also below a per-word TF-IDF classifier (0.611--0.648 on the same earlier splits). Treating the
+definition as a query does not work well for this data: one short dictionary definition per word
+gives little lexical or dense signal for separating senses that share the target lemma, whereas the
+labelled usages contain that signal. The best earlier system (advanced hybrid, 0.666) already relied on
+per-lemma experts. Our final system improves on it by about 8 points on the three-seed mean.
+Because the splits differ, we treat this gain as approximate and do not test it.
+
+\paragraph{Against published work.} No comparable published result exists yet: the 2027 test data and
+leaderboard are not released, and every Subtask~2 number we report is a development-set
+cross-validation estimate. Earlier LSC benchmarks
+\citep{schlechtweg-etal-2020-semeval} score word-level change, not usage-level sense decisions, and use
+different Swedish corpora. Published encoder and fusion results \citep{wang2024multilingual,cormack2009reciprocal}
+come from other tasks entirely. We therefore use these works only to motivate design choices
+(target-token representations, WiC-style framing) and make no numerical comparison.
+
+\paragraph{Trade-offs.}
+\begin{itemize}
+\item \textbf{Accuracy.} Ours is the strongest system on every measure (\cref{sec:robustness}).
+\item \textbf{Efficiency.} It needs no GPU. Features take about 75\,ms per usage on a laptop CPU, and
+  all training takes seconds. TF-IDF is faster still, and retrieval needs no training at all.
+\item \textbf{Interpretability.} TF-IDF weights are directly readable n-grams. Our SVM decisions are
+  not. The score margin, however, is a well-behaved confidence signal (\cref{fig:confidence}), and
+  per-word thresholds are explicit.
+\item \textbf{Coverage.} Retrieval can score any word that has a definition. Our system, like the per-word
+  TF-IDF baseline, needs labelled usages of every word it predicts.
+\end{itemize}

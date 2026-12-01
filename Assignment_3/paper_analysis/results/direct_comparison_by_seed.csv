@@ -1,0 +1,22 @@
+seed,system,family,official_f1
+42,All negative,trivial,0.3612542957717816
+42,All positive,trivial,0.23581479994186685
+42,Per-word majority,trivial,0.45618788053362047
+42,Per-word prior (random),trivial,0.5052917838843973
+42,TF-IDF + LR (shared),classical,0.5048846346491549
+42,TF-IDF + LR (per word),classical,0.6146625695587588
+42,XLM-R + poly SVM (ours),proposed,0.7632764947919356
+100,All negative,trivial,0.3612542957717816
+100,All positive,trivial,0.23581479994186685
+100,Per-word majority,trivial,0.4530342405468691
+100,Per-word prior (random),trivial,0.4941808684642807
+100,TF-IDF + LR (shared),classical,0.5116664188708333
+100,TF-IDF + LR (per word),classical,0.6127548815902006
+100,XLM-R + poly SVM (ours),proposed,0.738042824557683
+2026,All negative,trivial,0.3612542957717816
+2026,All positive,trivial,0.23581479994186685
+2026,Per-word majority,trivial,0.45363927522564584
+2026,Per-word prior (random),trivial,0.49153040173546636
+2026,TF-IDF + LR (shared),classical,0.5111478355275951
+2026,TF-IDF + LR (per word),classical,0.6182096521914067
+2026,XLM-R + poly SVM (ours),proposed,0.7367924531532927

@@ -1,0 +1,97 @@
+This section reports measurements only; interpretation follows in
+\cref{sec:analysis,sec:discussion}.
+
+\subsection{Main comparison on identical folds (RQ1)}\label{sec:main}
+
+\begin{table}[ht]
+\centering\small
+\caption{Direct comparison: all systems are scored on the same five grouped outer folds with the
+official scorer. CI: 95\% usage bootstrap within words (2{,}000 resamples). Fold SD: standard deviation
+of the official F1 over the five outer folds. $\Delta$: baseline minus ours in F1 points, with paired
+bootstrap CI. Every baseline loses on all ten words (exact sign-flip $p=0.002$, Holm-adjusted
+$p=0.012$ for each).}
+\label{tab:direct}
+\resizebox{\linewidth}{!}{\input{tables/direct_comparison}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_direct_comparison.pdf}
+\caption{Official F1 with 95\% bootstrap intervals for all directly comparable systems. Grey: trivial,
+orange: classical, blue: ours.}
+\label{fig:direct}
+\end{figure}
+
+\Cref{tab:direct,fig:direct} give the main result. On the reference seed our system reaches an
+official F1 of $0.763$ $[0.728, 0.791]$. The strongest baseline, per-word TF-IDF logistic regression,
+reaches $0.615$ $[0.586, 0.642]$. The paired difference is $+14.9$ points $[+10.8, +18.5]$, and our system
+wins on all ten words. The intervals of the two systems do not overlap. Against the trivial baselines
+the margins are 25.8--52.7 points.
+
+Two contrasts in the table separate the ingredients of the gain:
+\begin{itemize}
+\item \textbf{Word-specific modelling.} With TF-IDF features, moving from one shared classifier to one
+  classifier per word raises the official F1 from $0.505$ to $0.615$ ($+11.0$ points). With XLM-R
+  features, the matched \texttt{shared\_classifier} ablation scores $0.716$ on seed 42 and $0.709$ on
+  average, against $0.763$ and $0.746$ for per-word heads ($+3.7$ points on the three-seed mean).
+\item \textbf{Pretrained representation.} Holding per-word modelling fixed, XLM-R target features
+  improve on character TF-IDF by $+14.9$ points.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_per_word.pdf}
+\caption{Official F1 per word for our system, the best classical baseline and the per-word majority
+baseline. Positive rates in parentheses.}
+\label{fig:perword}
+\end{figure}
+
+\paragraph{Per word.}
+\Cref{fig:perword} shows that the gains are uneven. They are largest for the most imbalanced words.
+For \word{fröken} (5.7\% positive), \word{exportera} (94.6\%) and \word{fru} (89.4\%), per-word TF-IDF
+barely departs from the majority baseline (F1 $0.568$, $0.486$, $0.506$), whereas our system reaches
+$0.841$, $0.670$ and $0.680$. \word{suga} rises from $0.599$ to $0.880$. Gains are smallest for
+\word{dumpa} ($0.685\to0.723$) and \word{skär} ($0.609\to0.673$). \word{herre} remains the hardest word
+($0.585$): TF-IDF is at the majority level ($0.481$), and our system is the only one clearly above it.
+
+\subsection{Reliability across folds, seeds and measures}\label{sec:robustness}
+
+\begin{table}[ht]
+\centering\small
+\caption{Official F1 of every direct system re-scored on the outer folds of all three split seeds.
+Last column: in how many of the 15 seed$\times$fold test sets our system scores higher.}
+\label{tab:seeds}
+\resizebox{\linewidth}{!}{\input{tables/direct_three_seeds}}
+\end{table}
+
+\paragraph{Folds.} On the reference seed the official F1 of the five outer folds ranges from $0.706$ to
+$0.822$ (mean $0.758$, SD $0.046$), so individual folds of about 400 usages are noisy.
+
+\paragraph{Split seeds.} We repeated the complete procedure, including all baselines, with split seeds
+100 and 2026 (\cref{tab:seeds}). Our system scores $0.738$ and $0.737$, giving a three-seed mean of
+$0.746\pm0.015$ (sample SD). The reference seed is the \emph{best} of the three. Because the
+configuration was fixed during development on that seed, we treat $0.746$ as the realistic estimate and
+$0.763$ as optimistic. The baselines vary much less across seeds (SD $\leq0.007$). The margin over
+per-word TF-IDF is $+13.1$ points on the three-seed mean, and our system scores higher on all
+15 seed$\times$fold test sets against every baseline. The answer to RQ1 therefore does not depend on the
+seed or the fold.
+
+\paragraph{Evaluation measures.} Our system ranks first among the direct systems on all four measures:
+official F1 $0.763$, pooled macro F1 $0.879$, accuracy $0.888$ and positive-class F1 $0.848$. The
+\emph{baselines}, however, are ranked differently by different measures. The per-word majority baseline
+has $0.818$ accuracy and $0.784$ pooled F1, yet only $0.456$ official F1, below the random per-word
+prior ($0.505$; accuracy $0.744$). Shared TF-IDF has the second-highest accuracy among the baselines
+($0.830$) but ties the random prior on the official metric. Pooled measures reward learning each word's
+base rate; the official measure does not (\cref{eq:official}). The same reversal appears among our
+ablations (\cref{sec:ablation}): the fixed-threshold variant ranks 10th of 11 on official F1 but
+\emph{first} on pooled F1 and accuracy. \textbf{Conclusions about calibration and baselines therefore hold
+only under the official measure}, which is the one the task defines.
+
+\paragraph{Secondary subtasks (RQ4).}
+With the same frozen vectors, unsupervised clustering reaches an extended BCubed F1 of $0.669$ on
+Subtask~1a and Spearman $\rho=0.423$ on Subtask~1b (60 adjacent period pairs with at least ten usages per
+period). A single cluster per word scores \emph{higher} on BCubed ($0.756$) but, by construction,
+predicts no change ($\rho=0$). Matched controls trade the two scores off against each other:
+whole-window pooling raises BCubed to $0.735$ but lowers $\rho$ to $0.334$, and upper layers alone give
+$0.718$ and $0.352$. No variant is best on both. These are single deterministic runs without
+repetition and are reported as secondary evidence only.

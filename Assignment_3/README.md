@@ -1,5 +1,7 @@
 # Assignment 3: main XLM-R-only model
 
+> **Final submission:** see [SUBMISSION.md](SUBMISSION.md) for the checklist → evidence map and execution order. The paper is in [report/assignment_3_paper/](../report/assignment_3_paper/), the paper analysis in [paper_analysis/](paper_analysis/), and the demo fallback in [demo/](demo/).
+
 The main model is **XLM-R target-layer features + per-word polynomial SVM**, with recorded official grouped development CV F1 **0.7632764947919356 (76.3276%)**. The encoder is exclusively `FacebookAI/xlm-roberta-base`.
 
 **Start here: [best_xlmr/README.md](best_xlmr/README.md)** for the exact configuration, pinned installation instructions, a one-command reproduction, full-data training, checkpoint verification and prediction on new inputs. The implementation and reference predictions are in [best_xlmr/](best_xlmr/).
@@ -30,4 +32,4 @@ The selected model is `advanced_hybrid`: official F1 **0.666339 ± 0.021437** ov
 
 The historical hybrid remains available through an explicit checkpoint path. Current inference and demo defaults use the XLM-R-only model above. Baselines and original retrieval ablations are retained for assignment comparisons; the older ZIP has been superseded by the current archive.
 
-The official scorer is unmodified and pinned in `vendor/official/`. Official F1 and secondary metrics remain separate. No paper, detailed report or slides are produced.
+The official scorer is unmodified and pinned in `vendor/official/`. Official F1 and secondary metrics remain separate. The final paper is in [report/assignment_3_paper/](../report/assignment_3_paper/).

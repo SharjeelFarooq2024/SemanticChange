@@ -1,0 +1,73 @@
+\paragraph{Splits.}
+Without released test data, we evaluate by five-fold cross-validation over the 1{,}983 development
+usages (\texttt{StratifiedGroupKFold}, shuffled, seed 42), stratified by word$\times$label. Groups are
+near-duplicate components: usages whose lower-cased token sets have Jaccard similarity $\geq0.8$ are
+linked, which yields 1{,}972 groups, so repeated texts never straddle train and test. Each outer fold
+trains on 1{,}584--1{,}589 usages and tests on 394--399, and every usage is predicted exactly once
+out-of-fold. Threshold calibration uses three inner folds with seed $42+10k$ for outer fold $k$. The fold
+assignment is saved (\texttt{splits.csv}), and all direct baselines reuse it.
+
+Because folds are stratified by word, every test word is also seen in training. The setting therefore
+measures generalisation to \emph{new usages of known words}, not to unseen words (\cref{sec:limitations}).
+
+\paragraph{Comparison systems.}
+All systems in \cref{tab:direct} are scored on the identical folds with the official scorer:
+\begin{itemize}
+\item \textbf{Trivial:} all-positive, all-negative, per-word majority label, and a per-word prior
+  baseline that predicts positive with the training-fold positive rate of the word (random, seed 42).
+\item \textbf{Classical:} character 2--5-gram TF-IDF (word-boundary aware, sublinear, min.\ df 2) on the
+  same 160-character window, with class-balanced logistic regression, either \emph{shared} across words
+  (plus a word one-hot) or \emph{one per word}. Threshold 0.5, no tuning. These baselines isolate the
+  effect of the pretrained representation from that of word-specific modelling.
+\item \textbf{Pretrained, shared:} the \texttt{shared\_classifier} ablation, which uses the same XLM-R
+  features and a single polynomial SVM for all words (\cref{sec:ablation}).
+\end{itemize}
+The retrieval systems from Assignment~2 (BM25, mE5 dense, RRF hybrid) and older classifiers were
+scored on a different set of five grouped development splits. We report them as \emph{approximate}
+comparisons in \cref{sec:comparison}.
+
+\paragraph{Seeds and repetitions.}
+The headline configuration is the reference seed (42). The whole outer/inner split procedure is
+repeated with seeds 100 and 2026 for the full model and all ten ablations, giving 33 complete
+cross-validation runs. The SVM is deterministic given its data, so seeds vary only the data partition.
+
+\paragraph{Statistics.}
+For each system we report the official F1 with a 95\% percentile bootstrap interval from 2{,}000
+resamples of usages \emph{within} each word, which keeps all ten words in every replicate
+\citep{efron1994introduction}. Paired differences to our system use the same replicates. Because words
+are the averaging unit of \cref{eq:official}, we also run an exact two-sided sign-flip test over the
+ten per-word differences (all $2^{10}$ sign assignments; the smallest attainable $p$ is $2/1024\approx0.002$)
+and apply Holm correction across each family of comparisons \citep{holm1979simple,dror2018hitchhiker}.
+Ablations additionally report the mean and sample SD over the three split seeds. Results are rounded
+to three decimals (F1 on a 0--1 scale) or two decimals (percentage points).
+
+\paragraph{Hardware and cost.}
+All runs used a Windows laptop CPU (Intel, 8 logical cores, 8\,GB RAM, no GPU). The environment was
+Python~3.10.11, PyTorch~2.13 (CPU), Transformers~5.14 and scikit-learn~1.7.2 \citep{pedregosa2011sklearn}; exact pins are in the
+repository. Extracting features for all 1{,}983 usages with the frozen encoder (about 280M parameters) takes
+149\,s (about 75\,ms per usage, batch size 2, two threads). The full five-fold training, calibration and
+evaluation of the classifier takes 5.2\,s, and fitting the deployable full-data checkpoint takes 1.0\,s.
+The whole system costs under three CPU-minutes end to end, so the ablation grid (33 CV runs) is cheap
+once features are cached.
+
+\paragraph{Preserved artefacts.}
+Out-of-fold predictions for every seed and variant, fold checkpoints, the full-data checkpoint
+(SHA-256 recorded), calibration traces, run logs, configuration with encoder file hashes, and all
+tables and figures of this paper are in the repository (\cref{app:repro}).
+
+\paragraph{Deviations from the Assignment~2 protocol.}
+\begin{enumerate}
+\item \textbf{Method.} Assignment~2 proposed definition retrieval (BM25 + mE5 + RRF). Under the
+  official metric it scored 0.40--0.47 on the earlier splits, below even a per-word prior
+  baseline (0.505 on our folds; \cref{sec:comparison}). We
+  therefore moved to supervised word-specific classification and keep retrieval as a comparison system.
+\item \textbf{Encoder.} Multilingual-E5-small was replaced by XLM-R base, because token-level
+  representations of the target are needed and XLM-R exposes them across all layers.
+\item \textbf{Splits.} Random stratified 80/20 splits were replaced by grouped five-fold CV with
+  near-duplicate grouping and nested calibration, removing duplicate-context leakage.
+\item \textbf{Metric.} Assignment~1 computed positive-class F1 per word; we now use the organisers'
+  two-class macro definition (\cref{eq:official}) via the vendored scorer.
+\item \textbf{Ablations.} The retrieval ablations planned in Assignment~2 (candidate scope, RRF $k$,
+  rank cutoff, encoder) were run but do not apply to the final classifier. We therefore defined ten new
+  matched ablations with hypotheses declared before running them.
+\end{enumerate}

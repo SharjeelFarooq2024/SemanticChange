@@ -1,0 +1,8 @@
+category,outcome,word,period,sentence_id,target,gold,pred,score,threshold,senses,target_sense,context
+Mixed-sense usage (annotation ambiguity),FN,kvinna,2022-2023,d69ce65a_12_19,kvinnor,1,0,0.185,0.439,"[3, 4]",4,Tre av fyra kvinnor som blivit intervjuade i en utredning som handlar om att leva med skyddade personuppgifte
+Noisy/OCR text,FP,fru,1912-1915,9d6cb80a_124_127,fru,0,1,0.859,0.494,[1],5,"ags anordnad å Malungs folkhög:ko !a , livarvid medverkade fru Jakobson samt kandidat och fru Lindeberg äfvensom eleverna ( med unison snng ) ."
+Noisy/OCR text,FN,fru,2014-2015,a4ee370c_0_4,Frun,1,0,0.46,0.527,[5],5,Frun till den misstänkte 35-åringen uppger att ” det var en mardröm och jag var psykologiskt p
+Minority-label miss,FP,exportera,2022-2023,9a013e04_38_47,exportera,0,1,0.76,0.488,[4],1,"Det finns även möjlighet att återigen exportera fullt söderut i landet , säger Per Larsson , produktionsplaneringschef i Norden på Vatten"
+Minority-label miss,FN,fröken,1912-1915,8a0b5b37_45_51,fröken,1,0,0.256,0.417,[3],3,"förra veckan gj- , rde de en nattlig visit i fröken Hilma Peterssons i 1 ' lygsfors handelsbutik och stal da ."
+Neighbouring-sense confusion / other,FP,motiv,1896-1899,4a389df0_49_54,motiv,0,1,0.799,0.412,[2],3,"Jag hade väntat finna en rikedom af orientaliska motiv i Bndapestarkitektnren , men på få undantag när har min väntan blifvit besviken ."
+Neighbouring-sense confusion / other,FN,exportera,2014-2015,15261bd8_17_26,exportera,1,0,0.415,0.529,[1],1,"Och även för att exportera svenska framgångar som det svenska utställningsavtalet , och för att få fler länder att f"

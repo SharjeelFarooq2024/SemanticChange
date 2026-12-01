@@ -1,0 +1,8 @@
+system,family,mean,std,folds_won_by_ours
+All positive,trivial,0.23581479994186685,0.0,15.0
+All negative,trivial,0.36125429577178164,0.0,15.0
+Per-word majority,trivial,0.45428713210204513,0.001673663702997935,15.0
+Per-word prior (random),trivial,0.49700101802804814,0.007301290456744092,15.0
+TF-IDF + LR (shared),classical,0.5092329630158611,0.00377467904059372,15.0
+TF-IDF + LR (per word),classical,0.6152090344467886,0.002768139895910676,15.0
+XLM-R + poly SVM (ours),proposed,0.7460372575009705,0.014942701694903847,

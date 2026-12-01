@@ -1,0 +1,26 @@
+We studied hypothesis-driven semantic change detection on the Swedish SemEval-2027 Task~3 development
+data. A frozen XLM-R encoder with word-specific polynomial SVMs and training-only calibration reaches an
+official F1 of $0.746\pm0.015$ over three split seeds ($0.763$ on the reference seed). It beats trivial,
+classical and shared-classifier baselines on identical folds and on every word (RQ1). Word-specific
+boundaries, per-word calibration, within-word scaling and target-token pooling each add 2--4 points
+consistently across seeds; the threshold shrinkage we planned adds nothing (RQ2). Remaining errors are
+dominated by neighbouring-sense confusions, minority labels and mixed-sense annotations, not by OCR noise
+(RQ3). The same features support unsupervised sense clustering only weakly (RQ4). What we learned is
+that the official per-word metric changes which design choices matter: modelling each word's own
+boundary and base rate matters more than a sophisticated shared formulation.
+
+\paragraph{Future work, in order of expected value.}
+\begin{enumerate}
+\item \textbf{Use the definition.} A cross-encoder or WiC-style model (e.g.\ XL-LEXEME) that reads the
+  usage together with the definition would remove the seen-words restriction. Per-word heads could stay
+  as an adapter when labels exist.
+\item \textbf{Unbiased estimate.} Freeze the configuration now and score it once on the official test
+  data. Until then, report leave-one-word-out results for the definition-based variant.
+\item \textbf{Target the dominant error.} Neighbouring-sense false positives are concentrated on a few sense
+  pairs per word. Contrastive training on those pairs, or using non-target Subtask~1 senses as hard
+  negatives, addresses them directly.
+\item \textbf{Mixed-sense usages.} Train with soft labels from the multi-sense annotation instead of the
+  hard projection.
+\item \textbf{More languages.} Repeat the ablation grid on the other five languages once their data are
+  available.
+\end{enumerate}

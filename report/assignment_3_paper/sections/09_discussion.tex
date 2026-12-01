@@ -1,0 +1,51 @@
+\paragraph{Main findings.} We separate what we measured (M) from our explanation of it (H).
+\begin{enumerate}
+\item \textbf{Strongest finding.} (M) Frozen XLM-R target-token features with word-specific SVMs beat every
+  directly comparable baseline by at least 13 points on the three-seed mean. The win holds on all 10
+  words and in all 15 seed$\times$fold test sets, and survives Holm correction
+  (\cref{tab:direct,tab:seeds}). (H) Contextual target representations encode most of the sense
+  distinction, so a small amount of supervision per word suffices to recover it.
+\item \textbf{What mattered most.} (M) Word-specific decision boundaries and per-word calibration are the
+  two largest and most consistent ablation effects (3--4 points each). Word-specific modelling also
+  adds 11 points with TF-IDF features. (H) The ten words have unrelated sense inventories and base rates
+  ranging from 6\% to 95\%; one shared boundary or cutoff cannot fit them all. The official metric,
+  which weights each word's minority class equally, rewards exactly this.
+\item \textbf{Where it fails.} (M) Errors concentrate on minority labels, on usages that mix the target
+  sense with another sense, and on historical usages within the same word, but not on OCR-noisy text.
+  Half the errors are false positives on non-target senses, which for several words come almost
+  entirely from one neighbouring sense. (H) Remaining errors are mostly
+  semantic boundary problems, some of them annotation-dependent, rather than input-quality problems.
+\end{enumerate}
+
+\paragraph{Unexpected and negative results.}
+(i) The retrieval formulation we proposed in Assignment~2 scored below a random per-word prior. We
+report it rather than omit it, because it motivated the change of method.
+(ii) Threshold shrinkage, a planned stabiliser, gave no benefit (\cref{sec:ablation}).
+(iii) OCR noise, which we expected to be a major error source after our Assignment~1 EDA, shows no
+association with errors.
+(iv) For Subtask~1a, a single cluster per word beats our clustering on BCubed. The best BCubed
+configuration is also the worst for change ranking, so neither metric alone measures what matters.
+
+\subsection{Limitations and threats to validity}\label{sec:limitations}
+\begin{itemize}
+\item \textbf{Selection on the evaluation data (internal validity).} The architecture was chosen during
+  development on the same 1{,}983 usages that we evaluate on, and the reference seed is the best of the
+  three. Nested calibration and grouped folds prevent leakage \emph{within} a run, but they do not undo
+  model selection. Our headline numbers are therefore optimistic. The three-seed mean ($0.746$) is the
+  fairer estimate, and only the hidden test set can give an unbiased one.
+\item \textbf{Seen words only (external validity).} Every test word has labelled training usages, and
+  the model never reads the definition. If the official test set contains new target words, our
+  system cannot be applied without labelled usages of those words; the retrieval and clustering
+  components can. This is the largest risk to generalisation.
+\item \textbf{Small number of words (statistical conclusion validity).} With ten words, word-level tests
+  have a minimum $p$ of 0.002 and little power. Ablation effects of 1--4 points are consistent across seeds,
+  but none is significant after correction. The three split seeds reuse the same data, so they measure
+  partition sensitivity, not independent replication.
+\item \textbf{Single language and era gap.} All results are Swedish, with a 90-year gap between eras and
+  era-specific sources. The task covers six languages, and we have not shown that per-word heads or the
+  layer choice transfer to them.
+\item \textbf{Error-analysis proxies.} Attributes such as OCR noise and old spelling are automatic
+  heuristics, not expert annotations. The glosses and explanations in \cref{tab:examples} are our own.
+\item \textbf{Computation.} Everything ran on a CPU with 8\,GB RAM. This ruled out fine-tuning the encoder
+  or using larger models such as XL-LEXEME, which may outperform frozen features.
+\end{itemize}

@@ -1,0 +1,43 @@
+Words change meaning. Swedish \word{fru} was once mainly a title for a married woman of standing and is
+now simply \gloss{wife}; \word{förort} \gloss{suburb} has acquired the connotation of an immigrant-dense
+housing estate. Lexical semantic change (LSC) research has moved from measuring \emph{how much} a word
+changed between two periods \citep{schlechtweg-etal-2020-semeval} towards following \emph{which senses}
+a word has and when they occur \citep{tahmasebi2021survey,periti-tahmasebi-2024-systematic}.
+SemEval-2027 Task~3 \citep{semeval2027task3} follows this trend across ten time periods. Its
+Subtask~2, \emph{hypothesis-driven detection}, gives a usage of a target word and a definition of one
+of its senses, and asks whether the usage expresses that sense. A positive decision supports the
+lexicographer's hypothesis that the sense was in use at that time.
+
+Subtask~2 resembles Word-in-Context classification \citep{pilehvar-camacho-collados-2019-wic}, but
+three properties of the data make it harder than it looks. First, the share of positive usages ranges
+from 5.7\% to 94.6\% across words, so a system can obtain high pooled scores by learning each word's
+base rate. Second, roughly 39\% of usages come from historical newspapers (1880--1915) with pre-reform
+spelling and OCR errors, so era and text quality are confounded with sense. Third, 13\% of usages are
+annotated with more than one sense, so the binary label is a projection of a graded judgement. Our
+earlier work on this project (Assignments~1--2) showed that a definition-retrieval approach (BM25 and
+multilingual-E5 dense retrieval fused with reciprocal rank fusion) does not reach even trivial
+per-word baselines on the official metric (\cref{sec:comparison}).
+
+This paper therefore studies a simpler, supervised alternative and asks four research questions:
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm]
+\item[RQ1] Does a frozen multilingual encoder with \emph{word-specific} classifiers beat trivial and
+  classical baselines on the official per-word F1? Does the advantage hold across folds, split seeds,
+  words and evaluation measures?
+\item[RQ2] Which components cause the gain: layer choice, target-token pooling, word-specific heads,
+  kernel, scaling, class balancing or threshold calibration?
+\item[RQ3] Where does the system fail, and are failures explained by annotation ambiguity, class
+  imbalance, historical language, OCR noise or confusion between neighbouring senses?
+\item[RQ4] (secondary) Do the same frozen representations support sense induction (Subtask~1a) and
+  change ranking (Subtask~1b)?
+\end{description}
+
+\paragraph{Contributions.}
+(i) A reproducible system that reaches an official F1 of $0.763$ (three-seed mean $0.746$) under
+grouped cross-validation. It is $+14.9$ points above the best classical baseline scored on identical
+folds and better on all ten words (\cref{sec:results}).
+(ii) Ten matched ablations with pre-declared hypotheses over three seeds (\cref{sec:ablation}).
+(iii) A pre-registered, quantified error analysis that separates ambiguity, imbalance, era and noise
+effects with within-word comparisons (\cref{sec:errors}).
+(iv) An explicit classification of every comparison as direct, approximate or non-comparable, and a
+demonstration that the choice of metric reverses rankings (\cref{sec:comparison,sec:robustness}).

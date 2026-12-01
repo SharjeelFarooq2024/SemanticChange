@@ -1,0 +1,17 @@
+\begin{tabular}{@{}p{2.5cm}p{6.2cm}rrrr@{}}
+\toprule
+Variant & Hypothesis (pre-declared) & Mean F1 & SD & $\Delta$ & Holm $p$ \\
+\midrule
+full & Reference: fixed main XLM-R target-layer polynomial word classifiers. & 74.60 & 1.49 & +0.00 & -- \\
+upper\_only & Removing middle-layer features loses complementary lexical information. & 73.46 & 1.76 & -1.14 & 0.57 \\
+middle\_only & Removing upper-layer features loses contextual information. & 73.10 & 1.03 & -1.51 & 0.42 \\
+context\_pooling & Target-subword pooling separates senses better than whole-window mean pooling. & 71.59 & 1.46 & -3.02 & 0.57 \\
+linear\_kernel & Polynomial feature interactions improve word-specific separation. & 73.50 & 0.56 & -1.11 & 0.57 \\
+no\_class\_balance & Within-word class balancing improves the official minority-sensitive F1. & 73.81 & 1.45 & -0.79 & 0.57 \\
+no\_scaling & Within-word standardization improves polynomial kernel geometry. & 71.54 & 0.46 & -3.06 & 0.57 \\
+shared\_classifier & Separate word classifiers help beyond word-specific scaling and class weighting. & 70.88 & 0.60 & -3.72 & 0.11 \\
+fixed\_threshold & Train-only OOF threshold calibration improves over a fixed score cutoff of 0.5. & 71.34 & 0.88 & -3.26 & 0.42 \\
+global\_threshold & Word-specific cutoffs improve over a global training-only cutoff. & 72.59 & 2.12 & -2.02 & 0.06 \\
+local\_threshold & Shrinking local cutoffs toward a global cutoff improves stability. & 74.68 & 0.32 & +0.08 & 0.90 \\
+\bottomrule
+\end{tabular}
